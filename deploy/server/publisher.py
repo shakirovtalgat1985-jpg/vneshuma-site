@@ -12,7 +12,7 @@ def health(sha):
     assert json.load(urllib.request.urlopen(req,timeout=20))['revision']==sha
     assert urllib.request.urlopen('https://vneshuma.ru/?release='+sha,timeout=20).status==200
 with open(STATE/'lock','w') as lock:
-    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    fcntl.flock(lock,fcntl.LOCK_EX)
     current=(BASE/'current').resolve()
     if '--backup' in sys.argv:
         name=STATE/'backups'/('site-'+stamp()+'.tar.gz')
