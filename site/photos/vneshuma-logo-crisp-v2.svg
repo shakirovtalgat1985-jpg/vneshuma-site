@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 294" fill="white">
+  <path d="M86 38 Q210 33 339 38 Q344 38 342 44 Q333 69 315 85 C263 93 216 110 167 108 C132 108 109 101 98 88 Q87 71 83 45 Q81 39 86 38Z"/>
+  <path d="M143 112 C184 119 213 110 242 105 Q277 96 307 95 C287 112 263 127 237 132 C209 139 177 130 143 112Z"/>
+  <path d="M151 188 C152 166 169 148 190 142 C216 132 244 150 258 169 Q268 180 268 189 Q210 197 151 190Z"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="middle">
+    <text x="83" y="245">В</text><text x="120" y="245">Н</text><text x="156" y="245">Е</text>
+    <text x="223" y="245">Ш</text><text x="263" y="245">У</text><text x="301" y="245">М</text><text x="339" y="245">А</text>
+  </g>
+</svg>

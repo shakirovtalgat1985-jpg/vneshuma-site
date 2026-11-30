@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="preload" as="image" href="/photos/logo-compact.png" fetchpriority="high">
+<link rel="preload" as="image" href="/photos/hero-jimny-mobile.jpg" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" as="image" href="/photos/hero-jimny-shore.jpg" media="(min-width: 641px)" fetchpriority="high">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аренда авто с палаткой в Казани — Suzuki Jimny | Вне шума</title>
+<meta name="description" content="Аренда Suzuki Jimny с палаткой на крыше и походным снаряжением. Выдача в Казани, самостоятельные путешествия по Татарстану. Маршруты, стоимость и условия аренды.">
+<link rel="canonical" href="https://vneshuma.ru/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Вне шума">
+<meta property="og:title" content="Аренда авто с палаткой в Казани — Suzuki Jimny | Вне шума">
+<meta property="og:description" content="Аренда Suzuki Jimny с палаткой на крыше и походным снаряжением. Выдача в Казани, самостоятельные путешествия по Татарстану. Маршруты, стоимость и условия аренды.">
+<meta property="og:url" content="https://vneshuma.ru/">
+<meta property="og:image" content="https://vneshuma.ru/photos/hero-jimny-shore.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Вне шума", "url": "https://vneshuma.ru/", "inLanguage": "ru-RU"}</script>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" media="print" onload="this.media='all'" />
+<script defer src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+<style>
+  :root {
+    --bg: #E7E7E7;
+    --ink: #0A0A0A;
+    --ink-soft: #5A5A5A;
+    --line: #DADADA;
+    --line-strong: #0A0A0A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'IBM Plex Mono', monospace; font-size: 16px; line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'IBM Plex Mono', monospace; font-weight: 600; line-height: 1.15; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+  a { color: inherit; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  /* NAV */
+  .brand { font-weight: 600; letter-spacing: 3px; text-decoration: none; color: #fff; text-transform: uppercase; }
+  .hero-brand { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: clamp(28px, 5vw, 48px); letter-spacing: 8px; margin-right: -8px; text-align: center; z-index: 2; }
+  .nav-cta { font-size: 13px; letter-spacing: 1px; text-decoration: none; color: #fff; }
+
+  /* HERO SLIDESHOW */
+  .hero-slideshow { position: relative; width: 100%; height: 100svh; overflow: hidden; background: #0A0A0A; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .hero-slide.active { opacity: 1; }
+  .hero-slide img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) contrast(1.05); }
+  .hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.04) 40%, rgba(0,0,0,0.24) 100%); }
+  .hero-booking-link { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; letter-spacing: 1px; text-decoration: none; z-index: 2; text-transform: uppercase; }
+  .hero-dots { position: absolute; bottom: 28px; right: 32px; display: flex; gap: 8px; z-index: 2; }
+  @media (max-width: 640px) { .hero-dots { right: 20px; } }
+  .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: background 0.2s; }
+  .hero-dot.active { background: #fff; }
+
+  /* PHOTO STRIP — бегущая лента, сразу под хиро; автопрокрутка + свайп/перетаскивание */
+  .photo-strip { width: 100%; overflow-x: auto; overflow-y: hidden; background: #0A0A0A; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; margin: 0; border: 1px solid #0A0A0A; position: relative; }
+  .photo-strip::-webkit-scrollbar { display: none; }
+  .photo-strip-track { display: flex; width: max-content; cursor: grab; user-select: none; line-height: 0; background: #0A0A0A; gap: 1px; padding-right: 1px; }
+  .photo-strip-track.dragging { cursor: grabbing; }
+  .photo-strip-frame { flex: 0 0 auto; overflow: hidden; height: 260px; background: #0A0A0A; }
+  .photo-strip-track img { display: block; height: 260px; width: auto; max-width: none; border: 0; margin: 0; transform: scale(1.08); transform-origin: center; filter: saturate(0.85) contrast(1.05); pointer-events: none; }
+  @media (max-width: 640px) { .photo-strip-frame, .photo-strip-track img { height: 160px; } }
+
+  /* INTRO / PHILOSOPHY */
+  .intro { padding-block: 64px 40px; text-align: left; }
+  .intro-eyebrow { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 28px; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: start; }
+  .intro h1 { font-size: clamp(25px, 3vw, 36px); font-weight: 400; line-height: 1.3; letter-spacing: -1px; }
+  .intro p { font-size: 16px; line-height: 1.75; margin: 0 0 16px; }
+  .intro-actions { margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 720px) {
+    .intro { padding-block: 40px 28px; }
+    .intro-grid { grid-template-columns: 1fr; gap: 22px; }
+    .intro-eyebrow { line-height: 1.8; margin-bottom: 20px; }
+    .intro p { font-size: 15px; }
+  }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 30px; border-radius: 2px; text-decoration: none; font-size: 14px; letter-spacing: 0.5px; font-weight: 500; transition: all 0.15s; border: 1px solid var(--ink); }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { background: #333; }
+  .btn-outline { background: transparent; }
+  .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+  /* FULL-BLEED BREAK PHOTO */
+  .break-photo { width: 100%; height: 62vh; overflow: hidden; position: relative; }
+  .break-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75) contrast(1.05); }
+  .break-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.04) 40%, rgba(0,0,0,0.24) 100%); }
+
+  /* SECTION HEAD */
+  .section-head { padding-block: 56px 32px; text-align: center; }
+  .section-head .eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .section-head h2 { font-size: clamp(28px, 4vw, 40px); }
+  .section-head p { color: var(--ink-soft); margin-top: 14px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* PASSPORT ROUTES — photo tiles, no cards/borders */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  @media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } }
+  .tile { position: relative; aspect-ratio: 3/4; overflow: hidden; text-decoration: none; display: block; cursor: pointer; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; filter: saturate(0.75) contrast(1.05); }
+  .tile:hover img { transform: scale(1.04); }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 45%, rgba(0,0,0,0.22) 100%); }
+  .tile-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px; color: #fff; z-index: 1; }
+  .tile-level { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; margin-bottom: 8px; display: block; }
+  .tile-body h3 { font-size: 24px; margin-bottom: 6px; }
+  .tile-body p { font-size: 13px; opacity: 0.9; max-width: 320px; }
+  .tile-dist { position: absolute; top: 26px; right: 26px; z-index: 1; color: #fff; font-size: 13px; letter-spacing: 1px; }
+
+  /* PASSPORT LEVELS — plain numbered list, no cards */
+  .levels-list { max-width: 640px; margin: 0 auto; }
+  .level-item { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .levels-list .level-item:last-child { border-bottom: 1px solid var(--line); }
+  .level-num { font-size: 13px; color: var(--ink-soft); letter-spacing: 1px; }
+  .level-item h3 { font-size: 19px; margin-bottom: 6px; }
+  .level-item p { font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 560px) { .level-item { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* PASSPORT CTA STRIP — карточка + весь текст в один компактный ряд */
+  .passport-strip { padding: 70px 0 44px; border-bottom: 1px solid var(--line); }
+  .passport-strip-inner { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+  .passport-strip-text { flex: 1; min-width: 280px; }
+  .passport-strip-text .eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .passport-strip-text h2 { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 10px; }
+  .passport-strip-text p { color: var(--ink-soft); max-width: 480px; font-size: 15px; margin-bottom: 22px; }
+  .passport-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .levels-more:not([hidden]) { padding: 36px 0 8px; }
+
+  /* PASSPORT VISUAL MOCKUP */
+  .passport-mock { flex-shrink: 0; width: 220px; aspect-ratio: 3/4.2; background: var(--ink); color: #fff; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+  .passport-mock::after { content: ''; position: absolute; inset: 6px; border: 1px solid rgba(255,255,255,0.3); pointer-events: none; }
+  .passport-mock-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: 1px; }
+  .passport-mock-emblem { font-size: 16px; }
+  .passport-mock-title { font-size: 22px; font-weight: 600; line-height: 1.2; margin: 10px 0; }
+  .passport-mock-stamps { display: flex; gap: 8px; }
+  .passport-mock-stamp { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.5); }
+  .passport-mock-stamp.done { border-color: #fff; color: #fff; transform: rotate(-8deg); }
+  .passport-mock-code { font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.6); }
+
+  /* PROCESS — как проходит поездка, 4 шага */
+  .process { padding-block: 32px 56px; }
+  .process > .section-head { padding-top: 0; }
+  .process-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 8px; }
+  @media (max-width: 860px) { .process-list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .process-list { grid-template-columns: 1fr; } }
+  .process-item { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+  .process-num { font-size: 13px; color: var(--ink-soft); letter-spacing: 1px; margin-bottom: 14px; }
+  .process-item h3 { font-size: 17px; margin-bottom: 8px; }
+  .process-item p { font-size: 14px; color: var(--ink-soft); }
+
+  /* GUIDE — кто ведёт группу, доверие к человеку */
+  .guide { padding: 0 0 100px; }
+  .guide-card { display: flex; align-items: center; gap: 40px; background: var(--ink); color: #fff; padding: 40px; flex-wrap: wrap; }
+  .guide-photo { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: rgba(255,255,255,0.1); }
+  .guide-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .guide-text h3 { font-size: 22px; margin-bottom: 4px; }
+  .guide-role { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; margin-bottom: 14px; }
+  .guide-text p { font-size: 15px; opacity: 0.85; max-width: 520px; margin-bottom: 16px; }
+  .guide-links a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); font-size: 14px; }
+  @media (max-width: 560px) { .guide-card { padding: 32px 24px; gap: 24px; } .guide-photo { width: 88px; height: 88px; } }
+
+  /* CATALOG — plain list, no cards */
+  .catalog { padding: 40px 0 20px; }
+  .cat-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
+  .catalog .cat-row:last-child { border-bottom: 1px solid var(--line); }
+  @media (max-width: 700px) { .cat-row { grid-template-columns: 1fr; gap: 6px; } }
+  .cat-days { font-size: 13px; color: var(--ink-soft); letter-spacing: 1px; }
+  .cat-mid h4 { font-size: 18px; margin-bottom: 4px; }
+  .cat-mid p { font-size: 14px; color: var(--ink-soft); max-width: 560px; }
+  .cat-price { font-size: 15px; white-space: nowrap; }
+  @media (max-width: 700px) { .cat-price { margin-top: 6px; } }
+
+  /* BOOKING */
+  .booking { padding-block: 56px; border-top: 1px solid var(--line); }
+  .booking-inner { max-width: 640px; margin: 0 auto; }
+  .booking h2 { font-size: 34px; margin-bottom: 12px; text-align: center; }
+  .booking h2 { text-transform: uppercase; font-weight: 400; }
+  .booking-sub { color: var(--ink-soft); margin-bottom: 48px; text-align: center; }
+
+  .field-group { margin-bottom: 40px; }
+  .field-group-title { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 20px; }
+  label { display: block; font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 20px; }
+  .field-note { font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; }
+  input, select, textarea {
+    width: 100%; padding: 13px 0; border: none; border-bottom: 1px solid var(--line); background: transparent;
+    font-family: inherit; font-size: 15px; color: var(--ink); border-radius: 0;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); }
+
+  .chk-list { display: flex; flex-direction: column; gap: 2px; }
+  .chk { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; cursor: pointer; }
+  .chk-list .chk:last-child { border-bottom: 1px solid var(--line); }
+  .chk input { width: auto; flex-shrink: 0; accent-color: var(--ink); }
+  .chk span.lbl { flex: 1; }
+  .chk span.price { color: var(--ink-soft); font-size: 13px; white-space: nowrap; }
+
+  .radio-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .radio { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+  .radio input { width: auto; accent-color: var(--ink); }
+
+  .total-strip { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); margin: 40px 0; }
+  .total-lbl { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
+  .total-val { font-size: 28px; }
+  .total-note { font-size: 12px; color: var(--ink-soft); margin-top: 6px; }
+
+  .booking-status { margin-top: 16px; font-size: 14px; }
+
+  /* CALENDAR POPUP — один клик "от", один "до" */
+  .cal-field { position: relative; }
+  .cal-field input#datesDisplay { cursor: pointer; }
+  .cal-pop {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 20;
+    width: 300px; max-width: 90vw; background: var(--bg); border: 1px solid var(--line-strong);
+    padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  .cal-pop.open { display: block; }
+  .cal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .cal-nav-btn { background: none; border: 1px solid var(--line); width: 28px; height: 28px; cursor: pointer; font-size: 15px; color: var(--ink); }
+  .cal-nav-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .cal-title { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+  .cal-dow, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-dow { margin-bottom: 4px; }
+  .cal-dow span { font-size: 10px; text-align: center; color: var(--ink-soft); letter-spacing: 0.5px; }
+  .cal-cell {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; cursor: pointer; border: 1px solid transparent; user-select: none;
+  }
+  .cal-cell.pad { cursor: default; }
+  .cal-cell.past { color: var(--line); cursor: not-allowed; }
+  .cal-cell.avail:hover { border-color: var(--ink); }
+  .cal-cell.sel { background: var(--ink); color: var(--bg); }
+  .cal-cell.range { background: var(--line); }
+  .cal-cell.booked { background: var(--ink-soft); color: var(--bg); cursor: not-allowed; opacity: 0.55; }
+  .cal-legend { display: flex; gap: 16px; margin-top: 10px; font-size: 11px; color: var(--ink-soft); }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .cal-legend i { width: 10px; height: 10px; display: inline-block; border: 1px solid var(--line); }
+  .cal-legend i.i-range { background: var(--line); }
+  .cal-legend i.i-booked { background: var(--ink-soft); }
+  .cal-summary { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .cal-summary strong { color: var(--ink); }
+
+  /* ACADEMY TEASER */
+  .academy-teaser { padding-block: 56px; text-align: center; border-top: 1px solid var(--line); }
+  .academy-teaser .eyebrow { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; }
+  .academy-teaser h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 18px; text-transform: lowercase; }
+  .academy-teaser p { color: var(--ink-soft); max-width: 480px; margin: 0 auto 32px; }
+
+  /* PASSPORT COMPACT — тихий бонус внизу, рядом с академией, не отвлекает от покупки */
+  .passport-compact { padding-block: 48px; text-align: center; border-top: 1px solid var(--line); padding-top: 48px; }
+  .passport-compact .eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .passport-compact h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--ink-soft); }
+  .passport-compact p { font-size: 14px; color: var(--ink-soft); max-width: 460px; margin: 0 auto 20px; }
+  .passport-toggle { background: none; border: none; font-family: inherit; font-size: 13px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+  .passport-toggle:hover { color: var(--ink); }
+  .passport-compact .levels-list { margin-top: 36px; text-align: left; }
+
+  /* FOOTER */
+  footer { padding: 48px 0; border-top: 1px solid var(--line); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--ink-soft); }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  /* FLOATING CONTACT WIDGET — плавающая кнопка связи, всегда на виду */
+  .float-contact { position: fixed; bottom: 24px; right: 24px; z-index: 50; display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .float-contact-label { background: var(--ink); color: #fff; font-size: 13px; letter-spacing: 0.5px; padding: 10px 16px; border-radius: 20px; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+  .float-contact:hover .float-contact-label { opacity: 1; transform: translateX(0); }
+  .float-contact-icon { width: 54px; height: 54px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.25); transition: transform 0.2s; }
+  .float-contact:hover .float-contact-icon { transform: scale(1.06); }
+  .float-contact-icon svg { width: 24px; height: 24px; }
+  @media (max-width: 640px) { .float-contact { bottom: 16px; right: 16px; } .float-contact-label { display: none; } .float-contact-icon { width: 48px; height: 48px; } }
+
+  /* MODAL — детализация маршрута */
+  .tile, .cat-row { cursor: pointer; }
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(10,10,10,0.85); padding: 24px; overflow-y: auto; }
+  .modal-overlay.open { display: block; }
+  .modal { max-width: 780px; margin: 40px auto; background: var(--bg); border: 1px solid var(--line-strong); }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 28px 28px 20px; border-bottom: 1px solid var(--line); }
+  .modal-head h3 { font-size: 24px; margin-bottom: 6px; }
+  .modal-tagline { color: var(--ink-soft); font-size: 14px; }
+  .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--ink); line-height: 1; padding: 4px; }
+  .modal-meta { display: flex; gap: 28px; padding: 18px 28px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .modal-meta div strong { display: block; font-size: 16px; }
+  .modal-map { width: 100%; height: 320px; }
+  .modal-points { padding: 8px 28px 28px; }
+  .modal-point { padding: 16px 0; border-top: 1px solid var(--line); }
+  .modal-point-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+  .modal-point-num { font-size: 12px; color: var(--ink-soft); mono: 1; }
+  .modal-point-name { font-weight: 600; }
+  .modal-point-info { font-size: 14px; color: var(--ink-soft); margin-bottom: 4px; }
+  .modal-point-tip { font-size: 13px; color: var(--ink-soft); font-style: italic; }
+  .modal-note { padding: 20px 28px; font-size: 14px; color: var(--ink-soft); }
+  .modal-schedule { padding: 8px 28px 8px; }
+  .schedule-day-title { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); margin: 28px 0 4px; }
+  .schedule-day-title:first-child { margin-top: 8px; }
+  .schedule-item { display: grid; grid-template-columns: 60px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .schedule-time { font-size: 13px; color: var(--ink-soft); }
+  .schedule-title { font-weight: 600; margin-bottom: 4px; }
+  .schedule-tip { font-size: 13px; color: var(--ink-soft); font-style: italic; }
+  @media (max-width: 480px) { .schedule-item { grid-template-columns: 44px 1fr; gap: 10px; } }
+  .modal-facts { padding: 8px 28px 28px; border-top: 1px solid var(--line); margin-top: 12px; }
+  .modal-facts ul { padding: 16px 0 0 18px; }
+  .modal-facts li { font-size: 13px; color: var(--ink-soft); margin-bottom: 8px; }
+
+/* Hero brand: original supplied logo, white on photography. */
+.hero-brand { width: clamp(220px, 32vw, 420px); margin: 0; line-height: 0; mix-blend-mode: normal; }
+.hero-brand img { display: block; width: 100%; height: auto; filter: none; }
+
+/* Preserve the original textured mark; typeset the wordmark separately. */
+.hero-brand { line-height: normal; }
+.hero-logo-texture { display: block; width: 100%; aspect-ratio: 420 / 205; }
+.hero-logo-texture { background: url('/photos/logo-compact.png') center top / 100% auto no-repeat; mask-image: none; filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+.hero-brand { mix-blend-mode: screen; }
+.hero-logo-wordmark { display: block; color: white; font-family: Arial, Helvetica, sans-serif; font-size: clamp(14px, 1.8vw, 24px); font-weight: 400; letter-spacing: .4em; text-indent: .4em; white-space: nowrap; line-height: 1.5; margin-top: .15em; }
+  .rental-prices { padding-block: 40px 48px; }
+  .rental-prices h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 400; margin-bottom: 12px; }
+  .prices-description, .prices-note { color: var(--ink-soft); font-size: 13px; line-height: 1.6; }
+  .prices-scroll { overflow-x: auto; margin-top: 24px; }
+  .prices-table { width: 100%; border-collapse: collapse; font-family: inherit; font-size: 15px; }
+  .prices-table th, .prices-table td { padding: 18px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; white-space: nowrap; }
+  .prices-table th { background: rgba(0,0,0,.035); vertical-align: top; }
+  .prices-table th:first-child, .prices-table td:first-child { text-align: left; }
+  .prices-months { display: block; font-size: 11px; color: var(--ink-soft); margin-top: 6px; line-height: 1.6; }
+  .prices-note { margin-top: 14px; }
+  @media (max-width: 640px) {
+    .rental-prices { padding-block: 32px; }
+    .prices-table { font-size: 11px; }
+    .prices-table th, .prices-table td { padding: 12px 5px; white-space: normal; }
+    .prices-table td { white-space: nowrap; }
+    .prices-months { font-size: 9px; }
+  }
+
+/* Unified heading typography, matching the introduction. */
+h1, h2, h3, h4,
+.passport-compact h3 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.intro h1, .section-head h2, .booking h2,
+.academy-teaser h2, .rental-prices h2, .passport-compact > h3 {
+  font-size: clamp(25px, 3vw, 36px);
+  letter-spacing: -1px;
+}
+
+/* Section headings and copy aligned to the left. */
+.section-head, .booking h2, .booking-sub, .academy-teaser,
+.passport-compact, .rental-prices > h2 { text-align: left; }
+.section-head > p, .academy-teaser > p, .passport-compact > p,
+.booking-inner { margin-left: 0; margin-right: auto; }
+
+/* Consistent sentence-case black headings. */
+h1, h2, h3, h4, .booking h2, .academy-teaser h2,
+.passport-compact h3 {
+  color: #0A0A0A;
+  text-transform: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+}
+
+.rental-terms { max-width: 720px; margin: 0 0 12px; font-size: 15px; line-height: 1.7; color: var(--ink); }
+
+.equipment { padding-block: 24px 32px; }
+.equipment h2 { font-size: clamp(25px, 3vw, 36px); letter-spacing: -1px; margin-bottom: 12px; }
+.equipment > p { font-size: 15px; margin-bottom: 20px; }
+.product-details { border-bottom: 1px solid var(--line); padding-block: 16px; }
+.product-details summary { cursor: pointer; font-size: 14px; color: var(--ink); }
+.product-details[open] summary { margin-bottom: 20px; }
+.equipment-list { padding-left: 20px; font-size: 14px; line-height: 1.9; }
+.product-link { border: 0; padding: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.intro-actions { align-items: center; gap: 20px; }
+.intro .product-terms { font-size: 14px; }
+.footer-extra { padding-bottom: 28px; }
+.footer-extra .product-details { max-width: 720px; margin-top: 12px; }
+.footer-extra .levels-list { margin-top: 24px; }
+.footer-extra p { font-size: 14px; }
+
+/* Compact rental FAQ */
+.rental-faq { padding-block: 24px 32px; }
+.rental-faq summary { list-style: none; cursor: pointer; color: #000; }
+.rental-faq summary::-webkit-details-marker { display: none; }
+.rental-faq summary:focus-visible { outline: 2px solid #000; outline-offset: 5px; }
+.faq-toggle { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--line); padding: 16px 0; font-size: 16px; font-weight: 400; }
+.faq-toggle::after, .faq-item > summary::after { content: '+'; flex-shrink: 0; }
+.faq-panel[open] > .faq-toggle::after, .faq-item[open] > summary::after { content: '−'; }
+.faq-list { max-width: 880px; padding-top: 12px; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item > summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 16px; line-height: 1.5; }
+.faq-item p { margin: 0; padding: 0 32px 22px 0; font-size: 14px; line-height: 1.8; color: #000; }
+@media(max-width: 640px) { .faq-toggle { padding: 16px 0; } .faq-item > summary { font-size: 15px; } }
+
+.footer-info { display:flex; flex-wrap:wrap; gap:32px 80px; padding-bottom:32px; font-size:13px; line-height:1.8; }
+.footer-info nav,.footer-info > div { display:flex; flex-direction:column; gap:8px; }
+.footer-info a { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.footer-label { color:#000; margin-bottom:4px; }
+.footer-links { flex-wrap:wrap; }
+
+.jimny-specs { margin: 0; max-width: 720px; font-size: 14px; line-height: 1.6; }
+.jimny-specs > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; padding: 10px 0; }
+.jimny-specs dt { color: var(--ink-soft); }
+.jimny-specs dd { margin: 0; color: var(--ink); text-align: right; }
+
+/* Olive film: soft contrast, muted greens and fine grain. */
+.hero-slide img, .photo-strip-track img, .break-photo img, .tile img {
+  filter: url("#amber-film-grade") brightness(0.92);
+}
+@media (max-width: 640px) { .hero-slide img { object-position: 12% center; } }
+
+/* Scale the complete logo together, retaining its original proportions. */
+.hero-brand { transform: translate(-50%, -50%) scale(0.8); transform-origin: center; }
+
+.hero-slide::before { content: ''; position: absolute; inset: 0; background: url("data:image/jpeg;base64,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") center / cover no-repeat; filter: url("#amber-film-grade") brightness(0.92); }
+.hero-slide picture { position: relative; display: block; width: 100%; height: 100%; }
+@media(max-width:640px) { .hero-slide::before { background-position:12% center; } }
+
+.prices-disclosure summary { display:flex; align-items:center; justify-content:space-between; padding:20px 0; border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); cursor:pointer; list-style:none; font-size:clamp(18px,3vw,26px); font-weight:500; }
+.prices-disclosure summary::-webkit-details-marker { display:none; }
+.prices-toggle { font-size:28px; font-weight:400; transition:transform .2s; }
+.prices-disclosure[open] .prices-toggle { transform:rotate(45deg); }
+.prices-content { padding-top:24px; }
+.prices-disclosure summary:focus-visible { outline:2px solid var(--ink); outline-offset:5px; }
+
+.rental-faq > .faq-panel > .faq-toggle { border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); padding:20px 0; font-size:clamp(18px,3vw,26px); font-weight:500; }
+.rental-faq .faq-list { max-width:none; }
+
+.video-journal{padding-top:30px;padding-bottom:30px}.video-journal details{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}.video-journal summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:clamp(18px,3vw,26px)}.video-journal summary::-webkit-details-marker{display:none}.video-journal summary::after{content:'+'}.video-journal details[open] summary::after{content:'−'}.video-journal summary:focus-visible{outline:2px solid;outline-offset:4px}.video-journal .video-note{color:var(--ink-soft);font-size:14px;padding-bottom:24px}.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;padding-bottom:24px}.video-grid:empty{display:none}.video-grid video{display:block;width:100%;max-height:70vh;background:#111;object-fit:contain}.video-grid h3{font-size:15px;margin-top:12px}.video-grid p{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.travel-routes{padding-top:35px;padding-bottom:40px}.travel-routes h2{font-size:clamp(23px,4vw,34px);margin-bottom:28px}.travel-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.travel-route-grid article{border-top:1px solid var(--line-strong);padding-top:22px}.travel-route-grid h3{font-size:21px;margin-bottom:16px}.travel-route-grid p{font-size:14px;margin-bottom:18px}.travel-route-grid .route-status{font-size:12px;color:var(--ink-soft)}@media(max-width:640px){.travel-route-grid{grid-template-columns:1fr;gap:28px}}
+.launch-routes{padding-top:28px;padding-bottom:70px;scroll-margin-top:24px}.routes-heading{max-width:720px;margin-bottom:40px}.routes-kicker{font-size:11px;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:18px}.routes-heading h2{font-size:clamp(32px,5vw,54px);font-weight:500;margin-bottom:22px}.routes-heading>p:last-child{font-size:15px;line-height:1.8;color:var(--ink-soft)}.route-row{display:grid;grid-template-columns:48px minmax(0,1fr) 230px;gap:25px;border-top:1px solid var(--line-strong);padding:30px 0}.route-index{font-size:13px;color:var(--ink-soft);padding-top:3px}.route-label{font-size:10px;letter-spacing:.07em;margin-bottom:14px;color:var(--ink-soft)}.route-row h3{font-size:clamp(22px,3vw,30px);font-weight:500;margin-bottom:18px}.route-row p{line-height:1.8}.route-row h3+p{font-size:14px;max-width:570px}.route-detail{font-size:12px;color:var(--ink-soft);margin-top:16px}.route-actions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px}.route-actions .product-link{font-size:12px;text-align:left}.route-cta{font-size:12px;border:1px solid var(--ink);padding:13px 15px;text-decoration:none;display:inline-block}.route-cta:hover{background:var(--ink);color:var(--bg)}.route-cta:focus-visible{outline:2px solid;outline-offset:4px}.routes-footnote{border-top:1px solid var(--line-strong);padding-top:20px;font-size:12px;color:var(--ink-soft);line-height:1.8}@media(max-width:760px){.route-row{grid-template-columns:24px minmax(0,1fr);gap:12px;padding:26px 0}.route-actions{grid-column:2;gap:15px;margin-top:10px}.launch-routes{padding-bottom:40px}.routes-heading{margin-bottom:26px}}
+</style>
+
+<style id="quiet-disclosures">
+/* Quiet information cards, 2026-10-30 */
+.video-journal.wrap,.rental-faq.wrap,.rental-prices.wrap{padding-top:8px;padding-bottom:8px}
+.video-journal details,.rental-faq > .faq-panel,.prices-disclosure{border:0;border-radius:18px;background:rgba(255,255,255,.58);overflow:hidden}
+.video-journal summary,.rental-faq > .faq-panel > .faq-toggle,.prices-disclosure > summary{border:0;padding:26px 28px;font-family:Arial,Helvetica,sans-serif;font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.3;gap:20px;transition:background .2s}
+.video-journal summary:hover,.rental-faq > .faq-panel > .faq-toggle:hover,.prices-disclosure > summary:hover{background:rgba(255,255,255,.45)}
+.video-journal summary::after,.rental-faq > .faq-panel > .faq-toggle::after,.prices-toggle{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:rgba(0,0,0,.045);font:300 23px/1 Arial,sans-serif}
+.video-journal .video-note,.video-journal .video-grid,.rental-faq .faq-list,.prices-content{padding-left:28px;padding-right:28px}
+.rental-faq .faq-list{padding-bottom:24px}
+.rental-faq .faq-item{border:0;border-radius:10px;margin-top:8px;background:rgba(255,255,255,.45);padding:0 18px}
+.faq-toggle,.product-details{border:0}
+.video-journal{margin-top:24px}
+.rental-prices{margin-bottom:24px}
+@media(max-width:640px){.video-journal summary,.rental-faq > .faq-panel > .faq-toggle,.prices-disclosure > summary{padding:22px 20px;font-size:20px}.video-journal .video-note,.video-journal .video-grid,.rental-faq .faq-list,.prices-content{padding-left:20px;padding-right:20px}.video-journal details,.rental-faq > .faq-panel,.prices-disclosure{border-radius:14px}}
+</style>
+<style id="routes-disclosure-style">
+.launch-routes.wrap{padding-top:24px;padding-bottom:8px}
+.routes-disclosure{border:0;border-radius:18px;background:rgba(255,255,255,.58);overflow:hidden}
+.routes-disclosure>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 28px;font:500 clamp(20px,2.2vw,28px)/1.3 Arial,Helvetica,sans-serif;letter-spacing:-.025em}
+.routes-disclosure>summary::-webkit-details-marker{display:none}
+.routes-disclosure>summary::after{content:'+';display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:rgba(0,0,0,.045);font:300 23px/1 Arial,sans-serif}
+.routes-disclosure[open]>summary::after{content:'−'}
+.routes-disclosure>summary:hover{background:rgba(255,255,255,.45)}
+.routes-disclosure>summary:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.routes-disclosure-content{padding:0 28px 28px}
+.routes-disclosure .route-row{border:0;background:rgba(255,255,255,.4);border-radius:12px;padding:22px;margin-top:12px}
+@media(max-width:640px){.routes-disclosure>summary{padding:22px 20px;font-size:20px}.routes-disclosure-content{padding:0 20px 20px}.routes-disclosure .route-row{padding:18px}.routes-disclosure{border-radius:14px}}
+</style><style>
+.photo-strip-track .interior-water-wide { width:462px; }
+.photo-strip-track .interior-water-wide img { width:100%;height:100%;object-fit:cover;object-position:50% 65%; }
+@media(max-width:640px){.photo-strip-track .interior-water-wide{width:284px;}}
+</style>
+<style id="november-photo-sizing">
+.photo-strip-track .nov-wide{width:462px;}
+.photo-strip-track .nov-wide img{width:100%;height:100%;object-fit:cover;transform:none;}
+.photo-strip-track .nov-lights img{object-position:50% 57%;}
+.photo-strip-track .nov-fire img{object-position:50% 40%;}
+.photo-strip-track .nov-tent img{object-position:50% 35%;}
+@media(max-width:640px){.photo-strip-track .nov-wide{width:284px;}}
+</style>
+<style id="vne-lowercase">html body, html body * { text-transform: lowercase !important; } html body input, html body textarea { text-transform: none !important; }</style>
+<style id="booking-uppercase">html body #booking h2, html body #booking h2 * { text-transform: uppercase !important; }</style>
+<style id="rental-discount">.prices-table .price-before{display:block;font-size:11px;opacity:.55;font-weight:normal}.prices-table .price-now{display:block;font-weight:600;margin-top:4px}</style>
+<style id="hero-discount-style">
+.hero-discount{position:absolute;top:max(28px,env(safe-area-inset-top));right:32px;z-index:3;display:flex;flex-direction:column;gap:5px;padding:18px 22px;color:#fff;background:rgba(23,29,23,.58);border:1px solid rgba(255,255,255,.45);text-decoration:none;backdrop-filter:blur(8px);font-family:Arial,Helvetica,sans-serif;}
+.hero-discount strong{font-size:48px;font-weight:400;line-height:1;letter-spacing:-2px}.hero-discount span{font-size:13px;letter-spacing:.03em}.hero-discount small{font-size:11px;margin-top:5px;opacity:.85}.hero-discount:hover{background:rgba(23,29,23,.8)}.hero-discount:focus-visible{outline:2px solid white;outline-offset:5px}
+@media(max-width:640px){.hero-discount{top:max(20px,env(safe-area-inset-top));right:20px;padding:14px 16px}.hero-discount strong{font-size:38px}.hero-discount span{font-size:12px}}
+</style>
+<style id="equipment-cards-20261123">
+.kit-section{padding-top:48px;padding-bottom:40px}.kit-section h2{font-size:clamp(28px,4vw,44px);font-weight:400;margin:0 0 18px}.kit-intro{max-width:760px;line-height:1.6;margin-bottom:28px}.kit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.kit-card{border-top:1px solid #aaa;padding:18px 0}.kit-section h3{font-size:20px;margin:0 0 12px;font-weight:500}.kit-section p{line-height:1.65}.kit-feature{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:30px 0}.kit-feature img{width:100%;height:auto;display:block;filter:url("#amber-film-grade") brightness(.92)}.kit-bring{border-top:1px solid #aaa;padding-top:24px}.kit-bring p{max-width:900px}@media(max-width:640px){.kit-grid{grid-template-columns:1fr 1fr;gap:16px}.kit-feature{grid-template-columns:1fr;gap:20px}.kit-section h3{font-size:18px}}@media(max-width:380px){.kit-grid{grid-template-columns:1fr}}
+</style>
+<style id="kit-visual-style">
+.kit-stories{margin:36px 0 48px}.kit-story{display:grid;grid-template-columns:1.15fr 1fr;margin:0 0 28px;background:#deded9;overflow:hidden}.kit-story-photo{aspect-ratio:4/3;overflow:hidden}.kit-story-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:url("#amber-film-grade") brightness(.92)}.kit-story:first-child .kit-story-photo img{object-position:50% 38%}.kit-story:nth-child(2) .kit-story-photo{aspect-ratio:1/1}.kit-story:nth-child(2) .kit-story-photo img{object-position:center}.kit-story:nth-child(4) .kit-story-photo img{object-position:50% 57%}.kit-story-copy{padding:clamp(24px,4vw,56px);align-self:center}.kit-story-copy span{font-size:13px;letter-spacing:.08em;color:#585b53}.kit-section .kit-story-copy h3{font-size:clamp(25px,3vw,38px);font-weight:400;line-height:1.2;margin:20px 0}.kit-story-copy p{font-size:18px;max-width:440px}.kit-story:nth-child(even) .kit-story-photo{order:2}.kit-inventory-title{margin-bottom:24px!important}@media(max-width:700px){.kit-story{grid-template-columns:1fr;margin-bottom:20px}.kit-story:nth-child(even) .kit-story-photo{order:0}.kit-story-copy{padding:24px}.kit-story-copy p{font-size:16px}.kit-story-photo{aspect-ratio:4/3}.kit-story:nth-child(2) .kit-story-photo{aspect-ratio:1/1}}
+</style><style id="founder-instructions-style">
+.founder-story,.instruction-section{padding-top:56px;padding-bottom:56px;border-top:1px solid #b9b9b3}.founder-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.founder-layout figure{margin:0;position:sticky;top:24px}.founder-layout img{display:block;width:100%;height:auto;filter:url("#amber-film-grade") brightness(.92)}.section-eyebrow{font-size:13px;letter-spacing:.08em;color:#62645e}.founder-story h2,.instruction-section h2{font-size:clamp(28px,4vw,44px);font-weight:400;line-height:1.2;margin:18px 0 24px}.founder-copy p,.instruction-section p{line-height:1.7}.founder-lead{font-size:20px}.instruction-intro{max-width:760px}.instruction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}.instruction-placeholder{aspect-ratio:16/9;background:#d7d8d2;border:1px solid #b8bab2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#595e52}.instruction-placeholder span{font-size:13px}.instruction-placeholder strong{font-weight:400;font-size:18px}.instruction-card h3{font-size:20px;font-weight:400;margin:20px 0 10px}.instruction-card p{font-size:15px;margin:0}@media(max-width:800px){.founder-layout{grid-template-columns:1fr;gap:28px}.founder-layout figure{position:static}.instruction-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}@media(max-width:460px){.instruction-grid{grid-template-columns:1fr}.founder-story,.instruction-section{padding-top:36px;padding-bottom:36px}}
+</style><style id="trip-note-style">.trip-note{padding-top:48px;padding-bottom:48px;border-top:1px solid #b9b9b3}.trip-note h2{font-size:clamp(28px,4vw,44px);font-weight:400;line-height:1.2;margin:18px 0 24px}.trip-note h3{font-size:21px;font-weight:400;margin:0 0 16px}.trip-note p,.trip-note li{line-height:1.7}.trip-note-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:32px 0}.trip-note-grid article{border-top:1px solid #b9b9b3;padding-top:22px}.trip-note ul{padding-left:22px;margin:0}.trip-note li{margin-bottom:10px}.trip-delivery{background:#deded9;padding:32px}.trip-delivery p{max-width:850px}@media(max-width:640px){.trip-note-grid{grid-template-columns:1fr;gap:22px}.trip-delivery{padding:24px}}</style><style id="faq-topics-style">.faq-heading{font-size:clamp(28px,4vw,44px);font-weight:400;margin:0 0 24px}.faq-topics{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:32px}.faq-topics a{font-size:15px;text-underline-offset:5px}.faq-topic{margin:32px 0;scroll-margin-top:28px}.faq-topic>h3{font-size:22px;font-weight:400;margin:0 0 16px}.faq-topic .faq-list{margin:0}.faq-topic .faq-item summary{line-height:1.5}@media(max-width:640px){.faq-topics{gap:14px 20px}.faq-topic>h3{font-size:20px}}</style><style id="included-extras-style">.included-extras{padding-top:44px;padding-bottom:44px;border-top:1px solid #b9b9b3}.included-extras h2{font-size:clamp(28px,4vw,44px);font-weight:400;line-height:1.2;margin:0 0 30px}.included-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}.included-card{background:#deded9;padding:30px;min-width:0}.included-extras h3{font-size:23px;font-weight:400;margin:14px 0 20px}.included-extras p,.included-extras li{line-height:1.7}.included-card ul{padding-left:20px}.included-card li{margin:10px 0}.extras-prices{margin:0}.extras-prices>div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #b9b9b3}.extras-prices dd{margin:0;white-space:nowrap}.included-bottom{padding-top:20px;max-width:950px}@media(max-width:700px){.included-columns{grid-template-columns:1fr}.included-card{padding:24px}.extras-prices>div{flex-wrap:wrap}}</style><style id="booking-four-steps-style">#booking .booking-inner{max-width:none;width:100%}#booking .booking-four-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:36px 0;text-align:left}#booking .booking-step{border-top:1px solid #aaa;padding-top:20px;min-width:0}#booking .booking-step>span{font-size:14px;color:#62645e}#booking .booking-step h3{font-size:23px;font-weight:400;line-height:1.3;margin:18px 0 14px}#booking .booking-step p{font-size:16px;line-height:1.7;margin:0}#booking .booking-key-terms{background:#deded9;padding:24px;text-align:left;margin:0 0 28px}#booking .booking-key-terms p{font-size:15px;line-height:1.7;margin:8px 0}@media(max-width:1000px){#booking .booking-four-steps{grid-template-columns:1fr 1fr}}@media(max-width:600px){#booking .booking-four-steps{grid-template-columns:1fr;gap:24px}#booking .booking-step h3{font-size:22px}#booking .booking-key-terms{padding:20px}}
+</style><style id="trip-calc-style">.trip-calc{padding-top:48px;padding-bottom:48px;border-top:1px solid #aaa}.trip-calc h2{font-size:clamp(28px,4vw,44px);font-weight:400}.trip-calc p{line-height:1.65}.calc-layout{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:28px 0}.calc-dates{display:grid;grid-template-columns:1fr 1fr;gap:16px}.calc-dates label{display:flex;flex-direction:column;gap:10px;min-width:0}.calc-controls input[type=date],.calc-controls select{width:100%;min-width:0;box-sizing:border-box;padding:12px;background:#f5f5f0;color:#111;border:1px solid #888;font:inherit}.calc-controls fieldset{border:1px solid #aaa;margin:24px 0;padding:20px}.calc-controls fieldset label{display:flex;align-items:start;gap:12px;margin:16px 0;line-height:1.5}.calc-controls input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#344337}.calc-result{background:#deded9;padding:24px;align-self:start}.calc-result .calc-total{font-size:23px;border-top:1px solid #aaa;padding-top:20px}.calc-help,.calc-caution,.calc-dates small{font-size:14px}.calc-delivery-label{display:block}.calc-delivery-label select{margin-top:10px}@media(max-width:760px){.calc-layout{grid-template-columns:1fr}.calc-dates{grid-template-columns:1fr}.calc-result{padding:20px}}
+</style>
+<style id="hero-condensed-font">
+@font-face{font-family:'Hero Condensed';font-style:normal;font-weight:300;font-display:swap;src:url('/photos/hero-condensed.ttf') format('truetype')}
+.hero-logo-wordmark{font-family:'Hero Condensed','Arial Narrow',sans-serif;font-weight:300;letter-spacing:.19em;text-indent:.19em;font-size:clamp(19px,2.2vw,29px);text-transform:uppercase;line-height:1.5}
+</style>
+<style id="site-condensed-font">
+/* Narrow, light typography matching the supplied reference. */
+body,body *{font-family:'Hero Condensed','Arial Narrow',sans-serif!important}
+body{font-weight:300;letter-spacing:.035em}
+h1,h2,h3,h4,h5,h6{font-weight:300;letter-spacing:.08em}
+button,input,select,textarea{font-weight:300;letter-spacing:.035em}
+strong,b{font-weight:600}
+.hero-logo-wordmark{letter-spacing:.19em}
+</style>
+<style id="arrival-style">.arrival{padding-top:48px;padding-bottom:48px;border-top:1px solid #b9b9b3}.arrival h2{font-size:clamp(28px,4vw,44px);font-weight:300;margin:16px 0 20px}.arrival p{line-height:1.65}.arrival-intro{max-width:720px}.arrival-route{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:24px;background:#deded9;padding:32px;margin-top:28px}.arrival-route>div{display:flex;flex-direction:column;gap:10px;text-align:center;align-items:center}.arrival-route strong{font-size:24px;font-weight:400}.arrival-route small{font-size:15px}.arrival-symbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid #73796d;border-radius:50%;font-size:27px}.arrival-distance strong{font-size:36px}.arrival-line{letter-spacing:0;color:#59674e}.arrival-caption{font-size:14px;color:#575d53;margin-top:16px;max-width:1000px}.arrival-options{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:30px 0}.arrival-options article{padding:28px;border:1px solid #a8aea1}.arrival-options h3{font-size:26px;margin:15px 0}.arrival-airport{background:#e4e7de}.arrival-price{font-size:32px;font-weight:400;display:block}.arrival-price small{display:block;font-size:15px}.arrival .product-link{display:inline-block;margin-top:12px;line-height:1.5}@media(max-width:640px){.arrival-route{grid-template-columns:1fr;padding:24px;gap:20px}.arrival-options{grid-template-columns:1fr}.arrival-options article{padding:22px}.arrival-route .arrival-distance{padding:18px 0;border-block:1px solid #b9beb1;width:100%}.arrival-line{display:none}}
+</style><style id="camp-contact-style">.float-contact.camp-contact-v2{--guide-height:190px;position:fixed;right:20px;bottom:0;display:block;width:112px;height:var(--guide-height);z-index:90;text-decoration:none;isolation:isolate;filter:none;-webkit-tap-highlight-color:transparent}
+.camp-contact-v2 .camp-guide-stage{position:absolute;inset:0;pointer-events:none;transform:translateY(94px);transition:transform .65s cubic-bezier(.2,.8,.25,1);animation:camp-arrive 8s cubic-bezier(.22,.8,.3,1) both}
+.camp-contact-v2 .camp-guide-puppet{display:block;width:100%;height:100%;transform-origin:50% 95%;animation:camp-breathe 5s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0002)}
+.camp-contact-v2 .camp-guide{display:block;width:100%;height:100%;overflow:visible}
+.camp-contact-v2 .camp-guide-hand{transform-origin:714px 278px;animation:camp-wave 9s ease-in-out infinite}
+.camp-contact-v2 .camp-contact-caption{position:absolute;right:88px;top:20px;width:max-content;max-width:180px;padding:10px 15px;background:#f5f1e7;color:#29372c;border:1px solid #d0cabc;border-radius:16px 16px 3px 16px;font-size:16px;line-height:1.2;white-space:nowrap;opacity:0;transform:translateY(6px);pointer-events:none;animation:camp-greeting 8s ease both;transition:opacity .25s,transform .25s;box-shadow:0 4px 16px #0001}
+.camp-contact-v2 .camp-contact-label{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));right:77px;padding:7px 12px;border-radius:18px;background:#f5f1e7;color:#29372c;border:1px solid #d0cabc;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 10px #0001;transition:opacity .25s}
+.camp-contact-v2:hover .camp-guide-stage,.camp-contact-v2:focus-visible .camp-guide-stage{animation:none;transform:translateY(0)}
+.camp-contact-v2:hover .camp-contact-caption,.camp-contact-v2:focus-visible .camp-contact-caption{animation:none;opacity:1;transform:translateY(0)}
+.camp-contact-v2:hover .camp-contact-label,.camp-contact-v2:focus-visible .camp-contact-label{opacity:0}
+.camp-contact-v2:focus-visible{outline:2px solid #b47c2e;outline-offset:4px;border-radius:16px}
+@keyframes camp-arrive{0%{transform:translateY(100%)}12%{transform:translateY(-5px)}17%,70%{transform:translateY(0)}100%{transform:translateY(94px)}}
+@keyframes camp-wave{0%,8%,42%,100%{transform:rotate(0)}14%,26%{transform:rotate(12deg)}20%,32%{transform:rotate(-10deg)}38%{transform:rotate(5deg)}}
+@keyframes camp-breathe{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(.7deg)}}
+@keyframes camp-greeting{0%,12%,100%{opacity:0;transform:translateY(6px)}20%,72%{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.float-contact.camp-contact-v2{--guide-height:156px;right:6px;width:90px}.camp-contact-v2 .camp-contact-caption{right:74px;top:12px;font-size:14px;padding:9px 12px}.camp-contact-v2 .camp-contact-label{right:65px;font-size:13px}.camp-contact-v2 .camp-guide-stage{transform:translateY(65px)}@keyframes camp-arrive{0%{transform:translateY(100%)}12%{transform:translateY(-4px)}17%,70%{transform:translateY(0)}100%{transform:translateY(65px)}}}
+@media(prefers-reduced-motion:reduce){.camp-contact-v2 .camp-guide-stage,.camp-contact-v2 .camp-guide-puppet,.camp-contact-v2 .camp-guide-hand,.camp-contact-v2 .camp-contact-caption{animation:none!important;transition:none!important}.camp-contact-v2 .camp-guide-puppet,.camp-contact-v2 .camp-guide-hand{transform:none!important}}
+</style><style id="camp-sip-style">.camp-contact-v2 .camp-guide{transform:scaleX(-1)}
+.camp-guide-rest{animation:camp-rest 24s ease-in-out 8s infinite}
+.camp-guide-sip{opacity:0;animation:camp-sip 24s ease-in-out 8s infinite}
+@keyframes camp-rest{0%,2%,16%,100%{opacity:1}4%,14%{opacity:0}}
+@keyframes camp-sip{0%,2%,16%,100%{opacity:0}4%,14%{opacity:1}}
+.camp-contact-v2:hover .camp-guide-rest,.camp-contact-v2:focus-visible .camp-guide-rest{animation:none;opacity:1}
+.camp-contact-v2:hover .camp-guide-sip,.camp-contact-v2:focus-visible .camp-guide-sip{animation:none;opacity:0}
+@media(prefers-reduced-motion:reduce){.camp-guide-rest,.camp-guide-sip{animation:none!important}.camp-guide-rest{opacity:1}.camp-guide-sip{opacity:0}}
+</style><style id="fleet-style">.fleet{padding-block:48px;border-top:1px solid #b9b9b3}.fleet h2{font-size:clamp(28px,4vw,44px);font-weight:300;margin:14px 0 20px}.fleet p{line-height:1.6}.fleet-toolbar{display:flex;align-items:end;gap:16px;flex-wrap:wrap;background:#f5f3ed;border:1px solid #d5d2c8;border-radius:16px;padding:22px;margin-top:28px}.fleet-toolbar label{display:grid;gap:8px;flex:1;min-width:150px}.fleet input{width:100%;box-sizing:border-box;min-height:48px;padding:10px;border:1px solid #aaa;background:white;border-radius:7px;font:inherit;color:#222}.fleet button,.fleet-action{font:inherit;cursor:pointer;border:1px solid #a6ac9d;border-radius:7px;padding:12px 18px;background:#f7f5ef;color:#263529;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.fleet button:focus-visible,.fleet-action:focus-visible{outline:3px solid #856323;outline-offset:3px}.fleet button:disabled{cursor:not-allowed;opacity:.65}.fleet #fleet-check,.fleet-action{background:#344536;color:white}.fleet-switch{display:flex;gap:0}.fleet-switch button{border-radius:0}.fleet-switch button:first-child{border-radius:7px 0 0 7px}.fleet-switch button:last-child{border-radius:0 7px 7px 0}.fleet-switch button[aria-pressed=true]{background:#252f26;color:white}.fleet-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}.fleet-card{border:1px solid #cfcec7;border-radius:18px;overflow:hidden;background:#faf9f5;display:flex;flex-direction:column}.fleet-visual{width:100%;aspect-ratio:2/1;background-image:url('/photos/fleet-colors-narrow-v2.webp');background-size:100% 300%;background-repeat:no-repeat}.fleet-card:nth-child(2) .fleet-visual{background-position:center 50%}.fleet-card:nth-child(3) .fleet-visual{background-position:center 100%}.fleet-card-body{padding:24px;display:flex;flex-direction:column;flex:1;align-items:start}.fleet-card h3{font-size:28px;font-weight:400;margin:16px 0 8px}.fleet-status{font-size:14px;padding:5px 10px;background:#e1e9d5;border-radius:20px}.fleet-status.busy{background:#f0d8d0;color:#723b2e}.fleet-card p{margin:8px 0 18px}.fleet-card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:4px 0 22px;line-height:1.4}.fleet-card dt{color:#73766d}.fleet-card dd{margin:0}.fleet-card .fleet-action,.fleet-card button{margin-top:auto;width:100%;box-sizing:border-box}.fleet-note,.fleet-hint{font-size:14px;color:#5e655c}.fleet-calendar-nav{display:flex;align-items:center;gap:18px;margin-top:22px}.fleet-calendar-nav h3{font-size:23px;font-weight:400;min-width:170px;text-align:center}.fleet-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.fleet-legend span{display:flex;gap:8px;align-items:center}.fleet-legend i{width:15px;height:15px;display:inline-block}.fleet .free{background:#a9ba8b}.fleet .busy{background:#cc8876}.fleet .unknown{background:#dddcd4}.fleet-scroll{overflow:auto;border:1px solid #c9cbbf;border-radius:10px;max-width:100%}.fleet table{border-collapse:separate;border-spacing:2px;width:max-content;min-width:100%;background:#f7f6f0;font-size:14px}.fleet th{font-weight:400;padding:10px 5px;min-width:42px;background:#eceee5}.fleet th small{display:block;font-size:11px}.fleet th:first-child{position:sticky;left:0;z-index:2;width:170px;min-width:170px;text-align:left;padding:14px;background:#f7f6f0;border-right:1px solid #bfc6b2}.fleet td{padding:0}.fleet td button{width:100%;height:66px;border:0;border-radius:0;padding:0;min-width:42px;color:#293325;font-size:15px}.fleet td button:disabled{opacity:1}.fleet td .selected{box-shadow:inset 0 0 0 3px #334a32}.fleet td .past{opacity:.4}.fleet [hidden]{display:none!important}.fleet-request{display:flex;flex-wrap:wrap;gap:12px}.fleet-request a{padding:12px 18px;border:1px solid #344536;border-radius:7px;text-decoration:none}.fleet-request a[aria-disabled=true]{opacity:.5;pointer-events:none}.fleet-request-note{font-size:14px}
+@media(max-width:800px){.fleet-cards{grid-template-columns:1fr}.fleet-card{max-width:540px;width:100%;margin:auto}.fleet-toolbar{padding:16px;gap:12px}.fleet-toolbar>button,.fleet-switch{width:100%}.fleet-switch button{flex:1}.fleet th:first-child{min-width:120px;width:120px;font-size:13px}.fleet-card-body{padding:20px}}
+</style><style id="fleet-refine">@media(min-width:1000px){.fleet th{min-width:22px;padding:10px 2px}.fleet td button{min-width:24px}.fleet th:first-child{width:150px;min-width:150px}}.fleet button.fleet-action{background:#344536;color:white}</style><style id="ayla-style">/* Ayla: short, separated camping scenes; existing link remains clickable. */
+.camp-contact-v2 .ayla-scene{display:none;position:absolute;inset:0;pointer-events:none}
+.camp-contact-v2 .ayla-sprite{position:absolute;bottom:0;left:0;width:100%;height:100%;background:url('/photos/ayla-scenes-v1.webp') 0 50%/300% 100% no-repeat}
+.camp-contact-v2[data-ayla=warm] .camp-guide-puppet,.camp-contact-v2[data-ayla=walk] .camp-guide-puppet{visibility:hidden}
+.camp-contact-v2[data-ayla=warm] .camp-guide-stage,.camp-contact-v2[data-ayla=walk] .camp-guide-stage{animation:none;transform:translateY(0)}
+.camp-contact-v2[data-ayla=warm] .ayla-scene,.camp-contact-v2[data-ayla=walk] .ayla-scene{display:block;animation:ayla-scene-in .4s ease both}
+.camp-contact-v2[data-ayla=warm] .ayla-sprite{clip-path:inset(0 5% 0 0);background-position:0 50%;animation:ayla-warm 2.8s ease-in-out infinite}
+.camp-contact-v2[data-ayla=walk] .ayla-scene{animation:ayla-stroll 7s ease-in-out both}
+.camp-contact-v2[data-ayla=walk] .ayla-sprite{background-position:50% 50%;animation:ayla-step .85s steps(1,end) infinite}
+.ayla-fire{position:absolute;width:28px;height:36px;left:0;bottom:30%;display:none;overflow:visible;filter:drop-shadow(0 0 5px #e7a14677)}
+.camp-contact-v2[data-ayla=warm] .ayla-fire{display:block}
+.ayla-flame{transform-origin:50% 90%;animation:ayla-flame .8s ease-in-out infinite alternate}
+.ayla-flame-inner{transform-origin:50% 90%;animation:ayla-flame .55s ease-in-out infinite alternate-reverse}
+@keyframes ayla-flame{from{transform:scale(.88,1) rotate(-4deg);opacity:.8}to{transform:scale(1.05,.9) rotate(4deg);opacity:1}}
+@keyframes ayla-step{0%,100%{background-position:50% 50%}50%{background-position:100% 50%}}
+@keyframes ayla-stroll{0%,100%{transform:translateX(0);opacity:0}10%,90%{opacity:1}50%{transform:translateX(-32px)}}
+@keyframes ayla-warm{0%,100%{transform:rotate(0)}50%{transform:rotate(-1deg) translateY(1px)}}
+@keyframes ayla-scene-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.camp-contact-v2 .ayla-scene{display:none!important}.camp-contact-v2 .camp-guide-puppet{visibility:visible!important}.ayla-flame,.ayla-flame-inner{animation:none!important}}
+/* Availability is communicated by both text and colour. */
+#fleet .fleet-card button.fleet-action{background:#456b42;color:#fff;border-color:#456b42;opacity:1}
+#fleet .fleet-card button:disabled,#fleet .fleet-card:has(.fleet-status.busy) button{background:#a94638;color:#fff;border-color:#a94638;opacity:1}
+</style><style id="ayla-calm">.camp-contact-v2 .ayla-scene{display:none!important}.camp-contact-v2 .camp-guide-puppet{animation:none!important}</style><style id="fleet-tent-style">/* Photo-matched tent: the body/roof is fixed; lid, fabric and ladder are independent. */
+#fleet #fleet-cards button.fleet-tent{--tent-image:url('/photos/fleet-colors-narrow-v2.webp');display:block;position:relative;flex:none;width:100%;margin:0;padding:0;min-height:0;border:0;border-radius:0;background:#f3f3f1;color:#263529;cursor:pointer;opacity:1;overflow:hidden;text-align:left;touch-action:manipulation}
+#fleet #fleet-cards button.fleet-tent:focus-visible{outline:3px solid #456b42;outline-offset:-4px}
+#fleet .fleet-tent-hint{display:block;min-height:44px;padding:10px 14px;border-top:1px solid #e3e1da;text-align:center;font-size:14px;line-height:24px;background:#f7f6f1;color:#263529}
+#fleet .fleet-tent [aria-hidden=true]{pointer-events:none}
+.fleet-tent-scene{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#f3f3f1;isolation:isolate}
+.fleet-tent-photo{position:absolute;inset:auto 0 2%;aspect-ratio:2/1;}
+.fleet-tent-car-image{position:absolute;inset:0;background:var(--tent-image) center var(--tent-frame)/100% 300% no-repeat;}
+.fleet-tent-body{clip-path:inset(27% 0 0);z-index:1;}
+.fleet-tent-base{position:absolute;left:17.1%;top:25.5%;width:41.8%;height:4%;background:url('/photos/tent-base-v2.svg') center/100% 100% no-repeat;z-index:3;}
+.fleet-tent-lid{position:absolute;inset:0;z-index:5;transform:translateY(0);transition:transform 750ms cubic-bezier(.4,0,.2,1) 350ms;}
+.fleet-tent-lid::before{content:"";position:absolute;left:17%;top:19%;width:42%;height:6.5%;background:url('/photos/tent-lid-v2.svg') center/100% 100% no-repeat;}
+.fleet-tent-fabric{position:absolute;left:17.3%;bottom:74.5%;width:41.4%;height:36%;z-index:2;transform:scaleY(0);transform-origin:center bottom;transition:transform 750ms cubic-bezier(.4,0,.2,1) 350ms;background:#181a1d url('/photos/tent-fabric-v2.webp') center/105% 116% no-repeat;}
+.fleet-tent-ladder{position:absolute;left:33.5%;top:26%;width:12%;height:68%;z-index:6;transform:skewX(8deg);clip-path:inset(0 0 100% 0);opacity:0;background:url('/photos/tent-ladder-v2.svg') center/100% 100% no-repeat;transition:clip-path 400ms ease-in,opacity 120ms 280ms;filter:drop-shadow(1px 1px 1px #2226);}
+.fleet-tent[data-open="true"] .fleet-tent-lid{transform:translateY(-36%);transition-delay:0ms;}
+.fleet-tent[data-open="true"] .fleet-tent-fabric{transform:scaleY(1);transition-delay:0ms;}
+.fleet-tent[data-open="true"] .fleet-tent-ladder{clip-path:inset(0 0 0 0);opacity:1;transition-delay:650ms,650ms;}
+@media(prefers-reduced-motion:reduce){.fleet-tent-scene *{transition:none!important;}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
+  <defs>
+    <filter id="amber-film-grade" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="saturate" values="0.85"/>
+      <feComponentTransfer result="filmColor">
+        <feFuncR type="table" tableValues="0.050 0.175 0.385 0.620 0.825 0.960"/>
+        <feFuncG type="table" tableValues="0.052 0.180 0.390 0.625 0.830 0.960"/>
+        <feFuncB type="table" tableValues="0.050 0.170 0.375 0.610 0.815 0.950"/>
+      </feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" stitchTiles="stitch" seed="12" result="grain"/>
+      <feColorMatrix in="grain" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.32"/></feComponentTransfer>
+      <feBlend in="filmColor" mode="soft-light"/>
+    </filter>
+  </defs>
+</svg>
+
+
+<!-- HERO: полноэкранное слайд-шоу, без подписей -->
+<div class="hero-slideshow" id="heroSlides">
+  <div class="hero-slide active"><picture><source media="(max-width: 640px)" srcset="/photos/hero-jimny-mobile.jpg"><img src="photos/hero-jimny-shore.jpg" fetchpriority="high" loading="eager" alt="Suzuki Jimny на берегу на закате"></picture></div>
+  <a href="#" class="brand hero-brand" aria-label="Вне шума — главная"><span class="hero-logo-texture" aria-hidden="true"></span><span class="hero-logo-wordmark" aria-hidden="true">ВНЕ ШУМА</span></a>
+  <a class="hero-discount" id="hero-discount" href="#rental-prices" aria-label="Скидка 20% на аренду автомобиля — посмотреть цены"><strong>−20%</strong><span>на аренду авто</span><small>смотреть цены ↗</small></a>
+  <div class="hero-dots" id="heroDots"></div>
+</div>
+
+<!-- БЕГУЩАЯ ЛЕНТА — бесконечная прокрутка фото, сразу под хиро -->
+<div class="photo-strip">
+  <div class="photo-strip-track" id="photoStripTrack">
+    <div class="photo-strip-frame"><img src="photos/strip/camp-cooking-jimny-20261123.png" alt="Приготовление еды у Suzuki Jimny с раскрытой палаткой на крыше" decoding="async" loading="lazy" width="786" height="856" style="width:auto;max-width:none;transform:none"></div>
+    
+    <div class="photo-strip-frame"><img src="photos/strip/tailgate-table-wide-20261118.png" alt="Откидной столик на задней двери Jimny с двумя тросами крепления, плиткой и кофейным набором" decoding="async" loading="lazy" width="916" height="746" style="width:auto;max-width:none;object-fit:contain;transform:none"></div>
+    <div class="photo-strip-frame nov-wide nov-lights"><img src="photos/strip/jimny-lights-20261102.jpg" alt="Jimny с гирляндой на вечернем берегу" decoding="async" loading="lazy" width="1440" height="2560"></div>
+    <div class="photo-strip-frame nov-wide nov-fire"><img src="photos/strip/campfire-kettle-20261102.jpg" alt="Чайник у костра на берегу" decoding="async" loading="lazy" width="1920" height="2560"></div>
+    <div class="photo-strip-frame nov-wide nov-tent"><img src="photos/strip/jimny-tent-camp-20261102.png" alt="Jimny с раскрытой палаткой и лагерем" decoding="async" loading="lazy" width="870" height="1100"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/stove-gas-kit-20261030.jpg" alt="Газовая плита и два баллона в багажнике Suzuki Jimny" decoding="async" loading="lazy" width="612" height="490"></div>
+    
+    
+    <div class="photo-strip-frame"><img src="photos/strip/2495-horizontal-web.jpg" alt="" decoding="async" loading="lazy" width="1600" height="900"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/strip-9.jpg" alt="" loading="lazy" width="1004" height="1100"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/cutlery-original-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1672" height="941"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_09_26.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/beach-coffee-tailgate-20261123.png" alt="Кофе на берегу рядом с откидным столиком на двери Suzuki Jimny" decoding="async" loading="lazy" width="676" height="614" style="width:auto;max-width:none;transform:none"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_09_19.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_09_11.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_58.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_48.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_37.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_31.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_07.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_01.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_07_52.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_07_45.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/coffee-clean-web.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/flower-tea-web.jpg" alt="" decoding="async" loading="lazy" width="1400" height="788"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_25_43.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/tent-close-no-logo.jpg" alt="" decoding="async" loading="lazy" width="1254" height="1254"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/hammock-retouched-v2.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_26_18.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_26_31.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/coffee-sunset-no-city-v2.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_25_26.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/cooking-mushrooms.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/window-sunset.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_26_54.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_48_30.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-13_08_25-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-13_12_04-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    
+    <div class="photo-strip-frame"><img src="photos/strip/flower-tea-174701.jpg" alt="Чай с цветами в походном чайнике" decoding="async" loading="lazy" width="1600" height="900"></div>
+  </div>
+</div>
+
+<main><section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
+<span class="section-eyebrow">Казань · Suzuki Jimny</span><h2 id="fleet-title">Выберите автомобиль и даты</h2>
+<p>Палатка на крыше и снаряжение для путешествия. Выберите даты — покажем, какой автомобиль можно запросить.</p>
+<div class="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><button type="button" id="fleet-check">Показать наличие</button><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-pressed="true">Карточки</button><button type="button" data-fleet-view="calendar" aria-pressed="false">Календарь</button></div></div>
+<p id="fleet-feedback" role="status" aria-live="polite">Проверяем календарь…</p>
+<div id="fleet-cards" class="fleet-cards"></div>
+<div id="fleet-calendar" hidden><div class="fleet-calendar-nav"><button type="button" id="fleet-prev" aria-label="Предыдущий месяц">←</button><h3 id="fleet-month"></h3><button type="button" id="fleet-next" aria-label="Следующий месяц">→</button></div><p class="fleet-legend"><span><i class="free"></i>свободен</span><span><i class="busy"></i>занят</span><span><i class="unknown"></i>уточнить</span></p><p class="fleet-hint">Нажмите день получения, затем день возврата в строке хаки. На телефоне листайте сетку вбок →</p><div class="fleet-scroll" tabindex="0" aria-label="Календарь автомобилей, горизонтальная прокрутка"><table id="fleet-grid"></table></div></div>
+<p class="fleet-note">Изображения автомобилей — визуализации цветов. Доступность подтверждаем при ответе на заявку; выбранные даты ещё не закрепляют автомобиль.</p><noscript><p>Для выбора дат включите JavaScript или напишите нам. Бежевый и серый недоступны. Хаки занят 10–13 декабря 2026 и 6–8 января 2027.</p></noscript>
+</section>
+
+  <!-- INTRO / ФИЛОСОФИЯ — сжато, по сути, без длинных абзацев -->
+  <section class="intro wrap">
+    <div class="intro-grid">
+      <h1>Меньше шума.<br>Больше присутствия.</h1>
+      <div class="intro-copy">
+        <p>Аренда Suzuki Jimny с палаткой на крыше и походным снаряжением. Выдача в Казани.</p>
+        <p class="product-terms">Без водителя · права категории B · ОСАГО включено.</p>
+        <div class="intro-actions"><a href="#booking" class="btn btn-primary">Обсудить поездку</a></div>
+      </div>
+    </div>
+  </section>
+
+<section class="wrap launch-routes" id="travel-routes" aria-labelledby="travel-routes-title"><details class="routes-disclosure"><summary id="travel-routes-title">Наши маршруты</summary><div class="routes-disclosure-content">
+<div class="routes-heading"><p class="routes-kicker">ВНЕ ШУМА · ИЗ КАЗАНИ</p><p>Большая вода, лес и время для себя. Выберите направление — мы обсудим даты, дорогу и подготовку к поездке.</p></div>
+<article class="route-row"><span class="route-index">01</span><div><p class="route-label">ЛАИШЕВСКИЙ РАЙОН · ПРОГРАММА ГОТОВА</p><h3>Шуран</h3><p>Камское море, высокий берег и лес. Утренний кофе у воды, прогулки и вечер в своём ритме.</p><p class="route-detail">Старт из Казани · длительность согласуем при бронировании</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('shuran')" type="button">Программа маршрута ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Хочу в Шуран →</a></div></article><article class="route-row"><span class="route-index">02</span><div><p class="route-label">ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Чувашский лес</h3><p>Этот маршрут строится вокруг леса: шагов по тропе, звуков крон и простого быта в лагере.</p><p class="route-detail">План: 4 дня / 3 ночи · дороги и стоянки требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('chuvash')" type="button">Программа по дням ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить направление →</a></div></article><article class="route-row"><span class="route-index">03</span><div><p class="route-label">ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Вятское кольцо</h3><p>Более длинное путешествие для тех, кому важна сама дорога.</p><p class="route-detail">План: 5 дней / 4 ночи · дороги и стоянки требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('vyatka')" type="button">Программа по дням ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить направление →</a></div></article><article class="route-row"><span class="route-index">04</span><div><p class="route-label">ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Верхний Услон / Лабышка</h3><p>Короткое путешествие, в котором Волга становится главным ориентиром.</p><p class="route-detail">План: 3 дня / 2 ночи · дороги и стоянки требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('uslon')" type="button">Программа по дням ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить направление →</a></div></article><article class="route-row"><span class="route-index">05</span><div><p class="route-label">БАШКОРТОСТАН · ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Уклы-Кая / Башкирские горы</h3><p>Скалы, лес и река Зилим. Дорога из Казани до Имендяшево и пешая прогулка к Таш-Асты и Уклы-Кая.</p><p class="route-detail">Длительность и ночёвки согласуем · подъезды требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('ukly')" type="button">Маршрут и карта ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить поездку →</a></div></article><p class="routes-footnote">Новые программы — проекты путешествий. Даты, проезд и места ночёвок подтверждаем после проверки маршрутов, до оплаты. Автомобиль выдаётся без сопровождающего; занятия с инструктором не включены.</p></div></details></section>
+  <!-- КАК ПРОХОДИТ ПОЕЗДКА — снимает тревогу "что будет после клика на бронирование" -->
+<section class="kit-section wrap" id="equipment" aria-labelledby="kit-title"><h2 id="kit-title">что входит в аренду</h2><p class="kit-intro">Jimny с палаткой и снаряжением для поездки вдвоём. Перед выездом покажем, как всем пользоваться.</p><div id="kit-visuals" class="kit-stories"><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/jimny-tent-camp-20261102.png" alt="Jimny с раскрытой палаткой и лагерем" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>01 / сон</span><h3>ваша комната на крыше</h3><p>Палатка для двоих. Внутри — матрас, две подушки и два пледа. Постельное бельё и полотенца возьмите свои.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/camp-cooking-jimny-20261123.png" alt="Приготовление еды рядом с Jimny" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>02 / кухня</span><h3>готовить на свежем воздухе</h3><p>Газовая плита, два баллона и набор посуды уже в машине. Кемпинговый стол и два стула — для завтрака или ужина на стоянке.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/coffee-sunset-no-city-v2.jpg" alt="Гейзерная кофеварка и фонарь на столе у воды" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>03 / кофе</span><h3>утро начинается с кофе</h3><p>Зёрна, ручная кофемолка, гейзерная кофеварка и кружки входят в комплект. Можно приготовить кофе там, где остановились.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/jimny-lights-20261102.jpg" alt="Jimny с гирляндой на вечернем берегу" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>04 / вечер</span><h3>свет для вашего лагеря</h3><p>Фонари и гирлянда входят в комплект. Расставьте мебель, включите свет и проведите вечер на природе.</p></div></article></div><h3 class="kit-inventory-title">весь комплект — в одном месте</h3><div class="kit-grid"><article class="kit-card"><h3>сон</h3><p>Палатка на крыше для двоих, матрас, две подушки и два пледа.</p></article><article class="kit-card"><h3>кухня</h3><p>Газовая плита, два баллона газа, сковородка, котелок, ножи, вилки, ложки и кружки.</p></article><article class="kit-card"><h3>кофе</h3><p>Кофе в зёрнах, ручная кофемолка и гейзерная кофеварка. Кофе уже включён в аренду.</p></article><article class="kit-card"><h3>мебель</h3><p>Кемпинговый стол и два стула. На задней двери Jimny — откидной столик.</p></article><article class="kit-card"><h3>свет</h3><p>Фонари и гирлянда для лагеря.</p></article><article class="kit-card"><h3>вода и мелочи</h3><p>Канистра для воды, моющее средство, губки и мыло. Топор, пила, нож, огниво и спички.</p></article></div><figure class="kit-feature"><img src="photos/strip/tailgate-table-wide-20261118.png" alt="Откидной столик на задней двери Jimny с плитой, кофеваркой и кружками" width="916" height="746" loading="lazy" decoding="async"><figcaption><h3>столик всегда под рукой</h3><p>Откидной столик закреплён на задней двери автомобиля. Удобная поверхность для кофейного набора и посуды на стоянке.</p></figcaption></figure><div class="kit-bring"><h3>что взять с собой</h3><p>Постельное бельё, полотенца, продукты, питьевую воду, одежду по погоде и личные вещи. Для автономной зарядки — свой пауэрбанк.</p><p>Спальники, коврики, электростанция, душ и туалет в комплект не входят. Утепление для холодной ночёвки обсудим до поездки.</p></div></section>
+  <section class="included-extras wrap" id="included-and-extra" aria-labelledby="included-extra-title">
+<h2 id="included-extra-title">включено и оплачивается отдельно</h2>
+<div class="included-columns">
+<article class="included-card"><span class="section-eyebrow">в стоимости аренды</span><h3>уже в машине</h3><ul>
+<li>Jimny с палаткой на крыше и инструктаж перед поездкой.</li>
+<li>Матрас, две подушки и два пледа.</li>
+<li>Кемпинговый стол, два стула и откидной столик на двери.</li>
+<li>Плита, два баллона газа и набор посуды.</li>
+<li>Кофе в зёрнах, кофемолка и гейзерная кофеварка.</li>
+<li>Фонари, гирлянда, канистра для воды и походные принадлежности.</li>
+<li>Мойка автомобиля и химчистка после возврата. Посуду нужно вымыть самостоятельно.</li>
+</ul></article>
+<article class="included-card"><span class="section-eyebrow">по желанию</span><h3>добавить к поездке</h3><dl class="extras-prices">
+<div><dt>комплект из двух раций</dt><dd>500 ₽ / сутки</dd></div>
+<div><dt>гамак</dt><dd>300 ₽ / сутки</dd></div>
+<div><dt>сапборд</dt><dd>1 000 ₽ / сутки</dd></div>
+<div><dt>самовар на дровах</dt><dd>200 ₽ / сутки</dd></div>
+</dl><p>Дополнительное снаряжение закажите заранее: подтвердим наличие и итоговую стоимость.</p></article>
+</div>
+<div class="included-bottom"><h3>расходы в дороге</h3><p>Бензин, продукты, питьевая вода, платные стоянки и дополнительные баллоны газа — за ваш счёт. Два баллона и кофе уже включены.</p><p>Подача автомобиля в аэропорт — 1 500 ₽ в одну сторону. Подача по адресу в Казани — 500 ₽. Возврат автомобиля в аэропорту согласуем отдельно.</p><p>Залог за автомобиль — 10 000 ₽. Он учитывается отдельно от аренды; порядок возврата указан в условиях.</p><a class="product-link" href="https://t.me/Talgat_Shakirov">подобрать комплект для поездки →</a></div>
+</section>
+
+<section class="equipment wrap" aria-label="Подробнее о поездке">
+    <details class="faq-panel">
+      <summary class="faq-toggle">Подробнее о поездке</summary>
+    <details class="product-details" id="jimny-specs">
+      <summary>Характеристики автомобиля</summary>
+      <dl class="jimny-specs">
+        <div><dt>Модель</dt><dd>Suzuki Jimny</dd></div>
+        <div><dt>Год выпуска</dt><dd>2020</dd></div>
+        <div><dt>Объём двигателя</dt><dd>0,7 л</dd></div>
+        <div><dt>Коробка передач</dt><dd>Автоматическая</dd></div>
+        <div><dt>Привод</dt><dd>Полный</dd></div>
+        <div><dt>Кондиционер</dt><dd>Есть</dd></div>
+        <div><dt>Количество мест</dt><dd>3 — третье сиденье раскладывается</dd></div>
+      </dl>
+    </details>
+
+      
+<p style="margin-top:20px"><a class="product-link" href="#travel-routes">Смотреть маршруты →</a></p>
+</details>
+  </section>
+
+
+
+  <!-- ВЕСЬ КАТАЛОГ — полный список маршрутов, прямое бронирование -->
+
+  <!-- ПАСПОРТ СЛОЖНОСТИ — реальная прогрессия, 9 уровней; здесь — как бонус "куда расти дальше", не барьер перед покупкой -->
+  <!-- БРОНИРОВАНИЕ -->
+
+  <section class="trip-note wrap" id="trip-checklist" aria-labelledby="trip-note-title"><span class="section-eyebrow">собираемся в дорогу</span><h2 id="trip-note-title">памятка перед поездкой</h2><p>Самое нужное — чтобы спокойно получить машину и отправиться в путь.</p><div class="trip-note-grid"><article><h3>документы и встреча</h3><ul><li>Возьмите оригиналы паспорта и водительского удостоверения.</li><li>Проверьте согласованные даты, время и место получения автомобиля.</li><li>Оплатите остаток аренды перед получением автомобиля. Порядок внесения залога согласуем при бронировании.</li><li>Если за рулём будет ещё кто-то, согласуйте второго водителя заранее.</li></ul></article><article><h3>личные вещи</h3><ul><li>Постельное бельё и полотенца — свои.</li><li>Одежда и обувь по погоде, тёплый слой на вечер.</li><li>Средства гигиены и необходимые лекарства.</li><li>Зарядные кабели и пауэрбанк. Утепление для холодной ночёвки обсудите с нами заранее.</li></ul></article><article><h3>еда и вода</h3><ul><li>Возьмите продукты и питьевую воду.</li><li>Плита, посуда, два баллона газа и кофейный набор уже в комплекте.</li><li>Хранение скоропортящихся продуктов обсудите до поездки.</li></ul></article><article><h3>маршрут и связь</h3><ul><li>Согласуйте маршрут и места остановок, проверьте прогноз погоды.</li><li>Скачайте карту для использования без интернета.</li><li>Сохраните номер менеджера: <a href="tel:+79297250006">+7 929 725-00-06</a>.</li><li>При выдаче осмотрите автомобиль и пройдите инструктаж по палатке и снаряжению.</li></ul></article></div><div class="trip-delivery"><h3>привезём автомобиль к вам</h3><p>Можем подать Jimny в аэропорт за 1 500 ₽ в одну сторону или по адресу в Казани за 500 ₽. При бронировании сообщите место и желаемое время, а для встречи в аэропорту — номер рейса.</p><p>Возможность подачи, время и стоимость доставки согласуем заранее. Место возврата также обсудим при бронировании.</p><a class="product-link" href="https://t.me/Talgat_Shakirov">согласовать доставку →</a></div></section>
+<section class="instruction-section wrap" id="instructions" aria-labelledby="instructions-title"><span class="section-eyebrow">перед поездкой</span><h2 id="instructions-title">как всё устроено</h2><p class="instruction-intro">Готовим короткие видео о машине и снаряжении. Пока проведём инструктаж при выдаче и ответим на ваши вопросы.</p><div class="instruction-grid"><article class="instruction-card"><div class="instruction-placeholder"><span>01</span><strong>видео в работе</strong></div><h3>палатка на крыше</h3><p>Как раскрыть и сложить палатку, установить лестницу и проверить крепления.</p></article><article class="instruction-card"><div class="instruction-placeholder"><span>02</span><strong>видео в работе</strong></div><h3>откидной столик</h3><p>Как разложить столик на двери и закрепить его перед поездкой.</p></article><article class="instruction-card"><div class="instruction-placeholder"><span>03</span><strong>видео в работе</strong></div><h3>плита и газ</h3><p>Как подключить баллон, пользоваться плитой и завершить приготовление.</p></article><article class="instruction-card"><div class="instruction-placeholder"><span>04</span><strong>видео в работе</strong></div><h3>кофейный набор</h3><p>Как пользоваться кофемолкой и гейзерной кофеваркой.</p></article><article class="instruction-card"><div class="instruction-placeholder"><span>05</span><strong>видео в работе</strong></div><h3>свет и лагерь</h3><p>Как установить мебель, разместить фонари и гирлянду.</p></article><article class="instruction-card"><div class="instruction-placeholder"><span>06</span><strong>видео в работе</strong></div><h3>перед выездом</h3><p>Что проверить у палатки, дверного столика и снаряжения перед движением.</p></article></div></section>
+<section class="arrival wrap" id="arrival" aria-labelledby="arrival-title">
+<span class="section-eyebrow">прилетаете в Казань?</span>
+<h2 id="arrival-title">Где получить автомобиль</h2>
+<p class="arrival-intro">Выберите один из двух вариантов при бронировании.</p>
+<div class="arrival-options">
+<article class="arrival-airport"><span class="section-eyebrow">01 · мы привезём машину</span><h3>В аэропорту Казани</h3><strong class="arrival-price">1 500 ₽ <small>за подачу автомобиля</small></strong><p>Вы прилетаете — мы привозим Jimny в аэропорт. Ехать за машиной в город не нужно.</p><p>При бронировании сообщите номер рейса. Время и место встречи согласуем заранее.</p><a class="product-link" href="https://t.me/Talgat_Shakirov">выбрать подачу в аэропорт →</a></article>
+<article><span class="section-eyebrow">02 · вы приезжаете к нам</span><h3>У «Казань Молла»</h3><strong class="arrival-price">Без доплаты за подачу</strong><p>Машина будет ждать на парковке: Казань, ул. Павлюхина, 91. Точную точку встречи пришлём заранее.</p><p><strong>Из аэропорта на такси: ≈ 23 км, обычно 30–45 минут.</strong> Такси оплачиваете отдельно. Время зависит от пробок.</p><a class="product-link" href="https://yandex.ru/maps/?rtext=55.60844%2C49.29824~55.768603%2C49.148222&amp;rtt=auto" target="_blank" rel="noopener">маршрут до точки выдачи →</a></article>
+</div><p class="arrival-caption">Оба варианта — по предварительной брони. Получение с 14:00; другое время согласуем заранее. Подача по адресу в Казани — 500 ₽. Место возврата обсуждаем отдельно.</p></section>
+
+<section class="founder-story wrap" id="founder-story" aria-labelledby="founder-title"><div class="founder-layout"><figure><img src="photos/strip/own-20261026-10_08_26.jpg" alt="Талгат рядом с Suzuki Jimny и палаткой на крыше" width="1400" height="933" loading="lazy" decoding="async"></figure><div class="founder-copy"><span class="section-eyebrow">Талгат · создатель проекта</span><h2 id="founder-title">Как появилось «Вне шума»</h2><p class="founder-lead">Мне всегда хотелось, чтобы путешествие начиналось не с долгой подготовки и списка нерешённых вопросов, а с простого решения: собраться и поехать.</p><p>На эту мысль меня вдохновили японская культура путешествий и Overland Campers Japan. Мне близко их внимание к дороге, автомобилю и деталям в лагере. Не просто добраться до места, а прожить весь путь — с остановками, кофе, ужином у костра и временем, которое принадлежит тебе.</p><p>Так родилась идея «Вне шума»: подготовить Suzuki Jimny, собрать в нём всё необходимое для путешествия и продумать маршруты, по которым можно отправиться самостоятельно. В машине уже есть палатка на крыше, спальное место, свет, походная кухня и снаряжение для отдыха на природе. Можно выбрать направление, взять с собой близкого человека и сосредоточиться на самом путешествии.</p><p>Я постоянно работаю над проектом: проверяю маршруты, ищу новые места, продумываю детали и прислушиваюсь к тому, что можно сделать лучше. Мне важно, чтобы каждая поездка была продумана, но оставляла место для своего ритма и неожиданных остановок.</p><p>Хочется, чтобы человек уезжал не просто на выходные, а за ощущением простора и свободы. Чтобы дорога помогла выдохнуть, мысли стали яснее, а после поездки осталось желание однажды повторить этот путь.</p><a class="product-link" href="https://t.me/Talgat_Shakirov">написать мне →</a><p><a class="product-link" href="#video-journal">смотреть видео: почему важно бывать на природе →</a></p></div></div></section>
+<section class="video-journal wrap" id="video-journal" aria-label="Видео">
+    <details><summary>Видео · Вне Шума</summary>
+      <p class="video-note" id="video-note">Здесь появятся наши первые видео.</p>
+      <div class="video-grid" id="video-grid"></div>
+    </details>
+  </section>
+
+  <section class="rental-faq wrap" id="rental-faq" aria-labelledby="faq-heading"><h2 id="faq-heading" class="faq-heading">вопросы и ответы</h2><nav class="faq-topics" aria-label="Темы вопросов"><a href="#faq-topic-0">бронь и оплата</a><a href="#faq-topic-1">получение и возврат</a><a href="#faq-topic-2">автомобиль и маршрут</a><a href="#faq-topic-3">комплектация и быт</a><a href="#faq-topic-4">страховка и помощь</a></nav><div class="faq-topic" id="faq-topic-0"><h3>бронь и оплата</h3><div class="faq-list"><details class="faq-item"><summary>Какие документы нужны и когда подписывается договор?</summary><p>До внесения предоплаты направляем данные арендодателя и договор для ознакомления и согласования. Письменный договор оформляем до передачи автомобиля, при выдаче подписываем акт с состоянием машины, комплектацией и уровнем топлива. Для оформления потребуются паспорт и водительское удостоверение. Не отправляйте их копии через общедоступные формы или чаты без согласования защищённого способа передачи.</p></details><details class="faq-item"><summary>Как забронировать автомобиль?</summary><p>Напишите в Telegram или WhatsApp: на связи ежедневно с 9:00 до 19:00 по московскому времени. Подтверждаем заявки в течение дня ежедневно. Согласуем даты, маршрут и условия. Обращение само по себе не подтверждает бронирование.</p></details><details class="faq-item"><summary>Сколько стоит аренда?</summary><p>Тарифы за сутки указаны в таблице «Стоимость аренды» на этой странице. Цена зависит от сезона и срока. Итоговую сумму за выбранные даты подтвердим до оплаты.</p></details><details class="faq-item"><summary>Какой залог и когда он возвращается?</summary><p>Залог — 10 000 ₽. Возврат — через 10 дней после возврата автомобиля. Порядок возврата и возможных удержаний фиксируется в договоре аренды.</p></details><details class="faq-item"><summary>Как оплачивается аренда?</summary><p>Для бронирования вносится предоплата 50% только от стоимости аренды автомобиля, без дополнительного снаряжения. Остаток стоимости аренды оплачивается перед получением автомобиля. Залог 10 000 ₽ учитывается отдельно; способ оплаты согласуем при бронировании. Предоплата входит в общую стоимость аренды. Залог возвращается через 10 дней после возврата автомобиля с учётом условий договора.</p></details><details class="faq-item"><summary>Можно продлить аренду или перенести даты?</summary><p>Да, если автомобиль свободен и нет другой брони. Свяжитесь с менеджером заранее: новые даты и стоимость нужно подтвердить. Самостоятельно задерживать возврат нельзя.</p></details><details class="faq-item"><summary>Можно отменить бронирование?</summary><p>Для отмены бронирования сообщите нам по электронной почте vneshuma@mail.ru или в согласованном канале связи. Автоматического удержания 50% за позднюю отмену нет. Размер возврата рассчитываем с учётом применимого закона и согласованного до оплаты договора. При наличии законных оснований для удержания предоставляем письменный расчёт и подтверждающие документы. Сам по себе возможный простой автомобиля не является основанием для автоматического удержания предоплаты. Залог учитывается отдельно.</p></details><details class="faq-item"><summary>Какие расходы оплачиваются отдельно?</summary><p>Бензин, платные стоянки и дополнительные баллоны газа оплачивает клиент. Два баллона газа и кофе в зёрнах уже входят в комплект без доплаты. Продукты и личные вещи берите с собой. Дополнительно можно арендовать сапборд — 1 000 ₽/сутки и самовар на дровах — 200 ₽/сутки. Комплект из двух раций — 500 ₽/сутки, гамак — 300 ₽/сутки. Наличие оборудования и условия доставки автомобиля согласуем заранее.</p></details></div></div><div class="faq-topic" id="faq-topic-1"><h3>получение и возврат</h3><div class="faq-list"><details class="faq-item"><summary>Во сколько можно забрать и вернуть автомобиль?</summary><p>Получение — с 14:00 в день начала аренды, возврат — до 11:00 в согласованный день окончания. Например, при возврате на следующий день машина выдаётся с 14:00 и возвращается до 11:00 следующего дня. Точные даты и стоимость фиксируем при бронировании.</p></details><details class="faq-item"><summary>Где получить и вернуть машину?</summary><p>Основная точка выдачи — парковка ТЦ «Казань Молл». Подача автомобиля в аэропорт — 1 500 ₽ в одну сторону. Подача по адресу в Казани — 500 ₽. Возврат в аэропорту согласуем отдельно. Время подачи согласуем заранее. Для встречи в аэропорту сообщите номер рейса. Место и время возврата согласуем при бронировании.</p></details><details class="faq-item"><summary>Что делать, если опаздываю с возвратом?</summary><p>Сразу сообщите менеджеру. За фактическое время просрочки начисляется плата пропорционально согласованной суточной стоимости: стоимость суток делится на 24 часа. Автоматического начисления полных суток за любое опоздание нет. Продление согласуется заранее; оно возможно, если автомобиль свободен.</p></details><details class="faq-item"><summary>Как возвращать автомобиль и снаряжение?</summary><p>Верните автомобиль и весь комплект на согласованное место до 11:00. Уровень топлива должен быть таким же, как при получении. Мойку автомобиля и химчистку проводим мы. Посуду необходимо вымыть самостоятельно — в комплекте есть моющее средство, губки и мыло. Стирать выданные принадлежности не нужно. О повреждении или потере вещей сообщайте сразу.</p></details><details class="faq-item"><summary>С каким количеством топлива возвращать автомобиль?</summary><p>Вы заправляете автомобиль самостоятельно и возвращаете его с тем же уровнем топлива, который был при получении. Уровень проверяем при передаче и возврате.</p></details><details class="faq-item"><summary>Нужно ли мыть автомобиль и посуду?</summary><p>Мойку автомобиля и химчистку проводим мы. Посуду перед возвратом нужно вымыть самостоятельно. Моющее средство, губки и мыло есть в автомобиле.</p></details></div></div><div class="faq-topic" id="faq-topic-2"><h3>автомобиль и маршрут</h3><div class="faq-list"><details class="faq-item"><summary>Автомобиль без водителя? Кто может управлять?</summary><p>Да, вы управляете автомобилем самостоятельно. Нужны права категории B, возраст от 23 лет и стаж от 3 лет. Это относится к каждому водителю. Если водителей несколько, сообщите заранее: допуск каждого согласуем при оформлении договора и с учётом условий полиса ОСАГО.</p></details><details class="faq-item"><summary>Есть ли лимит пробега?</summary><p>Нет, лимита пробега нет. При этом нужно соблюдать согласованный маршрут и ограничения по дорогам.</p></details><details class="faq-item"><summary>Куда разрешено ехать?</summary><p>По нашим маршрутам. Выезд на бездорожье запрещён, несмотря на полный привод. Отклонения от маршрута согласуйте с менеджером заранее.</p></details><details class="faq-item"><summary>Можно поехать в свою локацию?</summary><p>Да, по предварительному согласованию. Пришлите точку на карте и предполагаемый подъезд — проверим дорогу и подтвердим возможность поездки. Подъезд должен обходиться без бездорожья; если участок не подходит, предложим другую стоянку рядом. До подтверждения локация не считается согласованной.</p></details><details class="faq-item"><summary>Есть ли контроль скорости и геолокации?</summary><p>Да. В автомобиле установлены датчик скорости и трекер геолокации: фиксируются скорость и местоположение автомобиля. Соблюдайте ПДД и согласованный маршрут. Условия использования этих данных должны быть отражены в договоре и документах об обработке данных.</p></details><details class="faq-item"><summary>Сколько человек может поехать?</summary><p>Обычно поездка рассчитана на двоих. В автомобиле три места; для использования третьего требуется разложить сиденье. Для трёх взрослых формат не подходит. Поездку с небольшим ребёнком обсуждаем отдельно до бронирования, включая подходящее детское удерживающее устройство.</p></details><details class="faq-item"><summary>Можно с животным?</summary><p>Возможность поездки с животным и условия уборки согласуйте до бронирования.</p></details></div></div><div class="faq-topic" id="faq-topic-3"><h3>комплектация и быт</h3><div class="faq-list"><details class="faq-item"><summary>Сколько спальных мест?</summary><p>Палатка рассчитана на двух человек. В отдельных случаях можно обсудить поездку двух взрослых с небольшим ребёнком и размещение ребёнка в машине. Это не отдельное оборудованное спальное место: возможность и безопасные условия нужно согласовать заранее. Не оставляйте ребёнка в машине одного.</p></details><details class="faq-item"><summary>Что входит в комплект?</summary><p>Палатка на крыше с матрасом, два пледа и две подушки, кемпинговый стол, два стула, откидной столик на задней двери, газовая плита и два баллона, сковородка, котелок, ножи, вилки, ложки, кружки. Также кофе в зёрнах, кофемолка, гейзерная кофеварка, гирлянда, фонари, топор, пила, нож, огниво, спички и канистра для воды. Перед поездкой проведём инструктаж.</p></details><details class="faq-item"><summary>Есть ли постельное бельё и полотенца?</summary><p>Есть матрас, две подушки и два пледа. Постельное бельё и полотенца не предоставляются — возьмите свои. Спальники и коврики в комплект не входят. Стирать выданные пледы и принадлежности перед возвратом не нужно.</p></details><details class="faq-item"><summary>Что взять с собой?</summary><p>Тёплые вещи, одежду и обувь по погоде, продукты, питьевую воду, личные вещи, средства гигиены и необходимые лекарства. По желанию — своё одеяло; в холодную погоду дополнительное утепление стоит обсудить заранее. Бельё и полотенца берите свои.</p></details><details class="faq-item"><summary>Можно без опыта кемпинга?</summary><p>Да. При выдаче проведём инструктаж примерно на 5 минут: покажем, как пользоваться палаткой, плитой и снаряжением, и ответим на вопросы. Если что-то непонятно, обязательно уточните до выезда.</p></details><details class="faq-item"><summary>Где готовить и хранить продукты?</summary><p>В комплекте газовая плита, посуда и два бесплатных баллона газа. Если газа потребуется больше, дополнительные баллоны покупаете самостоятельно; подходящий тип уточните при выдаче. Есть кофейный набор и бесплатный кофе в зёрнах. Продукты берите с собой. Возможность хранения скоропортящихся продуктов обсудите до поездки.</p></details><details class="faq-item"><summary>Есть ли вода, душ и туалет?</summary><p>Канистра для воды есть; объём и заполнение уточните до выезда. Душ и туалет в комплектацию не входят. Удобства и пополнение воды обсудим при выборе маршрута.</p></details><details class="faq-item"><summary>Что делать в холод или плохую погоду?</summary><p>Берите тёплые вещи и подходящее утепление для сна. Перед выездом обсудим прогноз и условия на маршруте. При небезопасной погоде свяжитесь с менеджером, чтобы согласовать действия; перенос возможен при наличии свободных дат.</p></details><details class="faq-item"><summary>Есть ли пауэрбанк или электростанция?</summary><p>Пауэрбанк и переносная электростанция сейчас не входят в комплект. Для автономной зарядки устройств возьмите собственный пауэрбанк.</p></details><details class="faq-item"><summary>Палатка защищает от дождя?</summary><p>Палатка водонепроницаемая. Перед использованием соблюдайте инструкции по установке и закрытию. При намокании вещей подготовьте сухую одежду и выберите безопасное сухое место; сообщите нам о протечке и её обстоятельствах. При опасной погоде не продолжайте ночёвку в небезопасных условиях.</p></details></div></div><div class="faq-topic" id="faq-topic-4"><h3>страховка и помощь</h3><div class="faq-list"><details class="faq-item"><summary>Какая страховка включена?</summary><p>ОСАГО. Оно страхует гражданскую ответственность перед потерпевшими в пределах условий полиса и закона. ОСАГО не является страховкой от всех повреждений арендованного Jimny. Ответственность арендатора за автомобиль определяется договором.</p></details><details class="faq-item"><summary>Что делать при ДТП?</summary><p>Остановитесь, включите аварийную сигнализацию и обозначьте место аварии по ПДД. Если есть пострадавшие или непосредственная опасность, звоните 112. Как только это безопасно, свяжитесь с нами: +7 929 725-00-06. Передайте геолокацию, обстоятельства, фото и видео. Оформляйте ДТП по ПДД и указаниям полиции и страховщика. Согласуйте с нами ремонт и эвакуацию; срочные действия для спасения людей не откладывайте.</p></details><details class="faq-item"><summary>Что делать при поломке?</summary><p>Остановитесь в безопасном месте, включите аварийную сигнализацию. Позвоните +7 929 725-00-06, передайте геолокацию, описание неисправности и фотографии. Не продолжайте движение, если оно небезопасно или может усугубить повреждение. Ремонт, эвакуацию и дальнейшие действия согласуйте с нами. Условия оплаты помощи определяются причиной неисправности и договором; бесплатная эвакуация и подменная машина автоматически не обещаются.</p></details><details class="faq-item"><summary>Как связаться с менеджером?</summary><p>Телефон: +7 929 725-00-06. <a href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Написать в Telegram</a>. По вопросам поездки лучше связаться заранее; при непосредственной угрозе жизни звоните 112.</p></details></div></div></section>
+
+  
+<section class="trip-calc wrap" id="trip-calculator" aria-labelledby="calc-title"><h2 id="calc-title">сколько стоит ваша поездка</h2><p>Выберите даты и снаряжение. Покажем предварительную стоимость без оплаты и оформления брони.</p><div class="calc-layout"><div class="calc-controls"><div class="calc-dates"><label>получение автомобиля<input id="calc-start" type="date"><small>с 14:00</small></label><label>возврат автомобиля<input id="calc-end" type="date"><small>до 11:00</small></label></div><p class="calc-help">Считаем дни между получением и возвратом: например, с 10 по 13 число — 3 дня аренды. Почасовой расчёт здесь не предусмотрен.</p><fieldset><legend>добавить снаряжение</legend><label><input type="checkbox" data-extra="500" data-title="две рации"> комплект из двух раций — 500 ₽/сутки</label><label><input type="checkbox" data-extra="300" data-title="гамак"> гамак — 300 ₽/сутки</label><label><input type="checkbox" data-extra="1000" data-title="сапборд"> сапборд — 1 000 ₽/сутки</label><label><input type="checkbox" data-extra="200" data-title="самовар на дровах"> самовар на дровах — 200 ₽/сутки</label></fieldset><label class="calc-delivery-label">получение<select id="calc-delivery"><option value="point">Казань Молл</option><option value="airport">доставка в аэропорт</option><option value="address">доставка по адресу</option></select></label><p>Снаряжение рассчитывается на весь срок поездки. Наличие подтверждаем при бронировании.</p></div><div class="calc-result" aria-live="polite" aria-atomic="true"><div id="calc-output">Укажите даты получения и возврата.</div></div></div><p class="calc-caution">Расчёт по сезонным тарифам с текущей скидкой 20% на автомобиль. Субботы, воскресенья и федеральные праздничные дни рассчитаны по высокому тарифу; учтены переносы выходных 2026–2027 годов. Региональные праздничные даты и переносы следующих лет уточняем при подтверждении. При смене сезона показан ориентир по тарифу каждого дня аренды. Выбранная подача включена в итог. Бензин, продукты и платные стоянки оплачиваются отдельно.</p><p>Наличие Jimny хаки сверяем с календарём выше. Заявка не закрепляет автомобиль: дождитесь нашего подтверждения до оплаты.</p><p id="fleet-request-note" class="fleet-request-note" aria-live="polite">Выберите автомобиль и даты.</p><div class="fleet-request"><a id="fleet-telegram" href="#fleet" aria-disabled="true">Заявка в Telegram →</a><a id="fleet-whatsapp" href="#fleet" aria-disabled="true">Заявка в WhatsApp →</a></div><noscript><p>Для расчёта включите JavaScript или свяжитесь с менеджером. Тарифы приведены ниже.</p></noscript></section>
+
+<section class="rental-prices wrap" id="rental-prices" aria-labelledby="prices-heading">
+    <details class="prices-disclosure"><summary id="prices-heading">Стоимость аренды <span class="prices-toggle" aria-hidden="true">+</span></summary><div class="prices-content">
+    <p class="prices-description">Сейчас скидка 20% на аренду автомобиля. Ниже — цена за сутки уже со скидкой; зачёркнута базовая стоимость.</p>
+    <div class="prices-scroll">
+      <table class="prices-table" aria-label="Стоимость аренды за сутки по сезонам">
+        <thead><tr><th scope="col">Срок аренды</th><th scope="col">Высокий сезон<span class="prices-months">Июнь–август</span></th><th scope="col">Средний сезон<span class="prices-months">Март–май<br>Сентябрь–октябрь</span></th><th scope="col">Низкий сезон<span class="prices-months">Ноябрь–февраль</span></th></tr></thead>
+        <tbody>
+<tr><th scope="row">1–2 дня</th><td><del class="price-before">15 000 ₽</del><strong class="price-now">12 000 ₽</strong></td><td><del class="price-before">14 000 ₽</del><strong class="price-now">11 200 ₽</strong></td><td><del class="price-before">11 000 ₽</del><strong class="price-now">8 800 ₽</strong></td></tr>
+<tr><th scope="row">3 дня</th><td><del class="price-before">13 000 ₽</del><strong class="price-now">10 400 ₽</strong></td><td><del class="price-before">12 000 ₽</del><strong class="price-now">9 600 ₽</strong></td><td><del class="price-before">9 000 ₽</del><strong class="price-now">7 200 ₽</strong></td></tr>
+<tr><th scope="row">4–7 дней</th><td><del class="price-before">12 000 ₽</del><strong class="price-now">9 600 ₽</strong></td><td><del class="price-before">11 000 ₽</del><strong class="price-now">8 800 ₽</strong></td><td><del class="price-before">8 000 ₽</del><strong class="price-now">6 400 ₽</strong></td></tr>
+<tr><th scope="row">От 8 дней</th><td><del class="price-before">11 000 ₽</del><strong class="price-now">8 800 ₽</strong></td><td><del class="price-before">10 000 ₽</del><strong class="price-now">8 000 ₽</strong></td><td><del class="price-before">7 000 ₽</del><strong class="price-now">5 600 ₽</strong></td></tr>
+</tbody>
+      </table>
+    </div>
+    <p class="prices-note">Все субботы, воскресенья и праздничные дни — по тарифу высокого сезона с действующей скидкой 20%. Залог 10 000 ₽ и дополнительное оборудование — без скидки. Итоговую сумму за выбранные даты подтвердит менеджер до оплаты.</p>
+</div></details>
+  </section>
+
+
+
+
+  <div class="wrap" style="padding-bottom:32px"><a class="product-link" href="/payment-info.html">Оплата, выдача и возврат →</a></div>
+  <section class="booking wrap" id="booking">
+    <div class="booking-inner">
+      <h2>Бронирование</h2>
+      <p class="booking-sub">четыре шага — от выбора дат до встречи с Jimny</p><p class="booking-contact-hours">На связи ежедневно с 9:00 до 19:00 по московскому времени. Подтверждаем заявки в течение дня.<br><a href="https://t.me/Talgat_Shakirov">Telegram</a> · <a href="https://wa.me/79297250006">WhatsApp</a></p><div class="booking-four-steps" id="process"><article class="booking-step"><span>01</span><h3>выберите даты</h3><p>Напишите нам, когда хотите поехать, на сколько дней и какое направление рассматриваете. Если маршрут ещё не выбрали — обсудим варианты.</p></article><article class="booking-step"><span>02</span><h3>согласуем поездку</h3><p>Проверим свободные даты, подтвердим стоимость аренды, дополнительное снаряжение и доставку. До оплаты отправим договор для ознакомления.</p></article><article class="booking-step"><span>03</span><h3>подтвердите бронь</h3><p>После согласования внесите предоплату 50% только от стоимости аренды автомобиля, без дополнительного снаряжения, удобным согласованным способом. Даты закрепим после поступления оплаты и нашего подтверждения. Одно обращение ещё не означает бронь.</p></article><article class="booking-step"><span>04</span><h3>получите Jimny</h3><p>Возьмите паспорт и права. На встрече оформим документы, вместе осмотрим машину и покажем палатку и снаряжение. Получение в Казани; подача в аэропорт — 1 500 ₽ в одну сторону. Подача по адресу в Казани — 500 ₽.</p></article></div><div class="booking-key-terms"><p><strong>для водителя:</strong> от 23 лет, стаж от 3 лет, права категории B.</p><p><strong>оплата:</strong> предоплата 50% рассчитывается только от аренды автомобиля и входит в её стоимость. Остаток аренды оплачивается перед получением автомобиля. Способ оплаты согласуем при бронировании. Залог — 10 000 ₽, учитывается отдельно.</p><p>Онлайн-оплаты на сайте нет. Сначала обсуждаем поездку и подтверждаем условия.</p></div>
+      <div class="booking-contacts"><a class="btn btn-primary" href="https://t.me/Talgat_Shakirov" data-messenger-choice="true">Написать нам →</a><p style="margin-top:16px"><a href="tel:+79297250006">+7 929 725-00-06</a> · <a href="mailto:vneshuma@mail.ru">vneshuma@mail.ru</a></p></div>
+    </div>
+  </section>
+
+  <!-- АКАДЕМИЯ — тизер, ссылка на отдельную страницу -->
+
+
+  <!-- ПАСПОРТ СЛОЖНОСТИ — внизу, тихим бонусом, не отвлекает от покупки -->
+
+</main>
+
+<!-- МОДАЛЬНОЕ ОКНО — детализация маршрута -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this) closeRoute()">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-tagline" id="modalTagline"></div>
+      </div>
+      <button class="modal-close" onclick="closeRoute()">×</button>
+    </div>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div class="modal-map" id="modalMap"></div>
+    <div class="modal-points" id="modalPoints"></div>
+    <div class="modal-schedule" id="modalSchedule"></div>
+    <div class="modal-facts" id="modalFacts"></div><a class="btn btn-primary" href="https://t.me/vneshuma_travel_bot" target="_blank" rel="noopener">Обсудить поездку →</a>
+    <div class="modal-note" id="modalNote" hidden></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-info">
+    <nav aria-label="Информация о проекте"><span class="footer-label">Информация</span><a href="#travel-routes">Маршруты</a><a href="#video-journal">Видео</a><a href="/payment-info.html">Оплата, выдача и возврат</a><a href="/rental-terms.html">Условия аренды</a><a href="/about.html">О проекте</a><a href="/journal-vne-shuma.html">История «Вне шума»</a><a href="#rental-faq">Вопросы и ответы</a></nav>
+    <div id="contacts"><span class="footer-label">Контакты</span><a href="tel:+79297250006">+7 929 725-00-06</a><span>Казань · выдача по договорённости</span></div>
+  </div>
+
+  <div class="wrap footer-extra">
+    <a href="/academy" class="product-link">Академия вне шума →</a>
+  </div>
+
+  <div class="wrap footer-inner">
+    <span>© 2026 вне шума · Казань · vneshuma.ru</span>
+    <div class="footer-links">
+      <a href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">telegram</a>
+      <a href="https://wa.me/79297250006" target="_blank" rel="noopener">whatsapp</a>
+    <a href="mailto:vneshuma@mail.ru">vneshuma@mail.ru</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ — всегда на виду, снижает трение перед контактом -->
+<a href="https://t.me/Talgat_Shakirov" class="float-contact camp-contact camp-contact-v2" aria-label="Айла — написать нам в Telegram или WhatsApp" aria-haspopup="dialog" aria-controls="messengerChoice">
+  <span class="camp-contact-caption">я Айла. помочь с поездкой?</span>
+  <span class="camp-guide-stage" aria-hidden="true"><span class="ayla-scene" aria-hidden="true"><span class="ayla-sprite"></span><svg class="ayla-fire" viewBox="0 0 40 50"><path d="M7 45L32 40M9 40L31 46" stroke="#6b4930" stroke-width="5" stroke-linecap="round"/><path class="ayla-flame" d="M21 42C-2 41 5 22 14 19C12 27 19 25 18 10C25 16 25 20 26 24C29 20 30 19 30 16C43 33 34 44 21 42Z" fill="#e78b32"/><path class="ayla-flame-inner" d="M21 41C11 40 14 30 21 25C19 33 26 30 25 24C33 35 28 42 21 41Z" fill="#ffe29a"/></svg></span><span class="camp-guide-puppet">
+  <svg class="camp-guide" viewBox="160 0 730 1540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <clipPath id="camp-guide-body"><path d="M0 0H620V278H1024V1536H0Z"/></clipPath>
+      <clipPath id="camp-guide-hand"><path d="M620 0H1024V281H620Z"/></clipPath>
+    </defs><g class="camp-guide-rest">
+    <image href="/photos/contact-traveller-blonde-v3.webp" width="1024" height="1536" clip-path="url(#camp-guide-body)"/>
+    <g class="camp-guide-hand"><image href="/photos/contact-traveller-blonde-v3.webp" width="1024" height="1536" clip-path="url(#camp-guide-hand)"/></g>
+  </g><image class="camp-guide-sip" href="/photos/contact-traveller-sip-v4.webp" width="1024" height="1536"/></svg>
+  </span></span>
+  <span class="camp-contact-label">Айла · написать</span>
+</a>
+
+
+
+<script>
+  // Бегущая лента фото — дублируем набор один раз для бесшовного цикла,
+  // едем автопрокруткой (requestAnimationFrame), но человек может сам
+  // перетащить мышкой или свайпнуть пальцем — тогда автопрокрутка
+  // приостанавливается и возобновляется через паузу после отпускания.
+  (function photoStrip(){
+    const strip = document.querySelector('.photo-strip');
+    const track = document.getElementById('photoStripTrack');
+    if (!strip || !track) return;
+    const originalHTML = track.innerHTML;
+    track.innerHTML = originalHTML + originalHTML;
+
+    let setWidth = 0;
+    function measure() { setWidth = track.scrollWidth / 2; }
+
+    let autoplay = true;
+    let resumeTimer = null;
+    const SPEED = 18; // pixels per second, independent of display refresh rate
+    let previousTime = 0;
+    let position = strip.scrollLeft;
+    function tick(now) {
+      const elapsed = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
+      previousTime = now;
+      if (autoplay && setWidth) {
+        position = (position + SPEED * elapsed) % setWidth;
+        strip.scrollLeft = position;
+      } else {
+        position = strip.scrollLeft;
+      }
+      requestAnimationFrame(tick);
+    }
+    measure();
+    requestAnimationFrame(tick);
+    new ResizeObserver(measure).observe(track);
+    track.querySelectorAll('img').forEach(img => {
+      img.addEventListener('load', measure, { once: true });
+    });
+
+    window.addEventListener('resize', measure);
+
+    function pause() {
+      autoplay = false;
+      clearTimeout(resumeTimer);
+    }
+    function scheduleResume() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { position = strip.scrollLeft; autoplay = true; }, 2500);
+    }
+
+    // Перетаскивание мышкой
+    let dragging = false, startX = 0, startScroll = 0;
+    track.addEventListener('mousedown', (e) => {
+      dragging = true;
+      track.classList.add('dragging');
+      startX = e.pageX;
+      startScroll = strip.scrollLeft;
+      pause();
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      strip.scrollLeft = startScroll - (e.pageX - startX);
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove('dragging');
+      if (setWidth) {
+        if (strip.scrollLeft >= setWidth) strip.scrollLeft -= setWidth;
+        else if (strip.scrollLeft < 0) strip.scrollLeft += setWidth;
+      }
+      scheduleResume();
+    });
+
+    // Свайп пальцем — используем нативный скролл контейнера,
+    // просто ставим на паузу автопрокрутку на время касания.
+    strip.addEventListener('touchstart', pause, { passive: true });
+    strip.addEventListener('touchend', scheduleResume, { passive: true });
+
+    strip.addEventListener('wheel', () => { pause(); scheduleResume(); }, { passive: true });
+  })();
+
+  // Hero slideshow — автопрокрутка + точки
+  (function heroSlideshow(){
+    const slides = document.querySelectorAll('#heroSlides .hero-slide');
+    const dotsWrap = document.getElementById('heroDots');
+    let idx = 0;
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => show(i));
+      dotsWrap.appendChild(dot);
+    });
+    function show(i) {
+      slides[idx].classList.remove('active');
+      dotsWrap.children[idx].classList.remove('active');
+      idx = i;
+      slides[idx].classList.add('active');
+      dotsWrap.children[idx].classList.add('active');
+    }
+    setInterval(() => show((idx + 1) % slides.length), 5500);
+  })();
+
+
+
+
+
+
+
+  const bookingForm = document.getElementById('bookingForm');
+  let bookingRequestId = null;
+  let bookingRequestPhone = null;
+  if (bookingForm) bookingForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const status = document.getElementById('bookingStatus');
+    const button = bookingForm.querySelector('button[type=submit]');
+    const phone = bookingForm.elements.phone.value.trim();
+    if (!/^[+\d ()-]+$/.test(phone) || !/^\d{10,15}$/.test(phone.replace(/\D/g, ''))) {
+      status.textContent = 'Проверьте номер телефона: от 10 до 15 цифр.';
+      return;
+    }
+    if (!bookingRequestId || bookingRequestPhone !== phone) {
+      bookingRequestId = crypto.randomUUID(); bookingRequestPhone = phone;
+    }
+    button.disabled = true;
+    status.textContent = 'Сохраняем заявку…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch('/api/create-booking', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, signal: controller.signal,
+        body: JSON.stringify({phone, requestId: bookingRequestId, website: bookingForm.elements.website.value})
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Не удалось сохранить заявку.');
+      bookingForm.reset(); bookingRequestId = null; bookingRequestPhone = null;
+      status.textContent = 'Заявка сохранена. Мы свяжемся с вами. Если вопрос срочный — выберите мессенджер через кнопку «Пишите нам».';
+    } catch (error) {
+      status.textContent = error.name === 'AbortError'
+        ? 'Не удалось получить подтверждение. Повторите отправку или выберите мессенджер через кнопку «Пишите нам».'
+        : (error.message || 'Не удалось сохранить заявку. Выберите мессенджер через кнопку «Пишите нам».');
+    } finally { clearTimeout(timer); button.disabled = false; }
+  });
+
+  // ═══════════ ДЕТАЛИЗАЦИЯ МАРШРУТОВ: карта + точки ═══════════
+  // Единственный доступный маршрут. Подробности будут добавлены после уточнения.
+  const routesData = {
+  "shuran": {
+    "name": "Шуран",
+    "tagline": "Камское море · высокий берег · лес и два вечера у костра",
+    "days": "3 дня / 2 ночи",
+    "km": "≈70",
+    "approximateMap": true,
+    "points": [
+      {
+        "name": "Район Шурана · ориентировочно",
+        "lat": 55.3,
+        "lng": 49.67,
+        "info": "Левый берег Куйбышевского водохранилища, Лаишевский район, Татарстан.",
+        "tip": "Координаты из программы приблизительные: ≈55.30° N, 49.67° E. Обозначен район, а не точная стоянка или съезд к воде."
+      }
+    ],
+    "schedule": [
+      {
+        "day": "День 1 · Дорога и лагерь на Каме",
+        "items": [
+          {
+            "time": "14:00",
+            "title": "Получение авто и выезд из Казани",
+            "tip": "1 ч 15 мин. Короткий инструктаж и дорога в Шуран. Комплектацию автомобиля смотрите в разделе «Что входит в аренду» на главной странице."
+          },
+          {
+            "time": "15:15",
+            "title": "Первый взгляд на Камское море",
+            "tip": "20 мин. Остановка на высоком берегу: большая вода и лес по кромке обрыва."
+          },
+          {
+            "time": "15:35",
+            "title": "Место лагеря",
+            "tip": "45 мин. Подъезд к стоянке на берегу Куйбышевского водохранилища, разгрузка машины."
+          },
+          {
+            "time": "16:20",
+            "title": "Обустройство лагеря ★",
+            "tip": "1 час. Лагерь ориентировочно готов к 17:20. Раскладываем палатку на крыше, обустраиваем стоянку. Костровище — на голой земле, не на траве. Навыки: разбивка лагеря с нуля, работа с заранее подготовленными офлайн-картами."
+          },
+          {
+            "time": "18:00",
+            "title": "Закат над Камским морем ★",
+            "tip": "30 мин. Спокойно смотрим на закат с высокого берега. Далее — костёр, ужин и сон."
+          },
+          {
+            "time": "18:30",
+            "title": "Розжиг костра",
+            "tip": "30 мин. Навыки: разведение огня тремя способами, оценка дерева перед сбором дров и сбор растопки. Костровище — на голой земле, не на траве."
+          },
+          {
+            "time": "19:00",
+            "title": "Ужин на углях",
+            "tip": "1 час. Неспешный первый ужин в лагере. Первая ночь на новом месте — время привыкнуть к ритму без города."
+          },
+          {
+            "time": "20:00",
+            "title": "Вечер у костра",
+            "tip": "1,5 часа. Травяной чай, разговоры, шум огня и воды. Свободное время без программы."
+          },
+          {
+            "time": "21:30",
+            "title": "Отбой",
+            "tip": "Вещи убраны на ночь. Сон в палатке на крыше под шум воды."
+          }
+        ]
+      },
+      {
+        "day": "День 2 · Лес и обрыв",
+        "items": [
+          {
+            "time": "09:00",
+            "title": "Завтрак у костра",
+            "tip": "1 час. Кофе из гейзерной кофеварки — спешелти-зерно от «Плюс», яичница на сковородке. Навык: гейзерная кофеварка."
+          },
+          {
+            "time": "10:00",
+            "title": "Смотровая на высоком берегу",
+            "tip": "1,5 часа. Прогулка вдоль леса с видом на Камское море. Внизу — песчаный пляж, спуск крутой. Не приближаемся к краю обрыва. Навык: чтение рельефа и оценка безопасного спуска к воде."
+          },
+          {
+            "time": "11:30",
+            "title": "Лес вдоль обрыва",
+            "tip": "1,5 часа. Тропа через сосны и смешанный лес. Навыки: найти три следа животных, работа с походной пилой и заготовка дров."
+          },
+          {
+            "time": "13:00",
+            "title": "Обед на берегу",
+            "tip": "1 час. Уха на костре. Навык: уха с дымком — секрет уголька."
+          },
+          {
+            "time": "14:00",
+            "title": "Гнёзда ласточек",
+            "tip": "1,5 часа. Наблюдаем за колониями ласточек в глинистом и песчаном обрыве издалека, не подходя к краю. Навык: наблюдение за ласточками и их гнёздами."
+          },
+          {
+            "time": "15:30",
+            "title": "Свободное время у воды",
+            "tip": "2 часа. Рыбалка с берега Куйбышевского водохранилища. Навык: рыбалка с леской."
+          },
+          {
+            "time": "18:30",
+            "title": "Вечер и вторая ночь ★",
+            "tip": "Резьба ложки или основные узлы — на выбор. Определение созвездий, травяной чай у воды и разговоры без спешки."
+          }
+        ]
+      },
+      {
+        "day": "День 3 · Пробуждение",
+        "items": [
+          {
+            "time": "07:45",
+            "title": "Завтрак у реки",
+            "tip": "45 мин. Кофе в гейзерной кофеварке, спешелти-зерно от «Плюс». Последний завтрак и время оглянуться на два дня путешествия."
+          },
+          {
+            "time": "08:30",
+            "title": "Сборы и уборка лагеря",
+            "tip": "1 час. Складываем палатку, собираем вещи и полностью убираем место стоянки. Весь мусор увозим с собой."
+          },
+          {
+            "time": "09:30",
+            "title": "Выезд и рефлексия",
+            "tip": "1 ч 15 мин. Дорога назад в Казань в тишине. Прибытие около 10:45, возврат автомобиля до 11:00."
+          }
+        ]
+      }
+    ],
+    "facts": [
+      "Получение автомобиля в Казани — 14:00. Возврат на третий день — до 11:00.",
+      "Около 70 км от Казани, примерно час в пути. Шуран, Лаишевский район, Татарстан.",
+      "Камское море: высокий обрывистый берег, лес рядом и песчаный пляж внизу.",
+      "14 навыков по программе: лагерь, офлайн-карты, огонь, дрова, кофе, рельеф, следы животных, походная пила, уха, наблюдение за ласточками, рыбалка, ремесло и созвездия.",
+      "Берег обрывистый, спуски могут быть крутыми. Наблюдаем за птицами издалека и держимся подальше от края.",
+      "Что остаётся после поездки: ощущение моря рядом с Казанью, два дня без спешки и время спокойно обдумать накопившиеся мысли."
+    ]
+  }
+};
+
+  routesData.uslon = {"name": "Верхний Услон / Лабышка", "tagline": "Высокий берег Волги · Лабышкинские горы", "days": "3 дня / 2 ночи", "points": [], "needsCoords": true, "desc": "Маршрут в разработке. Планируем направление Казань → Верхний Услон → высокий правый берег Волги → Лабышка / Лабышкинские горы → Казань. Возможность паромной переправы, дальнейшие точки и стоянки уточняем до подтверждения поездки.", "facts": ["Программа и точки остановок ещё не утверждены. Обсудите доступность маршрута перед бронированием."]};
+  Object.assign(routesData, {"chuvash": {"name": "Чувашский лес", "tagline": "Программа в разработке · Казань → Большие Кайбицы → Комсомольское → Чӑваш Вӑрманӗ → Комсомольское → Большие Кайбицы → Казань", "days": "4 дня / 3 ночи", "needsCoords": true, "points": [], "desc": "Этот маршрут строится вокруг леса: шагов по тропе, звуков крон и простого быта в лагере. Главный день посвящаем разрешённому маршруту национального парка «Чаваш Вармане». Автомобиль помогает добраться до входа и стоянки, а знакомство с лесом продолжается пешком. Перед запуском: Согласовать с администрацией парка посещение, доступную тропу, автомобильный подъезд и ночёвку с палаткой на крыше. Уточнить оплату и режим территории. Проезд через Большие Кайбицы и Комсомольское — исходный каркас, его логистику требуется проверить. Если ночёвка в парке недоступна, заранее выбрать легальную площадку вне его границ.", "schedule": [{"day": "День 1 · Дорога в Чувашию", "items": [{"time": "14:00", "title": "Получение Jimny", "tip": "Проверяем комплект, документы и план пути. Скачиваем карту и сохраняем контакты администрации парка. Навык: планирование поездки на охраняемую территорию."}, {"time": "После выдачи", "title": "Большие Кайбицы и Комсомольское", "tip": "Движемся по подтверждённым дорогам. Остановки на отдых входят в план; время в пути уточняется после построения трека."}, {"time": "До темноты", "title": "Прибытие на согласованную стоянку", "tip": "Не заезжаем на закрытые лесные дороги. В короткий световой день используем заранее подтверждённую промежуточную ночёвку."}, {"time": "Вечер", "title": "Лагерь и ужин", "tip": "Проверяем ветви над машиной, устойчивость грунта и прогноз. Готовим только там, где это разрешено правилами площадки. Навык: осмотр места лагеря."}, {"time": "Перед сном", "title": "Слушаем лес", "tip": "Несколько минут без музыки и разговоров. Наблюдаем из лагеря, не отправляемся на незнакомую тропу в темноте."}]}, {"day": "День 2 · Лесная тропа", "items": [{"time": "08:30", "title": "Завтрак и дневной рюкзак", "tip": "Берём воду, перекус, заряженный телефон и одежду по погоде. Навык: сбор на короткий пеший маршрут."}, {"time": "После завтрака", "title": "Вход на разрешённый маршрут", "tip": "Сверяем режим посещения и состояние тропы. Протяжённость и точку разворота выбираем заранее по погоде и силам."}, {"time": "Первая половина дня", "title": "Медленная прогулка", "tip": "Ищем отличия коры, листьев и хвои, фотографируем вместо сбора. Навык: наблюдение и определение растений без употребления их в пищу."}, {"time": "В середине прогулки", "title": "Привал", "tip": "Отдыхаем в разрешённом месте. Проверяем воду и время возвращения. Навык: управление темпом и запасом времени."}, {"time": "После обеда", "title": "Возвращение по тропе", "tip": "Сопоставляем указатели и карту, отмечаем ориентиры. Следы животных рассматриваем, не приближаясь к норам и гнёздам."}, {"time": "Вечер", "title": "Ужин и небольшая практика", "tip": "В лагере тренируем простые узлы на собственной верёвке. Не крепим конструкции к деревьям без разрешения. Затем — чай и отдых."}]}, {"day": "День 3 · Лесное утро и обратная дорога", "items": [{"time": "08:30", "title": "Завтрак", "tip": "Готовим кофе, делаем записи о прогулке. Навык: организация утренних сборов."}, {"time": "До выезда", "title": "Короткая прогулка", "tip": "Только знакомый разрешённый участок рядом со стоянкой. Продолжительность подстраиваем под обратный путь."}, {"time": "Днём", "title": "Дорога к Казани", "tip": "Сборы и возврат через согласованные пункты. Последнюю ночёвку переносим на проверенную площадку вблизи Казани."}, {"time": "Вечер", "title": "Подготовка к возврату", "tip": "Моем посуду, проверяем комплект, заряжаем телефон. Внешнюю мойку автомобиля проводит «Вне Шума»."}]}, {"day": "День 4 · Завершение", "items": [{"time": "Утро", "title": "Сбор лагеря", "tip": "Время выезда рассчитываем по последней стоянке с запасом на пробки и заправку."}, {"time": "До 11:00", "title": "Возврат в Казани", "tip": "Возвращаем автомобиль с исходным уровнем топлива, передаём снаряжение и рассказываем о поездке."}]}], "facts": ["Что остаётся после поездки: Опыт леса без необходимости его покорять: заметить разные звуки, научиться держать темп и возвращаться вовремя. Уверенность дают небольшие действия — подготовленная карта, запас воды и собранный без следов лагерь.", "Самостоятельная поездка без сопровождающего. Навыки — идеи для практики, не занятия с инструктором.", "Продукты, питьевую воду и постельное бельё берите с собой. Комплект и условия поездки подтверждаем до оплаты.", "Координаты и время переездов будут добавлены после разведки. Ночёвки и приготовление пищи — только в разрешённых местах."]}, "vyatka": {"name": "Вятское кольцо", "tagline": "Программа в разработке · Казань → Мамадыш → Вятские Поляны → северный участок (уточняется) → Марий Эл → Йошкар-Ола → Казань", "days": "5 дней / 4 ночи", "needsCoords": true, "points": [], "desc": "Более длинное путешествие для тех, кому важна сама дорога. Населённые пункты и прогулки сменяют друг друга, а лагерь каждый раз становится небольшой точкой покоя. Северная часть кольца пока не разведана: ниже — сценарий поездки, который станет маршрутом только после проверки непрерывного проезда. Перед запуском: Определить северный участок между Вятскими Полянами и Марий Эл; исключить закрытые, непроезжие и внедорожные отрезки. Подтвердить все четыре ночёвки, километраж, заправки, связь и время переездов. Если безопасное кольцо не складывается, переработать программу, а не направлять клиента по неизвестной дороге.", "schedule": [{"day": "День 1 · Казань — Мамадыш", "items": [{"time": "14:00", "title": "Выдача и проверка плана", "tip": "Проверяем автомобиль, офлайн-карту и контакты. Навык: разделение длинного путешествия на посильные дневные участки."}, {"time": "После выдачи", "title": "Переезд в направлении Мамадыша", "tip": "Только согласованная дорога, с остановкой на отдых. Не пытаемся за первый вечер пройти максимум километров."}, {"time": "До темноты", "title": "Первая ночёвка", "tip": "Подтверждённая площадка в направлении Мамадыша. Осмотр поверхности и окружения, установка палатки. Навык: последовательность вечернего обустройства."}, {"time": "Вечер", "title": "Ужин и маршрут на завтра", "tip": "Проверяем погоду, топливо и время следующего выезда. Готовим вещи, которые нужны в дороге, отдельно от лагерного комплекта."}]}, {"day": "День 2 · Вятские Поляны", "items": [{"time": "08:30", "title": "Завтрак и сборы", "tip": "Кофе, уборка и осмотр машины перед движением. Навык: ежедневная проверка комплектации."}, {"time": "Первая половина дня", "title": "Дорога в Вятские Поляны", "tip": "Переезд по проверенному треку, затем короткая прогулка в доступной городской зоне. Конкретную парковку определяем при разведке."}, {"time": "После обеда", "title": "Прогулка и отдых", "tip": "Не заполняем весь день переездами. Наблюдаем, фотографируем, пополняем продукты и воду при необходимости."}, {"time": "До темноты", "title": "Вторая стоянка", "tip": "Заранее согласованная площадка на следующем проверенном участке. Навык: расчёт времени прибытия с запасом."}, {"time": "Вечер", "title": "Лагерный ужин", "tip": "Готовим простое блюдо и подводим итог дня. Никаких обязательных ночных переездов."}]}, {"day": "День 3 · Северный участок", "items": [{"time": "Утро", "title": "Проверка условий", "tip": "Этот день возможен только после разведки. Сверяем прогноз, доступность дороги и согласованной ночёвки."}, {"time": "Днём", "title": "Переезд с прогулками", "tip": "Окончательная последовательность пунктов пока не утверждена. Движение только по дорогам, подходящим под условия аренды. Навык: решение об остановке или изменении плана по согласованию."}, {"time": "До темноты", "title": "Третья ночёвка", "tip": "Место будет выбрано после проверки северной части. Не рассматриваем случайный лесной съезд как готовую стоянку."}, {"time": "Вечер", "title": "Отдых", "tip": "Ужин и восстановление сил. При плохой погоде сокращаем прогулки, не усложняя автомобильный участок."}]}, {"day": "День 4 · Марий Эл и Йошкар-Ола", "items": [{"time": "Утро", "title": "Сборы", "tip": "Проверка маршрута и достаточного запаса топлива. Навык: оценка оставшегося пути."}, {"time": "Днём", "title": "Йошкар-Ола", "tip": "Короткая городская прогулка после подтверждённого переезда. Парковку и время на город уточняем в финальной версии."}, {"time": "После прогулки", "title": "Дорога к Казани", "tip": "Переносим последнюю ночёвку на проверенную площадку вблизи города. Это позволяет вернуть машину утром без гонки."}, {"time": "Вечер", "title": "Последний лагерь", "tip": "Убираем снаряжение, моем посуду, оставляем на утро только необходимое."}]}, {"day": "День 5 · Возвращение", "items": [{"time": "Утро", "title": "Завтрак, сборы и заправка", "tip": "Время подъёма рассчитываем по утверждённой последней стоянке и дорожной обстановке."}, {"time": "До 11:00", "title": "Возврат автомобиля", "tip": "Совместный осмотр и передача снаряжения. Отмечаем удачные остановки и участки, которые требуют изменения."}]}], "facts": ["Что остаётся после поездки: Чувство завершённого путешествия: не одна точка на карте, а последовательность дней со своим ритмом. Практический результат — умение планировать переезды, отдых и лагерь, оставляя место для пауз.", "Самостоятельная поездка без сопровождающего. Навыки — идеи для практики, не занятия с инструктором.", "Продукты, питьевую воду и постельное бельё берите с собой. Комплект и условия поездки подтверждаем до оплаты.", "Координаты и время переездов будут добавлены после разведки. Ночёвки и приготовление пищи — только в разрешённых местах."]}, "uslon": {"name": "Верхний Услон / Лабышка", "tagline": "Программа в разработке · Казань → Верхний Услон → высокий правый берег Волги → Лабышка / Лабышкинские горы → Казань", "days": "3 дня / 2 ночи", "needsCoords": true, "points": [], "desc": "Короткое путешествие, в котором Волга становится главным ориентиром. Первый день — дорога и знакомство с берегом, второй — прогулка в направлении Лабышкинских гор, третий — спокойные сборы и возвращение. Паром может стать частью поездки только при подтверждённой работе переправы; основной план должен иметь проверенный автомобильный вариант. Перед запуском: Подтвердить стоянку с безопасным подъездом и запасом времени до Казани, конкретную пешую тропу и её состояние. Проверить режим территории, погоду и возможность ночёвки. Паром не включать как гарантированную часть: расписание, сезонность и перевозку Jimny с палаткой согласовать отдельно.", "schedule": [{"day": "День 1 · Правый берег Волги", "items": [{"time": "14:00", "title": "Получение автомобиля", "tip": "Осмотр и инструктаж, проверка прогноза и выбранного пути. Навык: план поездки с запасным дорожным вариантом."}, {"time": "После выдачи", "title": "Дорога в Верхний Услон", "tip": "Едем по согласованной автомобильной дороге. Переправа используется только после отдельного подтверждения; в противном случае маршрут проходит без неё."}, {"time": "До темноты", "title": "Первый взгляд на Волгу", "tip": "Короткая остановка на проверенной доступной площадке. На крутые и осыпающиеся склоны не выходим."}, {"time": "После остановки", "title": "Обустройство лагеря", "tip": "Ставим машину на разрешённой ровной площадке вдали от края склона. Навык: оценка ветра и устойчивости места."}, {"time": "Вечер", "title": "Ужин и тихий час", "tip": "Готовим из своих продуктов, пьём чай. Время прогулки зависит от светового дня; закат не привязываем к фиксированному часу."}, {"time": "Перед сном", "title": "Подготовка к ночи", "tip": "Убираем вещи, проверяем закрытие палатки и прогноз ветра. Навык: вечерний контроль лагеря."}]}, {"day": "День 2 · Лабышка", "items": [{"time": "09:00", "title": "Кофе и завтрак", "tip": "Гейзерная кофеварка и неспешный завтрак. Навык: работа с походной кухней и запасом воды."}, {"time": "10:00", "title": "Подготовка к прогулке", "tip": "Сверяем пешую тропу и время возвращения, берём воду и одежду по погоде. При переезде сначала складываем палатку."}, {"time": "Первая половина дня", "title": "Лабышка / Лабышкинские горы", "tip": "Прогулка по участку, который будет утверждён после разведки. Не обещаем подъём на конкретную вершину или спуск к воде. Навык: выбор темпа и безопасного разворота."}, {"time": "13:00", "title": "Обед и пауза", "tip": "Обед на согласованной площадке. Оставляем время просто смотреть на воду и не следовать расписанию поминутно."}, {"time": "После обеда", "title": "Наблюдение и фотографии", "tip": "Ищем разные планы пейзажа, отмечаем направление ветра и изменения света. Прогулка остаётся в пределах проверенной территории."}, {"time": "До темноты", "title": "Возвращение на стоянку", "tip": "Проверяем палатку и готовим ужин. Если время позволяет, тренируем простые узлы на своей верёвке."}, {"time": "Вечер", "title": "Вторая ночь", "tip": "Чай, записи о поездке и отдых. Звёзды наблюдаем только при ясном небе; огонь не является обязательной частью программы."}]}, {"day": "День 3 · Утро и возвращение", "items": [{"time": "Раннее утро", "title": "Завтрак", "tip": "Подъём рассчитываем по выбранной стоянке. Оставляем достаточно времени на сборы, заправку и дорожный запас."}, {"time": "После завтрака", "title": "Уборка лагеря", "tip": "Складываем палатку по инструкции, проверяем комплект, выносим мусор. Навык: уход с места без следов."}, {"time": "С запасом", "title": "Дорога в Казань", "tip": "Возвращаемся по проверенной автомобильной дороге, не полагаясь на паром для своевременной сдачи."}, {"time": "До 11:00", "title": "Передача автомобиля", "tip": "Совместный осмотр, исходный уровень топлива и чистая посуда. Завершаем поездку без спешки."}]}], "facts": ["Что остаётся после поездки: Ощущение, что для смены ритма не обязательно уезжать далеко. За два вечера появляется привычка замечать свет, ветер и воду, а сборка лагеря перестаёт казаться сложной задачей.", "Самостоятельная поездка без сопровождающего. Навыки — идеи для практики, не занятия с инструктором.", "Продукты, питьевую воду и постельное бельё берите с собой. Комплект и условия поездки подтверждаем до оплаты.", "Координаты и время переездов будут добавлены после разведки. Ночёвки и приготовление пищи — только в разрешённых местах."]}});
+  routesData.ukly = {"name": "Уклы-Кая / Башкирские горы", "tagline": "Башкортостан · Зилим · программа в разработке", "days": "Согласуем при бронировании", "needsCoords": true, "points": [], "yandexRoute": "rtext=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C+%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C+%D0%9C%D0%BE%D0%BB%D0%BB~%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0+%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%2C+%D0%93%D0%B0%D1%84%D1%83%D1%80%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9+%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C+%D0%98%D0%BC%D0%B5%D0%BD%D0%B4%D1%8F%D1%88%D0%B5%D0%B2%D0%BE&rtt=auto&lang=ru_RU", "desc": "Автомобильный маршрут: Казань → Имендяшево, Гафурийский район Башкортостана. Дальше — пешком через мост к Таш-Асты и скале Уклы-Кая. Карта показывает дорогу до населённого пункта, а не проверенную стоянку. Место парковки, ночёвки и доступность пешего участка уточняем перед поездкой.", "schedule": [{"day": "Дорога к горам", "items": [{"time": "Перед выездом", "title": "Подготовка поездки", "tip": "Согласуем даты, остановки на отдых и ночёвки. Проверяем погоду и состояние подъезда."}, {"time": "В пути", "title": "Казань → Имендяшево", "tip": "Автомобильный путь строится в Яндекс Картах с учётом доступных дорог. Платные участки и время в пути проверяйте перед выездом."}]}, {"day": "Уклы-Кая и Зилим", "items": [{"time": "На месте", "title": "Пешком к Таш-Асты", "tip": "После согласованной парковки — переход через мост. Возможность прохода уточняем заранее; брод на автомобиле в маршрут не входит."}, {"time": "Днём", "title": "Прогулка у скалы", "tip": "Зилим, виды на скалы и лес. Подъём на вершину зависит от погоды, состояния тропы и подготовки участников; обязательным пунктом не является."}]}, {"day": "Возвращение", "items": [{"time": "По согласованному плану", "title": "Имендяшево → Казань", "tip": "Закладываем время на отдых, заправку и возврат автомобиля. Длительность поездки утвердим после проверки программы."}]}], "facts": ["Самостоятельное путешествие без сопровождающего.", "Программа предварительная: конкретные стоянки, ночёвки и длительность пока не утверждены.", "Что остаётся после поездки: знакомство со скалами Башкортостана и долиной Зилима."]};
+  let currentMap = null;
+
+  function openRoute(id) {
+    const r = routesData[id];
+    if (!r) return;
+    const routeContact=document.querySelector('#modalFacts + a');
+    if(routeContact){routeContact.textContent=id==='shuran'?'Обсудить поездку в Шуран →':'Обсудить маршрут →';routeContact.href='https://t.me/Talgat_Shakirov';}
+    document.getElementById('modalTitle').textContent = r.name;
+    document.getElementById('modalTagline').textContent = r.tagline;
+
+    const meta = document.getElementById('modalMeta');
+    meta.innerHTML = '';
+    if (r.days) meta.innerHTML += `<div><strong>${r.days}</strong>длительность</div>`;
+    if (r.km) meta.innerHTML += `<div><strong>${r.km} км</strong>маршрут</div>`;
+    if (r.price) meta.innerHTML += `<div><strong>${r.price}</strong>пакет</div>`;
+
+    const mapEl = document.getElementById('modalMap');
+    const pointsEl = document.getElementById('modalPoints');
+    const noteEl = document.getElementById('modalNote');
+    pointsEl.innerHTML = '';
+    document.getElementById('routeYandex')?.remove();
+    if (r.yandexRoute) {
+      const holder = document.createElement('div');
+      holder.id = 'routeYandex';
+      const frame = document.createElement('iframe');
+      frame.src = 'https://yandex.ru/map-widget/v1/?' + r.yandexRoute;
+      frame.title = 'Автомобильный маршрут Казань — Имендяшево, Уклы-Кая';
+      frame.style.cssText = 'width:100%;height:420px;border:0;border-radius:12px';
+      frame.allowFullscreen = true;
+      holder.appendChild(frame);
+      const link = document.createElement('a');
+      link.href = 'https://yandex.ru/maps/?' + r.yandexRoute;
+      link.target = '_blank'; link.rel = 'noopener';
+      link.textContent = 'Открыть автомобильный маршрут в Яндекс Картах ↗';
+      link.style.cssText = 'display:block;padding:16px 0;font-size:14px';
+      holder.appendChild(link);
+      mapEl.before(holder);
+    }
+
+
+    if (r.needsCoords || !r.points.length) {
+      mapEl.style.display = 'none';
+      noteEl.hidden = false;
+      noteEl.textContent = r.desc;
+    } else {
+      mapEl.style.display = 'block';
+      noteEl.hidden = true;
+      r.points.forEach((p, i) => {
+        pointsEl.innerHTML += `
+          <div class="modal-point">
+            <div class="modal-point-head">
+              <span class="modal-point-num mono">${String(i + 1).padStart(2, '0')}</span>
+              <span class="modal-point-name">${p.name}${p.main ? ' ★' : ''}</span>
+            </div>
+            <div class="modal-point-info">${p.info}</div>
+            <div class="modal-point-tip">${p.tip}</div>
+          </div>`;
+      });
+    }
+
+    const scheduleEl = document.getElementById('modalSchedule');
+    scheduleEl.innerHTML = '';
+    if (r.schedule) {
+      r.schedule.forEach(day => {
+        scheduleEl.innerHTML += `<div class="schedule-day-title">${day.day}</div>`;
+        day.items.forEach(it => {
+          scheduleEl.innerHTML += `
+            <div class="schedule-item">
+              <div class="schedule-time mono">${it.time}</div>
+              <div>
+                <div class="schedule-title">${it.title}</div>
+                ${it.tip ? `<div class="schedule-tip">${it.tip}</div>` : ''}
+              </div>
+            </div>`;
+        });
+      });
+    }
+
+    const factsEl = document.getElementById('modalFacts');
+    factsEl.innerHTML = '';
+    if (r.facts) {
+      factsEl.innerHTML = '<ul>' + r.facts.map(f => `<li>${f}</li>`).join('') + '</ul>';
+    }
+
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    if (!r.needsCoords && r.points.length) {
+      setTimeout(() => {
+        if (currentMap) { currentMap.remove(); currentMap = null; }
+        currentMap = L.map('modalMap');
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap',
+          maxZoom: 18
+        }).addTo(currentMap);
+        if (r.approximateMap) {
+          const p = r.points[0];
+          currentMap.setView([p.lat, p.lng], 11);
+          L.circle([p.lat, p.lng], { radius: 1500, color: '#0A0A0A', fillOpacity: 0.1 })
+            .addTo(currentMap).bindPopup(p.tip);
+          return;
+        }
+        const latlngs = r.points.map(p => [p.lat, p.lng]);
+        r.points.forEach((p, i) => {
+          L.marker([p.lat, p.lng]).addTo(currentMap)
+            .bindPopup(`<b>${i + 1}. ${p.name}</b><br>${p.tip}`);
+        });
+        currentMap.fitBounds(L.latLngBounds(latlngs), { padding: [24, 24] });
+
+        // Прокладываем маршрут по реальным дорогам (OSRM), а не прямой линией
+        L.Routing.control({
+          waypoints: latlngs.map(([lat, lng]) => L.latLng(lat, lng)),
+          routeWhileDragging: false,
+          addWaypoints: false,
+          draggableWaypoints: false,
+          fitSelectedRoutes: false,
+          show: false,
+          createMarker: () => null,
+          lineOptions: { styles: [{ color: '#0A0A0A', weight: 3, opacity: 0.85 }] }
+        }).addTo(currentMap);
+      }, 50);
+    }
+  }
+
+  function closeRoute() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+    if (currentMap) { currentMap.remove(); currentMap = null; }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRoute(); });
+</script>
+
+<script>
+// Reveal nested details when following an information link from the footer.
+function revealLinkedDetails() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  let node = target;
+  while (node) { if (node.tagName === 'DETAILS' && node.id !== 'rental-faq') node.open = true; node = node.parentElement; }
+  if (target.closest('.equipment')) target.scrollIntoView({block: 'start'});
+}
+window.addEventListener('hashchange', revealLinkedDetails);
+revealLinkedDetails();
+</script>
+
+<script>
+(() => {
+ const section=document.querySelector('#video-journal details');
+ let loaded=false;
+ section.addEventListener('toggle',async()=>{
+  if(!section.open||loaded)return;
+  loaded=true;
+  try {
+   const response=await fetch('/videos/catalog.json');
+   if(!response.ok)throw new Error('catalog');
+   const items=await response.json();
+   if(!Array.isArray(items))throw new Error('format');
+   const grid=document.getElementById('video-grid');
+   for(const item of items){
+    if(!item||typeof item.src!=='string'||!item.src.startsWith('/videos/')||!item.title)continue;
+    const article=document.createElement('article');
+    const video=document.createElement('video');
+    video.controls=true;video.playsInline=true;video.preload='none';video.src=item.src;
+    video.setAttribute('aria-label',item.title);
+    if(item.poster&&item.poster.startsWith('/videos/'))video.poster=item.poster;
+    video.addEventListener('play',()=>grid.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()}));
+    const title=document.createElement('h3');title.textContent=item.title;
+    article.append(video,title);
+    if(item.description){const description=document.createElement('p');description.textContent=item.description;article.append(description)}
+    grid.append(article);
+   }
+   if(grid.children.length)document.getElementById('video-note').textContent='Выберите ролик и нажмите воспроизведение.';
+  }catch(e){loaded=false;document.getElementById('video-note').textContent='Не удалось загрузить видео. Попробуйте открыть раздел ещё раз.'}
+ });
+})();
+</script>
+
+<style>
+#messengerChoice{border:0;border-radius:24px;padding:28px;background:#f7f5ef;color:#242824;width:min(420px,calc(100vw - 32px));box-sizing:border-box;box-shadow:0 16px 70px #0004}#messengerChoice::backdrop{background:#0007}#messengerChoice h2{font-size:25px;margin:0 30px 12px 0}#messengerChoice p{font-size:14px;line-height:1.6;margin-bottom:20px}#messengerChoice .messenger-option{display:flex;justify-content:space-between;padding:17px 18px;margin-top:10px;border:1px solid #cccfc6;border-radius:14px;text-decoration:none;color:inherit}#messengerChoice .messenger-option:hover{background:#e9eade}#messengerChoice .messenger-close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:28px;cursor:pointer;color:inherit}
+</style>
+<dialog id="messengerChoice" aria-labelledby="messengerTitle"><button type="button" class="messenger-close" aria-label="Закрыть">×</button><h2 id="messengerTitle">Напишите нам</h2><p>Выберите удобный мессенджер — обсудим поездку и свободные даты. На связи ежедневно с 9:00 до 19:00 по московскому времени.</p><a class="messenger-option" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a><a class="messenger-option" href="https://wa.me/79297250006" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a></dialog>
+<script>
+(() => {
+ const dialog=document.getElementById('messengerChoice');
+ let trigger=null;
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a || a.closest('#messengerChoice'))return;
+  if(a.classList.contains('float-contact') || a.classList.contains('route-cta') || a.matches('#modalFacts + a') || a.dataset.messengerChoice==='true'){
+   e.preventDefault();trigger=a;dialog.showModal();
+  }
+ });
+ dialog.querySelector('.messenger-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+ dialog.addEventListener('close',()=>trigger?.focus());
+})();
+</script>
+
+<script>document.getElementById('hero-discount').addEventListener('click',function(){document.querySelector('#rental-prices .prices-disclosure').open=true;});</script>
+<script>(()=>{'use strict';const root=document.getElementById('trip-calculator');if(!root)return;
+const start=root.querySelector('#calc-start'),end=root.querySelector('#calc-end'),out=root.querySelector('#calc-output');const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());start.min=today;end.min=today;
+const parse=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return NaN;const n=Date.parse(v+'T00:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===v?n:NaN};
+function render(){out.replaceChildren();const line=(label,value,cls='')=>{const p=document.createElement('p');p.className=cls;p.textContent=label+(value?' — '+value:'');out.append(p)};
+const a=parse(start.value),b=parse(end.value);if(!Number.isFinite(a)||!Number.isFinite(b)){line('Укажите даты получения и возврата.');return}const days=(b-a)/86400000;if(start.value<today||days<1||days>366){line('Выберите будущую дату получения и возврат на следующий день или позже. Максимальный срок расчёта — 366 дней.');return}
+end.min=new Date(a+86400000).toISOString().slice(0,10);const tier=days<=2?0:days===3?1:days<=7?2:3;const tariffs={low:[11000,9000,8000,7000],mid:[14000,12000,11000,10000],high:[15000,13000,12000,11000]};const names={low:'низкий сезон',mid:'средний сезон',high:'высокий тариф: лето, выходные и праздники'};let base=0;const counts={};for(let t=a;t<b;t+=86400000){const m=new Date(t).getUTCMonth()+1;const date=new Date(t),key=date.toISOString().slice(0,10),md=key.slice(5),day=date.getUTCDay();const holiday=['01-01','01-02','01-03','01-04','01-05','01-06','01-07','01-08','02-23','03-08','05-01','05-09','06-12','11-04'].includes(md);const transferred=['2026-01-09','2026-03-09','2026-05-11','2026-12-31','2027-02-22','2027-05-03','2027-05-10','2027-06-14','2027-11-05','2027-12-31'].includes(key);const season=day===0||day===6||holiday||transferred||(m>=6&&m<=8)?'high':m<=2||m>=11?'low':'mid';base+=tariffs[season][tier];counts[season]=(counts[season]||0)+1}const rent=base*0.8;let extras=0;line('срок',days+' дн.');Object.entries(counts).forEach(([s,n])=>line(names[s],n+' дн. × '+money(tariffs[s][tier]*0.8)));line('аренда без скидки',money(base));line('скидка 20% на автомобиль','−'+money(base-rent));line('аренда со скидкой',money(rent));root.querySelectorAll('[data-extra]:checked').forEach(el=>{const sum=Number(el.dataset.extra)*days;extras+=sum;line(el.dataset.title,days+' дн. × '+money(Number(el.dataset.extra))+' = '+money(sum))});if(!extras)line('дополнительное снаряжение','не выбрано');const delivery={point:0,airport:1500,address:500}[root.querySelector('#calc-delivery').value]||0;line('подача автомобиля',delivery?money(delivery):'Казань Молл — без доплаты');line('предварительный итог аренды, снаряжения и подачи',money(rent+extras+delivery),'calc-total');line('залог отдельно',money(10000));line('итого с залогом',money(rent+extras+delivery+10000));line('50% стоимости автомобиля',money(rent/2));line('Это ориентир предоплаты за автомобиль. Порядок оплаты снаряжения и окончательную предоплату подтвердит менеджер.');}
+root.addEventListener('change',render);render();})();
+</script><script src="/fleet-v5.js?v=20261130"></script></body>
+</html>
