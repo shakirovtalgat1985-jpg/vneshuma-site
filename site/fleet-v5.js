@@ -18,7 +18,7 @@ function createTent(car){
   visual.setAttribute('aria-pressed','false');visual.dataset.open='false';
   const scene=document.createElement('span');scene.className='fleet-tent-scene';scene.setAttribute('aria-hidden','true');
   const photo=document.createElement('span');photo.className='fleet-tent-photo';
-  for(const cls of ['fabric','car-image body','base','lid','ladder']){
+  for(const cls of ['fabric','car-image body','base','lid']){
     const layer=document.createElement('span');layer.className=cls.split(' ').map(s=>'fleet-tent-'+s).join(' ');photo.append(layer);
   }
   scene.append(photo);
