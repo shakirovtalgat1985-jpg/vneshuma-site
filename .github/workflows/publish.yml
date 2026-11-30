@@ -1,0 +1,64 @@
+name: Publish vneshuma.ru
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: "latest or a full main-branch commit SHA to roll back"
+        required: false
+        default: latest
+permissions:
+  contents: write
+concurrency:
+  group: vneshuma-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Import current site once
+        run: |
+          if [ ! -f site/index.html ]; then
+            python3 scripts/bootstrap_site.py
+            python3 scripts/check_site.py site
+            git config user.name "vneshuma deploy"
+            git config user.email "actions@users.noreply.github.com"
+            git add site
+            git commit -m "Import current production site with verified assets"
+            git push origin HEAD:main
+          fi
+      - name: Select and check release
+        env:
+          REQUESTED_REVISION: ${{ inputs.revision }}
+        run: |
+          REVISION="${REQUESTED_REVISION:-$(python3 -c 'import json; print(json.load(open("deploy/target.json"))["revision"])')}"
+          if [ "$REVISION" = latest ]; then REVISION=$(git rev-parse HEAD); fi
+          if ! [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]; then echo 'Expected latest or full commit SHA'; exit 1; fi
+          git merge-base --is-ancestor "$REVISION" HEAD
+          git worktree add --detach /tmp/vneshuma-candidate "$REVISION"
+          python3 scripts/check_site.py /tmp/vneshuma-candidate/site
+          find /tmp/vneshuma-candidate/site -name '*.js' -type f -print0 | xargs -0 -r -n1 node --check
+          echo "RELEASE_SHA=$REVISION" >> "$GITHUB_ENV"
+      - name: Publish approved production ref
+        run: |
+          git fetch origin production || true
+          EXPECTED=$(git ls-remote origin refs/heads/production | cut -f1)
+          git push --force-with-lease="refs/heads/production:$EXPECTED" origin "$RELEASE_SHA:refs/heads/production"
+      - name: Wait for server and verify
+        run: |
+          for i in $(seq 1 40); do
+            SHA=$(curl --fail --silent "https://vneshuma.ru/deployment.json?run=$GITHUB_RUN_ID&try=$i" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("revision", ""))' || true)
+            if [ "$SHA" = "$RELEASE_SHA" ]; then
+              echo "Published https://vneshuma.ru — $RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'Server did not confirm release. Previous healthy version remains available.'
+          exit 1

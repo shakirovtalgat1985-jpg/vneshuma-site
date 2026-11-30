@@ -1,0 +1,600 @@
+{
+  "origin": "https://vneshuma.ru",
+  "files": [
+    {
+      "path": "index-v2.html",
+      "bytes": 78376,
+      "sha256": "eeb3a5988dd027b3ed7f81842a635f8dffe682d183c4edfef3543fef3347417e"
+    },
+    {
+      "path": "ayla-v1.js",
+      "bytes": 875,
+      "sha256": "b5854ad884346763608307916b4a5deb456f67425b19dd2e44f374c7a2417758"
+    },
+    {
+      "path": "fleet-v4.js",
+      "bytes": 11733,
+      "sha256": "08e8c4c64b5d2925621b2bb32fe5c27b8faa7e6d0c2f3de05d99e3d9a43d3801"
+    },
+    {
+      "path": "favicon.ico",
+      "bytes": 91893,
+      "sha256": "015a286bf1470c0be86a6954e12bf4a168b8bc19cf6308100a428fcc1b127dc8"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 441,
+      "sha256": "a06061203b51c6099558b8dd370e2b31f1af646f67b1b9f28614e8e3a007a507"
+    },
+    {
+      "path": "academy.html",
+      "bytes": 10955,
+      "sha256": "6fd446e438d67c9e8c831d29e31cc1e81bcc979504dab9ca22c0ca4f8056e33b"
+    },
+    {
+      "path": "fleet-v5.js",
+      "bytes": 11811,
+      "sha256": "27d7aca79b548830810e87b1819d672321a87f72c7e22cf5f4a841ea4fd04be8"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 72,
+      "sha256": "df99ce6797366e2f99af47eb2f0ac00d65c580bc7bd5345ea8b3e26032ef64c8"
+    },
+    {
+      "path": "journal-vne-shuma.html",
+      "bytes": 3514,
+      "sha256": "1a9944efc189e9781d5da09839466e0f053a7b242daf7c099771b6c7aa970dec"
+    },
+    {
+      "path": "favicon.png",
+      "bytes": 34787,
+      "sha256": "dfa021366741b0e7f889641589ed0135692aa4115d0d3c887d8d8bb773f0f93d"
+    },
+    {
+      "path": "fleet-v3.js",
+      "bytes": 9888,
+      "sha256": "3419a4af170ba653ac4aacf96834526f7e0c6c36a9bb5bc43897449a54156b9e"
+    },
+    {
+      "path": "apple-touch-icon.png",
+      "bytes": 30426,
+      "sha256": "ae5b92759a5293df0716f4af26f03dc587a8e82139ec081694ddb72d400edbca"
+    },
+    {
+      "path": "fleet-v2.js",
+      "bytes": 9780,
+      "sha256": "9fe53901130fb8f71a598ff2fc4fd7d74bae5601dfb3d1ba63f4e6ff0e49a34e"
+    },
+    {
+      "path": "availability.json",
+      "bytes": 323,
+      "sha256": "84a3358985c5c06dbe77938ef10096f9500a3209a27e4127dc9a659d99fd4aea"
+    },
+    {
+      "path": "about.html",
+      "bytes": 1743,
+      "sha256": "af061be0e9f9f20504c73a59ed5ed4099923e952055aa898c1249af7b76002e4"
+    },
+    {
+      "path": "payment-info.html",
+      "bytes": 16715,
+      "sha256": "c52023e3b76a36ddb2dc4161bd42ca9cfd2b3e61f7137d0d73aae35df4aa1a5c"
+    },
+    {
+      "path": "rental-terms.html",
+      "bytes": 13204,
+      "sha256": "1d5388ed22fceb7122039c17dfa7dfc07d34fa58c0bf9822fee28801f17f8892"
+    },
+    {
+      "path": "index.html",
+      "bytes": 233678,
+      "sha256": "8d8df59a4469463fb2cbf3928c4325ccf8297892dbba2b81c7829c0b2b00f3a7"
+    },
+    {
+      "path": "fleet-v1.js",
+      "bytes": 9690,
+      "sha256": "cd5c0bef25b1b89f35f857f03e3901f6eb02c97113fdd2fa7ba1283ba1a0ee26"
+    },
+    {
+      "path": "photos/hero-1-110.jpg",
+      "bytes": 709376,
+      "sha256": "4b148554bf48c94afd2f27c7905d98c1e9985d981cee52ebd049ed9285ae2a78"
+    },
+    {
+      "path": "photos/contact-traveller-blonde-v3.webp",
+      "bytes": 48720,
+      "sha256": "b8e932b5448eaaeac5f376188b1a32892975256f60116c22a9ee1ae2d3fbd8d4"
+    },
+    {
+      "path": "photos/tile-serebro-187.jpg",
+      "bytes": 286019,
+      "sha256": "b0e9bf3bf78ee9ee121a2112a06ee2c683bf6c4565b4ecadac257524fc153dcd"
+    },
+    {
+      "path": "photos/hero-3-1039.jpg",
+      "bytes": 734934,
+      "sha256": "72524f1f00bda36aa0b11c24e291cf0a2ada21798b5ca3ee3557872550d64e3b"
+    },
+    {
+      "path": "photos/car-01.png",
+      "bytes": 2471236,
+      "sha256": "191977b67bf174efc889618f8c7c30d40c078575c78c946ae9442706048fa515"
+    },
+    {
+      "path": "photos/tent-lid-v2.svg",
+      "bytes": 831,
+      "sha256": "dabe787945e90276ba204ceea4616386588c4cabbb98f63eaeeca89b31d11770"
+    },
+    {
+      "path": "photos/hero-jimny-shore.jpg",
+      "bytes": 419936,
+      "sha256": "ad942146ef61b8600a99751b6b277deeef59977a7ce852587bd32aaef7e3a4b1"
+    },
+    {
+      "path": "photos/fleet-colors-narrow-v2.webp",
+      "bytes": 58678,
+      "sha256": "1be1f3deb96654a91b24d9a171e1527dd55f50cbb20a306f1a9d1da17d2ac9fb"
+    },
+    {
+      "path": "photos/tile-mushan-329.jpg",
+      "bytes": 99382,
+      "sha256": "18cd6abf5b0f944e7376f791ceaf6cd9c0406e5306a817cf7c354f49511e4ad6"
+    },
+    {
+      "path": "photos/vneshuma-logo-20261003.png",
+      "bytes": 123350,
+      "sha256": "97e370ff29934e7a262de2b7d2527194061d82ce9ddda1a331fed50f5e96c974"
+    },
+    {
+      "path": "photos/tent-fabric-v2.webp",
+      "bytes": 70484,
+      "sha256": "a3b5f4f780c70b9ed2689c778543b348a28bf5b092eea573b20e53f056a66510"
+    },
+    {
+      "path": "photos/tent-base-v2.svg",
+      "bytes": 682,
+      "sha256": "30ae33280e1e593e6e09a25bfc2c7f3839833ff91506cd1335bfb96cb73e001f"
+    },
+    {
+      "path": "photos/tile-tair-1042.jpg",
+      "bytes": 231085,
+      "sha256": "06bbbe3f251ad47873193f1532180b28f3bcfd7e319654d322ff0077913d438e"
+    },
+    {
+      "path": "photos/hero-jimny-mobile.jpg",
+      "bytes": 163785,
+      "sha256": "1f70333658da2a3db1376a9aad69baab5ef31d18bf5f89fb4ab59d29c4e45ad7"
+    },
+    {
+      "path": "photos/hero-4-28.jpg",
+      "bytes": 777028,
+      "sha256": "8bc5ff7829fa9875f5f214c031a7131890cabc39ec30679fd324082a0fd376e6"
+    },
+    {
+      "path": "photos/vneshuma-logo-textured-v2.png",
+      "bytes": 1641167,
+      "sha256": "d59dfdc34a702b995461a23d5c1b29efb146606d4b15a945aba5fca587ec5513"
+    },
+    {
+      "path": "photos/ayla-scenes-v1.webp",
+      "bytes": 82586,
+      "sha256": "fd3db75e03c9371a0ec299f2b7307a099d64f7ff9e040ae44237fd0602a7628e"
+    },
+    {
+      "path": "photos/vneshuma-logo-fast.png",
+      "bytes": 518068,
+      "sha256": "eda78aaeef6b7b97ac7d67897487ccc9b8ee76eb98e146abab228050ad315bfe"
+    },
+    {
+      "path": "photos/hero-mountains.jpg",
+      "bytes": 107884,
+      "sha256": "d27a6c7508a3ccfccbedcdce442c4eec3f2a519228d8a7695a3dc318f9f3463e"
+    },
+    {
+      "path": "photos/fleet-colors-v1.webp",
+      "bytes": 61734,
+      "sha256": "821c518dcd16afc1907367b2dafbbce151603a2d84b83cbca251226b557d0a57"
+    },
+    {
+      "path": "photos/contact-traveller-sip-v4.webp",
+      "bytes": 45858,
+      "sha256": "40d1ad13e31578f5c6872730e7b06f985c19765ed22a0cc040629fa727f2bab9"
+    },
+    {
+      "path": "photos/logo-compact.png",
+      "bytes": 124350,
+      "sha256": "7bf00dc3b3e839f93eaef83c72c8fe448950e64e0ad2b3ba5526de904ef37a9d"
+    },
+    {
+      "path": "photos/badge-jimny.png",
+      "bytes": 1414426,
+      "sha256": "a67c818493cc0800275fce7c37c9cb51c4a0a64b4a8bc76f3d3098f82a23d62b"
+    },
+    {
+      "path": "photos/vneshuma-logo-crisp-v2.svg",
+      "bytes": 781,
+      "sha256": "4cb6713c40e6cb4791ee02f63cc1145d9f7a92759304c462778ba9d280e27a01"
+    },
+    {
+      "path": "photos/hero-condensed.ttf",
+      "bytes": 112656,
+      "sha256": "cb733f09c5ebb015ecc828d6fb8ff16b0e1ea6023186c0fdd2904788c6eda1aa"
+    },
+    {
+      "path": "photos/hero-2-10.jpg",
+      "bytes": 452273,
+      "sha256": "674ffd7341088e356edb711d14dceb5e99d327571c9f6403e216639edb249b74"
+    },
+    {
+      "path": "photos/tent-ladder-v2.svg",
+      "bytes": 3816,
+      "sha256": "e546aecf041b625f1c9ea7bc4700c68f4eb0df53568c22ddb1599fcc5e8853fb"
+    },
+    {
+      "path": "photos/fleet-tent-colors-v1.webp",
+      "bytes": 74164,
+      "sha256": "ea87be7e9458afdc8278ab27b10765ab23d6b9dda4041137357582e390ce4978"
+    },
+    {
+      "path": "photos/contact-traveller-v2.webp",
+      "bytes": 46960,
+      "sha256": "41fe4609aaf2aedb5314e2ec379397423a2d73a4823feac42fa31a47ee78ccab"
+    },
+    {
+      "path": "photos/break-1044.jpg",
+      "bytes": 506325,
+      "sha256": "26ce6efa98eeb59111a10a6640ed31cc3e8e0c8a76b887e473e6d55a095e8930"
+    },
+    {
+      "path": "photos/hero-main.png",
+      "bytes": 2368075,
+      "sha256": "d62625baa6a1eb38836d024390eaf6ca8ff3cc4db73e8f5b5c496a932ab91e4b"
+    },
+    {
+      "path": "videos/moments-1026-3.mp4",
+      "bytes": 4070823,
+      "sha256": "180e446216895369c9e245eae17bd7da4f2b21974a59b725290828d12aa1e733"
+    },
+    {
+      "path": "videos/moments-1026-3.jpg",
+      "bytes": 45159,
+      "sha256": "7ce1dd2cb194ccfd2002f4fbcc3070bfc1703a0568da5920623807496dade264"
+    },
+    {
+      "path": "videos/why-nature.mp4",
+      "bytes": 15362918,
+      "sha256": "b059a04030675d5518a2dba178f1ac70959331ca8efa723bb880585d1e743289"
+    },
+    {
+      "path": "videos/why-nature.jpg",
+      "bytes": 158240,
+      "sha256": "b4b2e7833aa29ea6e03a753ad63cfcec4bf14afd8b80b884364c30119a261112"
+    },
+    {
+      "path": "videos/catalog.json",
+      "bytes": 447,
+      "sha256": "a79a90c9ae796264ea303778d751af1d9513fdad63a88a5c3125cef345a00680"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_26_14.jpg",
+      "bytes": 572335,
+      "sha256": "d33a8f1ab4a5d68c221d318302162fafae7915295229ba7bb32af1025956d50f"
+    },
+    {
+      "path": "photos/strip/jimny-tent-camp-20261102.png",
+      "bytes": 1920079,
+      "sha256": "900fb06c14d70bcc9ba1bbc91ad268dc14eb564b04e16e32628d6e476a134ed0"
+    },
+    {
+      "path": "photos/strip/flower-tea-174701.jpg",
+      "bytes": 454366,
+      "sha256": "e5355b837d3da383bde31965db73965ed9876df6f724add144a892abd25771f2"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_31.jpg",
+      "bytes": 510864,
+      "sha256": "8d53072ceb6bb5adf17eaa34054a7ad469dddbb16d59e9a1b061606a9d949015"
+    },
+    {
+      "path": "photos/strip/strip-2.jpg",
+      "bytes": 137444,
+      "sha256": "8e6b6d5532060d9bae2b336d5fcef161a122f004e312c706a39bbc520f30673d"
+    },
+    {
+      "path": "photos/strip/window-sunset.jpg",
+      "bytes": 360401,
+      "sha256": "eb8cd2f120fd5a0340743010bb650d1404502f36eb6eae6354a063b0d0b70216"
+    },
+    {
+      "path": "photos/strip/coffee-sunset-no-city.jpg",
+      "bytes": 520165,
+      "sha256": "6e33f14ce71f7e716abce5f2c4b261627622e4b2d599d8bd730b0109c8532ea7"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_25_37.jpg",
+      "bytes": 838475,
+      "sha256": "915034114788340c39d43e7a6a9e3a06052e9400df5cee8990bbe02be4c8c8a6"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_07_52.jpg",
+      "bytes": 611535,
+      "sha256": "1e6f71ad25c97a205220538a0bdf0c6c5178796dcf44bff83d03dcc864925cb0"
+    },
+    {
+      "path": "photos/strip/strip-1.jpg",
+      "bytes": 151846,
+      "sha256": "40611f264c9a343eb355d2139d8ae5aa9c6cf07f929f0f55be0022d4fdf311f8"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_48.jpg",
+      "bytes": 379784,
+      "sha256": "68e159ac45f7a8a3bb0698d3eb1d2e270a6b4bf7e727c583366aa696ee570d5b"
+    },
+    {
+      "path": "photos/strip/coffee-sunset-no-city-v2.jpg",
+      "bytes": 516087,
+      "sha256": "99bd0b98586e3c007b0c8b56e080b8f6e6092ff952ffeb6fcfe7461ba7b216f4"
+    },
+    {
+      "path": "photos/strip/own-20261026-13_12_01.jpg",
+      "bytes": 447927,
+      "sha256": "c3bc82db45b008b8b028c89955be6619c642a4aa81eb0c67324352b181cd9bfe"
+    },
+    {
+      "path": "photos/strip/hammock-retouched-v2.jpg",
+      "bytes": 690599,
+      "sha256": "518e858cd5eb198715bc18475333c4b5be6c765857e5f37738b72b595b186765"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_26_25.jpg",
+      "bytes": 403574,
+      "sha256": "3e373b9e267bf44bfdb51d2639899228639718521005c7b0469814c9e0373944"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_58.jpg",
+      "bytes": 425568,
+      "sha256": "5cfabda53ea6b23fccc66bb7351dda5e491edf2e5add227a7139c20c51914f89"
+    },
+    {
+      "path": "photos/strip/interior-water-20261030.jpg",
+      "bytes": 321745,
+      "sha256": "483f31b2009ae7a7732ff67a9a7a6cc0947524c354b941dbf9ab63d888e37c05"
+    },
+    {
+      "path": "photos/strip/own-20261026-13_08_25.jpg",
+      "bytes": 202375,
+      "sha256": "92bf5f7a9af0c795321c4cc265c6af14b10ece06f5ada0439ac6a7f67fdb6fa1"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_26_18.jpg",
+      "bytes": 607231,
+      "sha256": "1633b7e98445aa56cc9eb3575d8c966ef4697415e70a1c7db9a0c3b1efcd97fd"
+    },
+    {
+      "path": "photos/strip/coffee-clean-web.jpg",
+      "bytes": 350220,
+      "sha256": "1631c7af9f690ff096e6a048c716c83fe88364ed94d9128a762c38c31ced5dcc"
+    },
+    {
+      "path": "photos/strip/stove-no-brand.jpg",
+      "bytes": 536386,
+      "sha256": "61340f1721b53a167adf8fb5f52bd113fa4dcb8b0769f358239220e75b1b421c"
+    },
+    {
+      "path": "photos/strip/jimny-lights-20261102.jpg",
+      "bytes": 232667,
+      "sha256": "a8080276cbc7ba234605f487b8347183313743c97e7d361bba345170bc0ce303"
+    },
+    {
+      "path": "photos/strip/cooking-mushrooms.jpg",
+      "bytes": 730608,
+      "sha256": "2a66241eb25adae5142726e8e84fedafef2f3f7b52991d59afdd685435a31bf9"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_48_30.jpg",
+      "bytes": 599358,
+      "sha256": "c9d95348bbd5eb62df4b3336e3f414e8818febc56128eb87966493ae5b585f0c"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_26.jpg",
+      "bytes": 261419,
+      "sha256": "ac9d180a016d1a3e868672accc2c6b9c654cb4a8086301e41c01822041d88c55"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_07.jpg",
+      "bytes": 304970,
+      "sha256": "dfbb5bc77121b789d4951644288c3f50dd30da3fb6351356f8e3412e15c966f9"
+    },
+    {
+      "path": "photos/strip/tailgate-coffee-20261118.jpg",
+      "bytes": 613041,
+      "sha256": "2fc43a096dd42df22e246e2f6f245e867ff21130806029272a5954e4742f17d2"
+    },
+    {
+      "path": "photos/strip/strip-9.jpg",
+      "bytes": 145746,
+      "sha256": "ea59da81c876f793b9cbea4eea0d02c07c62b8c229207e92027609d006239998"
+    },
+    {
+      "path": "photos/strip/tent-close-no-logo.jpg",
+      "bytes": 781510,
+      "sha256": "7def21bd20dea8804046ed571eeac24e64e53fd470bc120a2af650ac3a3dc217"
+    },
+    {
+      "path": "photos/strip/strip-4.jpg",
+      "bytes": 54595,
+      "sha256": "b54bb0cacc9cd9d9d7b052bcb4a600c738ef8f7fc6a48c02fbbbea18e1dbfa7b"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_18.jpg",
+      "bytes": 381394,
+      "sha256": "b22f2605f61bcd52b9aceb1bc6bd823a8b5f614bb5cd3d7a509c7273202b1328"
+    },
+    {
+      "path": "photos/strip/strip-5.jpg",
+      "bytes": 48797,
+      "sha256": "a08b9fee0baae19587e0858595df9f97479a5817400e3d93a2a0f119aee59d68"
+    },
+    {
+      "path": "photos/strip/stove-gas-kit-20261030.jpg",
+      "bytes": 35036,
+      "sha256": "b4c8ee242f3071551aefd582ec3e4bd4e48e0ac75acde48b4f57a2dab8954282"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_37.jpg",
+      "bytes": 436959,
+      "sha256": "e63308186b26c317462a02e21e44b9aa896df055c80b236f46b569c94b928d81"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_25_56.jpg",
+      "bytes": 733205,
+      "sha256": "40eb9acef970390cd8aed828bcec0b33f1a5c277bdbfdd7f5ed76c23443e2310"
+    },
+    {
+      "path": "photos/strip/strip-3.jpg",
+      "bytes": 55464,
+      "sha256": "43a11211ef1fee1efccb64121b06bfb64f36f593ba46c402951d9df10a9a5b64"
+    },
+    {
+      "path": "photos/strip/campfire-kettle-20261102.jpg",
+      "bytes": 289717,
+      "sha256": "9c6162138d70c2e3206a90f355d7ef603d4eaf32cd41056306ee3a23ae15a158"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_09_36.jpg",
+      "bytes": 421035,
+      "sha256": "21480252a9334cecfbbaec285f65945d8d6322e252d6b4c0c5afb5184f091b5d"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_09_11.jpg",
+      "bytes": 645260,
+      "sha256": "7a063cefe1f42a9fea0a8721b547d1f1137a7c85de1c04a6b74ffb09d426157c"
+    },
+    {
+      "path": "photos/strip/interior-coffee-20261030.jpg",
+      "bytes": 244462,
+      "sha256": "613afa1c292447efcc469a251ba3366ebf688e88619de4135890ac980f5ff497"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_07_45.jpg",
+      "bytes": 564433,
+      "sha256": "c4b705ad5603098e8557da080051c5609c294eb4fc180721e4787d677a92aea3"
+    },
+    {
+      "path": "photos/strip/tailgate-table-wide-20261118.png",
+      "bytes": 1224825,
+      "sha256": "0263bd7605519875b0be783f4a165bb9f5fbac11681255f151fa18e7dfda10cc"
+    },
+    {
+      "path": "photos/strip/own-20261026-13_12_04-horizontal.jpg",
+      "bytes": 631930,
+      "sha256": "a8e8dc248aecfa657fef8cfd3b0b7d21c6493065dda975669dc9e87d188e1331"
+    },
+    {
+      "path": "photos/strip/camp-cooking-20261107.jpg",
+      "bytes": 500481,
+      "sha256": "6de51ec487ab98977729ae3bb22744cd465af70ace23da7df91b30afb536f314"
+    },
+    {
+      "path": "photos/strip/flower-tea-web.jpg",
+      "bytes": 386724,
+      "sha256": "e019ca74cbf4bdd6bf77686b0ccd2c04945c8ff9d600b22441ab75fa03fb2aee"
+    },
+    {
+      "path": "photos/strip/beach-coffee-tailgate-20261123.png",
+      "bytes": 779604,
+      "sha256": "37b558e4e4836f271fff2c3a7b8824893493dc7f1944f878f5b011b65748f471"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_25_43.jpg",
+      "bytes": 542055,
+      "sha256": "4bfce12089fefc659c18ffd2e0b34da489f581f2141dc05c14317238bc2b418b"
+    },
+    {
+      "path": "photos/strip/own-20261026-13_12_04.jpg",
+      "bytes": 424737,
+      "sha256": "92f494b83e464ba67a3a8974bd43a800bed563c497f41add692cdd1b24c15342"
+    },
+    {
+      "path": "photos/strip/2495-horizontal-web.jpg",
+      "bytes": 531266,
+      "sha256": "21bdcf32a2d0f9531fc6705a9a33541965b60f209bf38bde8e88b3e511416a30"
+    },
+    {
+      "path": "photos/strip/own-20261026-13_08_25-horizontal.jpg",
+      "bytes": 306342,
+      "sha256": "fc4628bdd93ffd886545b182bd552ad6196006761fe6bcfd4d1d3ff6e9b0e594"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_26_54.jpg",
+      "bytes": 725304,
+      "sha256": "a37d8f8dd22c769cda4dde9ede3488b484c7f1a8ee0c30cec6b74b434bdf4dc7"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_25_26.jpg",
+      "bytes": 381180,
+      "sha256": "0c698c6e841e3a76b1ce1d6e3fef2d64f489674d63089d7cc3e5020573b19ff5"
+    },
+    {
+      "path": "photos/strip/strip-7.jpg",
+      "bytes": 160510,
+      "sha256": "efe154ac69161ccb930d2d639de61770818930ae8b886aa4358574c5ecbf759e"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_09_06.jpg",
+      "bytes": 326740,
+      "sha256": "60d7cebe743fc439d0b8a319b51f11f46ceb6598a89dc582177f754d42c9ce32"
+    },
+    {
+      "path": "photos/strip/cutlery-original-horizontal.jpg",
+      "bytes": 607833,
+      "sha256": "98b11029b45dc7622a598aa848ccd149f93a866f0a813af7e82c606138517d6c"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_09_19.jpg",
+      "bytes": 412580,
+      "sha256": "d6feb6b0a44352056b7081e84e31d7bbc34d673808c9d6a115855b8e8144ce26"
+    },
+    {
+      "path": "photos/strip/craft-soap-pumps-v2.jpg",
+      "bytes": 410098,
+      "sha256": "806937a0c7439472fd0172c9369d031146b72dbf2bedb2cbd84cb31d254f247a"
+    },
+    {
+      "path": "photos/strip/strip-6.jpg",
+      "bytes": 62175,
+      "sha256": "2fd0a373d701abc28329362746a757140eb91efaaf8bd303430b513008dd3103"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_09_26.jpg",
+      "bytes": 352954,
+      "sha256": "e109702eafe18548f971b8ed6f2e2d4e16518ce3efb5d6b3c1b825f881d81dcf"
+    },
+    {
+      "path": "photos/strip/own-20261026-10_08_01.jpg",
+      "bytes": 449958,
+      "sha256": "c8cd04d5f873d03af65cedb7bca94b5bc44b92ae807f412111551c7004c156f4"
+    },
+    {
+      "path": "photos/strip/own-20261026-12_26_31.jpg",
+      "bytes": 524969,
+      "sha256": "cbc0b187d7ead7c16e9e6d80d0abc67754a33ef49e85b7cfb726995afc025e8f"
+    },
+    {
+      "path": "photos/strip/strip-8.jpg",
+      "bytes": 203727,
+      "sha256": "2f83eaa7dd8d11b8fe173287380114a0086bee9bbb139626c97e28b408ce8d98"
+    },
+    {
+      "path": "photos/strip/own-20261026-13_12_01-horizontal.jpg",
+      "bytes": 487155,
+      "sha256": "dbc9f6011bf26b60110ea01ce9d5011750fa8e999472c8c59f86352a94069002"
+    },
+    {
+      "path": "photos/strip/camp-cooking-jimny-20261123.png",
+      "bytes": 1427327,
+      "sha256": "82882b7fab86cf74fba4d137009e81b8826cc23f81215c1c41fb2cb4aeba5c9b"
+    }
+  ]
+}
