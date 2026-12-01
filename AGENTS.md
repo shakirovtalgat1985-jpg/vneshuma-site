@@ -18,5 +18,5 @@ The live site is served from `site/`. Edit it, not the repository root. It is bu
 - Booking is an inquiry requiring confirmation, not instant reservation. No online payment.
 - Prepayment 50% of vehicle rental only, remainder before handover. Deposit 10,000 RUB returned 10 days after vehicle return.
 - Airport delivery 1,500 RUB one-way; city delivery 500 RUB. Extra equipment daily: pair of radios 500, hammock 300, SUP 1,000, wood samovar 200 RUB.
-- Tent animation must move only the tent lid/fabric/ladder; keep the car roof/body fixed. Honour reduced motion. Do not reactivate rejected old Ayla campfire/walking scenes. The new user-approved crouching scene with a small fire is in ayla-warm-v2.js; keep the contact link and reduced-motion behavior.
+- Tent animation must move only the tent lid/fabric/ladder; keep the car roof/body fixed. Honour reduced motion. Do not reactivate Ayla campfire/walking scenes, including the removed crouching thumbnail with a small fire. Keep the standing contact character, greeting, cup animation, contact link and reduced-motion behavior.
 - Never commit private server credentials, customer data, .env files, bot tokens, backups or private keys. Files in `site/` are public.
