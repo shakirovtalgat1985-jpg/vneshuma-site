@@ -630,9 +630,9 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 .route-tile h3{margin:0;color:#fff;font-size:clamp(23px,2.4vw,36px);font-weight:500;line-height:1.13;text-wrap:balance}
 .route-tile p{margin:0;color:#fff;font-size:13px;letter-spacing:.04em}
 .route-tile .route-tile-status{opacity:.83;font-size:12px}
-.route-tile button{border:1px solid #f4ede3;border-radius:3px;background:#f4ede3;color:#24221d;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
-.route-tile button:hover{background:#fff}
-.route-tile button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.route-tile button,.route-tile-link{text-decoration:none;border:1px solid #f4ede3;border-radius:3px;background:#f4ede3;color:#24221d;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
+.route-tile button:hover,.route-tile-link:hover{background:#fff}
+.route-tile button:focus-visible,.route-tile-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
 #shuran-highlights{margin-bottom:22px}
 #shuran-highlights[hidden]{display:none}
 @media(max-width:900px){.route-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -772,7 +772,7 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
     <div class="route-tile-inner">
       <h3 id="shuran-title">Шуран</h3>
       <p>3 дня · 2 ночи</p>
-      <button onclick="openRoute('shuran')" type="button" aria-haspopup="dialog" aria-controls="modal">Подробнее</button>
+      <a class="route-tile-link" href="/routes/shuran.html">Подробнее</a>
     </div>
   </article>
   <article class="route-tile route-tile-planned" id="kamskoye-ustye" aria-labelledby="kamskoye-ustye-title">
