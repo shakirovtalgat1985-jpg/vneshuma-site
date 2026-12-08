@@ -618,22 +618,25 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 <style id="route-showcase-style">
 #travel-routes{padding-block:26px 48px}
 #travel-routes .routes-heading{margin-bottom:20px}
-.route-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.route-showcase:has(> :only-child){grid-template-columns:minmax(0,1fr)}
-.route-tile{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(265px,33vw,445px);overflow:hidden;background:#272923;color:#fff;text-align:center;border-radius:12px;scroll-margin-top:24px}
+.route-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route-tile{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:3/2;min-height:220px;overflow:hidden;background:#32352d;color:#fff;text-align:center;border-radius:10px;scroll-margin-top:24px}
 .route-tile img,.route-tile::after{position:absolute;inset:0;width:100%;height:100%}
-.route-tile img{object-fit:cover;object-position:center 55%;z-index:-2}
-.route-tile::after{content:'';background:linear-gradient(180deg,rgba(18,18,14,.32),rgba(18,18,14,.64));z-index:-1}
-.route-tile-inner{display:grid;justify-items:center;gap:14px;padding:24px}
-.route-tile h3{margin:0;color:#fff;font-size:clamp(34px,6vw,66px);font-weight:500;line-height:1.04}
-.route-tile p{margin:0;color:#fff;font-size:14px;letter-spacing:.08em}
+.route-tile img{object-fit:cover;object-position:58% 64%;z-index:-2}
+.route-tile:not(.route-tile-planned)::after{content:'';background:linear-gradient(180deg,rgba(18,18,14,.32),rgba(18,18,14,.62));z-index:-1}
+.route-tile-planned{background:linear-gradient(145deg,#454a3c,#34372e)}
+.route-tile-planned:nth-child(3n){background:linear-gradient(145deg,#5b4b3b,#42372e)}
+.route-tile-planned:nth-child(3n+1){background:linear-gradient(145deg,#4c4741,#393633)}
+.route-tile-inner{display:grid;justify-items:center;gap:12px;padding:20px;max-width:100%}
+.route-tile h3{margin:0;color:#fff;font-size:clamp(23px,2.4vw,36px);font-weight:500;line-height:1.13;text-wrap:balance}
+.route-tile p{margin:0;color:#fff;font-size:13px;letter-spacing:.04em}
+.route-tile .route-tile-status{opacity:.83;font-size:12px}
 .route-tile button{border:1px solid #f4ede3;border-radius:3px;background:#f4ede3;color:#24221d;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
 .route-tile button:hover{background:#fff}
 .route-tile button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 #shuran-highlights{margin-bottom:22px}
 #shuran-highlights[hidden]{display:none}
 @media(max-width:900px){.route-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.route-showcase{grid-template-columns:minmax(0,1fr)}.route-tile{min-height:290px}}
+@media(max-width:640px){.route-showcase{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head>
@@ -765,16 +768,78 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 <div class="routes-heading"><p class="routes-kicker">ВНЕ ШУМА · ИЗ КАЗАНИ</p><h2 id="travel-routes-title">Наши маршруты</h2><p>Самостоятельные поездки на Jimny с палаткой на крыше.</p></div>
 <div class="route-showcase">
   <article class="route-tile" id="shuran" aria-labelledby="shuran-title">
-    <img src="/photos/hero-jimny-shore-web.webp" alt="" loading="lazy" decoding="async">
+    <img src="/photos/shuran-cover-kama.webp" width="780" height="559" alt="Храм Рождества Христова над высоким берегом Камы в Шуране" loading="lazy" decoding="async">
     <div class="route-tile-inner">
       <h3 id="shuran-title">Шуран</h3>
       <p>3 дня · 2 ночи</p>
       <button onclick="openRoute('shuran')" type="button" aria-haspopup="dialog" aria-controls="modal">Подробнее</button>
     </div>
   </article>
+  <article class="route-tile route-tile-planned" id="kamskoye-ustye" aria-labelledby="kamskoye-ustye-title">
+    <div class="route-tile-inner">
+      <h3 id="kamskoye-ustye-title">Камское Устье · гора Лобач</h3>
+
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="uslon-labyshka" aria-labelledby="uslon-labyshka-title">
+    <div class="route-tile-inner">
+      <h3 id="uslon-labyshka-title">Верхний Услон / Лабышка</h3>
+      <p>3 дня · 2 ночи</p>
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="atabaevo" aria-labelledby="atabaevo-title">
+    <div class="route-tile-inner">
+      <h3 id="atabaevo-title">Атабаево</h3>
+      <p>2 дня · 1 ночь</p>
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="balymery-polyanki" aria-labelledby="balymery-polyanki-title">
+    <div class="route-tile-inner">
+      <h3 id="balymery-polyanki-title">Балымеры / Полянки</h3>
+
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="chuvash-forest" aria-labelledby="chuvash-forest-title">
+    <div class="route-tile-inner">
+      <h3 id="chuvash-forest-title">Чувашский лес</h3>
+
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="vyatka-ring" aria-labelledby="vyatka-ring-title">
+    <div class="route-tile-inner">
+      <h3 id="vyatka-ring-title">Вятское кольцо</h3>
+
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="sviyazhsk" aria-labelledby="sviyazhsk-title">
+    <div class="route-tile-inner">
+      <h3 id="sviyazhsk-title">Свияжск</h3>
+      <p>3 дня · 2 ночи</p>
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="blue-lakes" aria-labelledby="blue-lakes-title">
+    <div class="route-tile-inner">
+      <h3 id="blue-lakes-title">Голубые озёра</h3>
+
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
+  <article class="route-tile route-tile-planned" id="ukly-kaya" aria-labelledby="ukly-kaya-title">
+    <div class="route-tile-inner">
+      <h3 id="ukly-kaya-title">Уклы-Кая</h3>
+
+      <p class="route-tile-status">В разработке</p>
+    </div>
+  </article>
 </div>
-<details class="routes-disclosure"><summary>Маршруты в разработке</summary><div class="routes-disclosure-content">
-<article class="route-row"><span class="route-index">02</span><div><p class="route-label">ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Чувашский лес</h3><p>Этот маршрут строится вокруг леса: шагов по тропе, звуков крон и простого быта в лагере.</p><p class="route-detail">План: 4 дня / 3 ночи · дороги и стоянки требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('chuvash')" type="button">Программа по дням ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить направление →</a></div></article><article class="route-row"><span class="route-index">03</span><div><p class="route-label">ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Вятское кольцо</h3><p>Более длинное путешествие для тех, кому важна сама дорога.</p><p class="route-detail">План: 5 дней / 4 ночи · дороги и стоянки требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('vyatka')" type="button">Программа по дням ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить направление →</a></div></article><article class="route-row"><span class="route-index">04</span><div><p class="route-label">ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Верхний Услон / Лабышка</h3><p>Короткое путешествие, в котором Волга становится главным ориентиром.</p><p class="route-detail">План: 3 дня / 2 ночи · дороги и стоянки требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('uslon')" type="button">Программа по дням ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить направление →</a></div></article><article class="route-row"><span class="route-index">05</span><div><p class="route-label">БАШКОРТОСТАН · ПРОГРАММА В РАЗРАБОТКЕ</p><h3>Уклы-Кая / Башкирские горы</h3><p>Скалы, лес и река Зилим. Дорога из Казани до Имендяшево и пешая прогулка к Таш-Асты и Уклы-Кая.</p><p class="route-detail">Длительность и ночёвки согласуем · подъезды требуют проверки</p></div><div class="route-actions"><button class="product-link" onclick="openRoute('ukly')" type="button">Маршрут и карта ↗</button><a class="route-cta" href="https://t.me/Talgat_Shakirov" target="_blank" rel="noopener">Обсудить поездку →</a></div></article><p class="routes-footnote">Новые программы — проекты путешествий. Даты, проезд и места ночёвок подтверждаем после проверки маршрутов, до оплаты. Автомобиль выдаётся без сопровождающего; занятия с инструктором не включены.</p></div></details></section>
+</section>
   <!-- КАК ПРОХОДИТ ПОЕЗДКА — снимает тревогу "что будет после клика на бронирование" -->
 <section class="kit-section wrap" id="equipment" aria-labelledby="kit-title"><details class="info-disclosure"><summary id="kit-title">что входит в аренду</summary><div class="info-disclosure-content"><p class="kit-intro">Jimny с палаткой и снаряжением для поездки вдвоём. Перед выездом покажем, как всем пользоваться.</p><div id="kit-visuals" class="kit-stories"><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/jimny-tent-camp-20261102-web.webp" alt="Jimny с раскрытой палаткой и лагерем" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>01 / сон</span><h3>ваша комната на крыше</h3><p>Палатка для двоих. Внутри — матрас, две подушки и два пледа. Постельное бельё и полотенца возьмите свои.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/camp-cooking-jimny-20261123-web.webp" alt="Приготовление еды рядом с Jimny" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>02 / кухня</span><h3>готовить на свежем воздухе</h3><p>Газовая плита, два баллона и набор посуды уже в машине. Кемпинговый стол и два стула — для завтрака или ужина на стоянке.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/coffee-sunset-no-city-v2.jpg" alt="Гейзерная кофеварка и фонарь на столе у воды" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>03 / кофе</span><h3>утро начинается с кофе</h3><p>Зёрна, ручная кофемолка, гейзерная кофеварка и кружки входят в комплект. Можно приготовить кофе там, где остановились.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/jimny-lights-grey.webp" alt="Серый Jimny с гирляндой на вечернем берегу" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>04 / вечер</span><h3>свет для вашего лагеря</h3><p>Фонари и гирлянда входят в комплект. Расставьте мебель, включите свет и проведите вечер на природе.</p></div></article></div><h3 class="kit-inventory-title">весь комплект — в одном месте</h3><div class="kit-grid"><article class="kit-card"><h3>сон</h3><p>Палатка на крыше для двоих, матрас, две подушки и два пледа.</p></article><article class="kit-card"><h3>кухня</h3><p>Газовая плита, два баллона газа, сковородка, котелок, ножи, вилки, ложки и кружки.</p></article><article class="kit-card"><h3>кофе</h3><p>Кофе в зёрнах, ручная кофемолка и гейзерная кофеварка. Кофе уже включён в аренду.</p></article><article class="kit-card"><h3>мебель</h3><p>Кемпинговый стол и два стула. На задней двери Jimny — откидной столик.</p></article><article class="kit-card"><h3>свет</h3><p>Фонари и гирлянда для лагеря.</p></article><article class="kit-card"><h3>вода и мелочи</h3><p>Канистра для воды, моющее средство, губки и мыло. Топор, пила, нож, огниво и спички.</p></article></div><figure class="kit-feature"><img src="photos/strip/tailgate-table-wide-20261118-web.webp" alt="Откидной столик на задней двери Jimny с плитой, кофеваркой и кружками" width="916" height="746" loading="lazy" decoding="async"><figcaption><h3>столик всегда под рукой</h3><p>Откидной столик закреплён на задней двери автомобиля. Удобная поверхность для кофейного набора и посуды на стоянке.</p></figcaption></figure><div class="kit-bring"><h3>что взять с собой</h3><p>Постельное бельё, полотенца, продукты, питьевую воду, одежду по погоде и личные вещи. Для автономной зарядки — свой пауэрбанк.</p><p>Спальники, коврики, электростанция, душ и туалет в комплект не входят. Утепление для холодной ночёвки обсудим до поездки.</p></div></div></details></section>
   <section class="included-extras wrap" id="included-and-extra" aria-labelledby="included-extra-title"><details class="info-disclosure"><summary id="included-extra-title">включено и оплачивается отдельно</summary><div class="info-disclosure-content">
