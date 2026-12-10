@@ -48,6 +48,6 @@ for(const input of [a,b])input.addEventListener('change',()=>{if(a.value){b.min=
 for(const [id,delta] of [['fleet-prev',-1],['fleet-next',1]])$(id).addEventListener('click',()=>{const d=new Date(ms(month));month=key(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+delta,1));renderGrid()});
 calc.addEventListener('change',()=>{a.value=ca.value;b.value=cb.value;renderCards();if(view==='calendar')renderGrid();requests()});
 for(const id of ['fleet-telegram','fleet-whatsapp'])$(id).addEventListener('click',e=>{requests();if(e.currentTarget.getAttribute('aria-disabled')==='true')e.preventDefault()});
-fetch('/availability.json?v=20261126',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(json=>{if(!Array.isArray(json.cars)||!json.knownThrough)throw Error();data=json;say('Календарь актуален на '+nice(data.updated)+'. Выберите даты или откройте сетку.');renderCards();renderGrid();requests()}).catch(()=>{say('Не удалось загрузить календарь. Наличие уточним в мессенджере.');renderCards();requests()});
+fetch('/availability.json?v=20261126',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(json=>{if(!Array.isArray(json.cars)||!json.knownThrough)throw Error();data=json;say(a.value||b.value?statusText(range(data?.cars[0],a.value,b.value)):'');renderCards();renderGrid();requests()}).catch(()=>{say('Не удалось загрузить календарь. Наличие уточним в мессенджере.');renderCards();requests()});
 window.vneFleet={state,range,get data(){return data}};
 })();

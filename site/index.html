@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="preload" as="image" href="/photos/logo-compact.png" fetchpriority="high">
+<link rel="preload" as="image" href="/photos/logo-instagram-mark.svg" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-mobile-web.webp" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-shore-web.webp" media="(min-width: 641px)" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
@@ -80,11 +80,19 @@
   @media (max-width:640px) { .photo-strip { --photo-strip-width:213.333px; --photo-strip-height:160px; } }
 
   .strip-photo-dialog { box-sizing:border-box; width:min(1100px,calc(100vw - 28px)); max-width:100%; max-height:100%; margin:auto; padding:0; border:0; background:transparent; color:#fff; overflow:hidden; }
-  .strip-photo-dialog[open] { display:grid; justify-items:center; gap:8px; }
+  .strip-photo-dialog[open] { display:grid; gap:8px; }
   .strip-photo-dialog::backdrop { background:rgba(12,13,11,.93); }
-  .strip-photo-dialog img { display:block; max-width:100%; max-height:calc(100vh - 82px); max-height:calc(100dvh - 82px); width:auto; height:auto; object-fit:contain; }
-  .strip-photo-close { justify-self:end; display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; border:1px solid #fff6; background:#242520; color:#fff; cursor:pointer; font:28px/1 system-ui,sans-serif; }
-  .strip-photo-close:focus-visible { outline:2px solid #fff; outline-offset:-4px; }
+  .strip-photo-toolbar { display:flex; align-items:center; justify-content:space-between; }
+  .strip-photo-count { margin:0; padding:0 6px; color:#fff; font:500 13px/1.3 system-ui,sans-serif; }
+  .strip-photo-stage { position:relative; display:grid; place-items:center; min-height:0; height:calc(100vh - 82px); height:calc(100dvh - 82px); }
+  .strip-photo-stage img { display:block; max-width:100%; max-height:100%; min-width:0; min-height:0; width:auto; height:auto; object-fit:contain; }
+  .strip-photo-control { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; border:1px solid #fff9; background:rgba(25,26,22,.86); color:#fff; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; font:28px/1 system-ui,sans-serif; }
+  .strip-photo-control:hover { background:#242520; }
+  .strip-photo-control:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .strip-photo-prev,.strip-photo-next { position:absolute; top:50%; transform:translateY(-50%); }
+  .strip-photo-prev { left:5px; }
+  .strip-photo-next { right:5px; }
+  .strip-photo-control svg { width:20px; height:20px; pointer-events:none; }
   html:has(.strip-photo-dialog[open]) { overflow:hidden; }
 
   /* INTRO / PHILOSOPHY */
@@ -335,8 +343,8 @@
 
 /* Preserve the original textured mark; typeset the wordmark separately. */
 .hero-brand { line-height: normal; }
-.hero-logo-texture { display: block; width: 100%; aspect-ratio: 420 / 205; }
-.hero-logo-texture { background: url('/photos/logo-compact.png') center top / 100% auto no-repeat; mask-image: none; filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+.hero-logo-texture { display:block; width:68%; margin-inline:auto; aspect-ratio:221 / 157; }
+.hero-logo-texture { background:url('/photos/logo-instagram-mark.svg') center / contain no-repeat; }
 .hero-brand { mix-blend-mode: screen; }
 .hero-logo-wordmark { display: block; color: white; font-family: Arial, Helvetica, sans-serif; font-size: clamp(14px, 1.8vw, 24px); font-weight: 400; letter-spacing: .4em; text-indent: .4em; white-space: nowrap; line-height: 1.5; margin-top: .15em; }
   .rental-prices { padding-block: 40px 48px; }
@@ -550,6 +558,29 @@ strong,b{font-weight:600}
 </style><style id="fleet-style">.fleet{padding-block:48px;border-top:1px solid #b9b9b3}.fleet h2{font-size:clamp(28px,4vw,44px);font-weight:300;margin:14px 0 20px}.fleet p{line-height:1.6}.fleet-toolbar{display:flex;align-items:end;gap:16px;flex-wrap:wrap;background:#f5f3ed;border:1px solid #d5d2c8;border-radius:16px;padding:22px;margin-top:28px}.fleet-toolbar label{display:grid;gap:8px;flex:1;min-width:150px}.fleet input{width:100%;box-sizing:border-box;min-height:48px;padding:10px;border:1px solid #aaa;background:white;border-radius:7px;font:inherit;color:#222}.fleet button,.fleet-action{font:inherit;cursor:pointer;border:1px solid #a6ac9d;border-radius:7px;padding:12px 18px;background:#f7f5ef;color:#263529;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.fleet button:focus-visible,.fleet-action:focus-visible{outline:3px solid #856323;outline-offset:3px}.fleet button:disabled{cursor:not-allowed;opacity:.65}.fleet #fleet-check,.fleet-action{background:#344536;color:white}.fleet-switch{display:flex;gap:0}.fleet-switch button{border-radius:0}.fleet-switch button:first-child{border-radius:7px 0 0 7px}.fleet-switch button:last-child{border-radius:0 7px 7px 0}.fleet-switch button[aria-pressed=true]{background:#252f26;color:white}.fleet-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}.fleet-card{border:1px solid #cfcec7;border-radius:18px;overflow:hidden;background:#faf9f5;display:flex;flex-direction:column}.fleet-visual{width:100%;aspect-ratio:2/1;background-image:url('/photos/fleet-colors-photo-v3.webp');background-size:100% 300%;background-repeat:no-repeat}.fleet-card:nth-child(2) .fleet-visual{background-position:center 50%}.fleet-card:nth-child(3) .fleet-visual{background-position:center 100%}.fleet-card-body{padding:24px;display:flex;flex-direction:column;flex:1;align-items:start}.fleet-card h3{font-size:28px;font-weight:400;margin:16px 0 8px}.fleet-status{font-size:14px;padding:5px 10px;background:#e1e9d5;border-radius:20px}.fleet-status.busy{background:#f0d8d0;color:#723b2e}.fleet-card p{margin:8px 0 18px}.fleet-card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:4px 0 22px;line-height:1.4}.fleet-card dt{color:#73766d}.fleet-card dd{margin:0}.fleet-card .fleet-action,.fleet-card button{margin-top:auto;width:100%;box-sizing:border-box}.fleet-note,.fleet-hint{font-size:14px;color:#5e655c}.fleet-calendar-nav{display:flex;align-items:center;gap:18px;margin-top:22px}.fleet-calendar-nav h3{font-size:23px;font-weight:400;min-width:170px;text-align:center}.fleet-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.fleet-legend span{display:flex;gap:8px;align-items:center}.fleet-legend i{width:15px;height:15px;display:inline-block}.fleet .free{background:#a9ba8b}.fleet .busy{background:#cc8876}.fleet .unknown{background:#dddcd4}.fleet-scroll{overflow:auto;border:1px solid #c9cbbf;border-radius:10px;max-width:100%}.fleet table{border-collapse:separate;border-spacing:2px;width:max-content;min-width:100%;background:#f7f6f0;font-size:14px}.fleet th{font-weight:400;padding:10px 5px;min-width:42px;background:#eceee5}.fleet th small{display:block;font-size:11px}.fleet th:first-child{position:sticky;left:0;z-index:2;width:170px;min-width:170px;text-align:left;padding:14px;background:#f7f6f0;border-right:1px solid #bfc6b2}.fleet td{padding:0}.fleet td button{width:100%;height:66px;border:0;border-radius:0;padding:0;min-width:42px;color:#293325;font-size:15px}.fleet td button:disabled{opacity:1}.fleet td .selected{box-shadow:inset 0 0 0 3px #334a32}.fleet td .past{opacity:.4}.fleet [hidden]{display:none!important}.fleet-request{display:flex;flex-wrap:wrap;gap:12px}.fleet-request a{padding:12px 18px;border:1px solid #344536;border-radius:7px;text-decoration:none}.fleet-request a[aria-disabled=true]{opacity:.5;pointer-events:none}.fleet-request-note{font-size:14px}
 @media(max-width:800px){.fleet-cards{grid-template-columns:1fr}.fleet-card{max-width:540px;width:100%;margin:auto}.fleet-toolbar{padding:16px;gap:12px}.fleet-toolbar>button,.fleet-switch{width:100%}.fleet-switch button{flex:1}.fleet th:first-child{min-width:120px;width:120px;font-size:13px}.fleet-card-body{padding:20px}}
 
+/* Compact fleet date controls; vehicle cards and booking stay visible. */
+#fleet{padding-block:26px}
+#fleet #fleet-title{font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:300;margin:0 0 12px}
+#fleet .fleet-toolbar{gap:10px;padding:10px 12px;margin-top:0;border-radius:12px}
+#fleet .fleet-toolbar label{gap:4px;min-width:0;font-size:14px}
+#fleet .fleet-toolbar input{min-width:0;min-height:44px;padding:7px 8px}
+#fleet .fleet-toolbar button{min-height:44px;padding:7px 10px;font-size:14px}
+#fleet #fleet-feedback{margin:8px 0 0;font-size:14px}
+#fleet #fleet-feedback:empty{margin:0}
+#fleet #fleet-cards{margin-top:14px}
+@media(max-width:800px){
+ #fleet{padding-block:20px}
+ #fleet .fleet-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}
+ #fleet .fleet-toolbar label{font-size:12px}
+ #fleet .fleet-toolbar input{font-size:14px}
+ #fleet .fleet-toolbar button{min-width:0;font-size:12px;padding:6px 3px}
+ #fleet .fleet-switch button{white-space:nowrap;flex:1}
+}
+
+@media(max-width:360px){
+ #fleet .fleet-toolbar>button,#fleet .fleet-toolbar>.fleet-switch{grid-column:1 / -1}
+}
+
 /* Keep interactive vehicle visuals and booking actions; hide only descriptive content. */
 #fleet #fleet-cards .fleet-card-body{padding:16px;flex:0 0 auto}
 #fleet #fleet-cards .fleet-card-body > :not(button){display:none!important}
@@ -722,31 +753,29 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
   </div>
 </div>
 <dialog class="strip-photo-dialog" id="stripPhotoDialog" aria-label="Просмотр фотографии">
-  <button type="button" class="strip-photo-close" aria-label="Закрыть фото" autofocus>×</button>
-  <img alt="">
+  <div class="strip-photo-toolbar">
+    <p class="strip-photo-count" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" class="strip-photo-control strip-photo-close" aria-label="Закрыть фото" autofocus>×</button>
+  </div>
+  <div class="strip-photo-stage">
+    <img alt="">
+    <button type="button" class="strip-photo-control strip-photo-prev" aria-label="Предыдущее фото">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button type="button" class="strip-photo-control strip-photo-next" aria-label="Следующее фото">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
 </dialog>
 
 <main><section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
-<span class="section-eyebrow">Казань · Suzuki Jimny</span><h2 id="fleet-title">Выберите автомобиль и даты</h2>
-<p>Палатка на крыше и снаряжение для путешествия. Выберите даты — покажем, какой автомобиль можно запросить.</p>
+<h1 id="fleet-title">Выберите автомобиль и даты</h1>
 <div class="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><button type="button" id="fleet-check">Показать наличие</button><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-pressed="true">Карточки</button><button type="button" data-fleet-view="calendar" aria-pressed="false">Календарь</button></div></div>
-<p id="fleet-feedback" role="status" aria-live="polite">Проверяем календарь…</p>
+<p id="fleet-feedback" role="status" aria-live="polite"></p>
 <div id="fleet-cards" class="fleet-cards"></div>
 <div id="fleet-calendar" hidden><div class="fleet-calendar-nav"><button type="button" id="fleet-prev" aria-label="Предыдущий месяц">←</button><h3 id="fleet-month"></h3><button type="button" id="fleet-next" aria-label="Следующий месяц">→</button></div><p class="fleet-legend"><span><i class="free"></i>свободен</span><span><i class="busy"></i>занят</span><span><i class="unknown"></i>уточнить</span></p><p class="fleet-hint">Нажмите день получения, затем день возврата в строке хаки. На телефоне листайте сетку вбок →</p><div class="fleet-scroll" tabindex="0" aria-label="Календарь автомобилей, горизонтальная прокрутка"><table id="fleet-grid"></table></div></div>
 <p class="fleet-note">Изображения автомобилей — визуализации цветов. Доступность подтверждаем при ответе на заявку; выбранные даты ещё не закрепляют автомобиль.</p><noscript><p>Для выбора дат включите JavaScript или напишите нам. Бежевый и серый недоступны. Хаки занят 10–13 декабря 2026 и 6–8 января 2027.</p></noscript>
 </section>
-
-  <!-- INTRO / ФИЛОСОФИЯ — сжато, по сути, без длинных абзацев -->
-  <section class="intro wrap">
-    <div class="intro-grid">
-      <h1>Меньше шума.<br>Больше присутствия.</h1>
-      <div class="intro-copy">
-        <p>Аренда Suzuki Jimny с палаткой на крыше и походным снаряжением. Выдача в Казани.</p>
-        <p class="product-terms">Без водителя · права категории B · ОСАГО включено.</p>
-        <div class="intro-actions"><a href="#booking" class="btn btn-primary">Обсудить поездку</a></div>
-      </div>
-    </div>
-  </section>
 
 <section class="wrap launch-routes" id="travel-routes" aria-labelledby="travel-routes-title">
 <div class="routes-heading"><p class="routes-kicker">ВНЕ ШУМА · ИЗ КАЗАНИ</p><h2 id="travel-routes-title">Наши маршруты</h2><p>Самостоятельные поездки на Jimny с палаткой на крыше.</p></div>
@@ -1015,12 +1044,24 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
     const dialog = document.getElementById('stripPhotoDialog');
     if (!strip || !track || !dialog) return;
     const full = dialog.querySelector('img');
-    const originalFrames = Array.from(track.children);
-    for (const frame of originalFrames) {
+    const count = dialog.querySelector('.strip-photo-count');
+    const originalFrames = Array.from(track.querySelectorAll('a.photo-strip-frame'));
+    if (!originalFrames.length) return;
+    let activeIndex = 0;
+    originalFrames.forEach((frame, index) => {
+      frame.dataset.photoIndex = index;
       const copy = frame.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
       copy.tabIndex = -1;
       track.append(copy);
+    });
+    function showPhoto(index) {
+      activeIndex = (index + originalFrames.length) % originalFrames.length;
+      const frame = originalFrames[activeIndex];
+      const thumb = frame.querySelector('img');
+      full.alt = thumb.alt || 'Фото ' + (activeIndex + 1);
+      full.src = frame.href;
+      count.textContent = (activeIndex + 1) + ' / ' + originalFrames.length;
     }
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const canHover = matchMedia('(hover: hover)');
@@ -1089,13 +1130,20 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
       e.preventDefault();
       if (dialog.open) return;
       trigger = frame;
-      const src = frame.querySelector('img');
-      full.alt = src.alt || frame.getAttribute('aria-label').replace('Открыть фото', 'Фото');
-      full.src = frame.href;
+      showPhoto(Number(frame.dataset.photoIndex));
       pause();
       dialog.showModal();
     });
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.strip-photo-close').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.strip-photo-prev').addEventListener('click', () => showPhoto(activeIndex - 1));
+    dialog.querySelector('.strip-photo-next').addEventListener('click', () => showPhoto(activeIndex + 1));
+    dialog.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        showPhoto(activeIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
     dialog.addEventListener('click', e => {
       if (e.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
@@ -1507,5 +1555,5 @@ document.querySelectorAll('.extra-select').forEach(link=>link.addEventListener('
   event.preventDefault();
 }));
 render();})();
-</script><script src="/fleet-v5.js?v=20261130-2"></script></body>
+</script><script src="/fleet-v5.js?v=20261210-1"></script></body>
 </html>
