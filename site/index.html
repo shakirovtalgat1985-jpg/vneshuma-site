@@ -69,14 +69,23 @@
   .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: background 0.2s; }
   .hero-dot.active { background: #fff; }
 
-  /* PHOTO STRIP — бегущая лента, сразу под хиро; автопрокрутка + свайп/перетаскивание */
-  .photo-strip { width: 100%; overflow-x: auto; overflow-y: hidden; background: #0A0A0A; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; margin: 0; border: 1px solid #0A0A0A; position: relative; }
-  .photo-strip::-webkit-scrollbar { display: none; }
-  .photo-strip-track { display: flex; width: max-content; cursor: grab; user-select: none; line-height: 0; background: #0A0A0A; gap: 1px; padding-right: 1px; }
-  .photo-strip-track.dragging { cursor: grabbing; }
-  .photo-strip-frame { flex: 0 0 auto; overflow: hidden; height: 260px; background: #0A0A0A; }
-  .photo-strip-track img { display: block; height: 260px; width: auto; max-width: none; border: 0; margin: 0; transform: scale(1.08); transform-origin: center; filter: saturate(0.85) contrast(1.05); pointer-events: none; }
-  @media (max-width: 640px) { .photo-strip-frame, .photo-strip-track img { height: 160px; } }
+  /* PHOTO STRIP — photo previews in a single 4:3 size */
+  .photo-strip { width:100%; overflow-x:auto; overflow-y:hidden; background:#0a0a0a; -webkit-overflow-scrolling:touch; scrollbar-width:none; -ms-overflow-style:none; margin:0; border:1px solid #0a0a0a; position:relative; --photo-strip-width:346.667px; --photo-strip-height:260px; }
+  .photo-strip::-webkit-scrollbar { display:none; }
+  .photo-strip-track { display:flex; width:max-content; cursor:grab; user-select:none; line-height:0; background:#0a0a0a; gap:1px; padding-right:1px; }
+  .photo-strip-frame { display:block; flex:0 0 var(--photo-strip-width); width:var(--photo-strip-width); height:var(--photo-strip-height); overflow:hidden; background:#0a0a0a; cursor:zoom-in; position:relative; }
+  .photo-strip-track.dragging, .photo-strip-track.dragging .photo-strip-frame { cursor:grabbing; }
+  .photo-strip-frame:focus-visible { outline:2px solid #fff; outline-offset:-4px; z-index:1; }
+  .photo-strip-track img { display:block; width:100%; height:100%; object-fit:cover; border:0; margin:0; pointer-events:none; }
+  @media (max-width:640px) { .photo-strip { --photo-strip-width:213.333px; --photo-strip-height:160px; } }
+
+  .strip-photo-dialog { box-sizing:border-box; width:min(1100px,calc(100vw - 28px)); max-width:100%; max-height:100%; margin:auto; padding:0; border:0; background:transparent; color:#fff; overflow:hidden; }
+  .strip-photo-dialog[open] { display:grid; justify-items:center; gap:8px; }
+  .strip-photo-dialog::backdrop { background:rgba(12,13,11,.93); }
+  .strip-photo-dialog img { display:block; max-width:100%; max-height:calc(100vh - 82px); max-height:calc(100dvh - 82px); width:auto; height:auto; object-fit:contain; }
+  .strip-photo-close { justify-self:end; display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; border:1px solid #fff6; background:#242520; color:#fff; cursor:pointer; font:28px/1 system-ui,sans-serif; }
+  .strip-photo-close:focus-visible { outline:2px solid #fff; outline-offset:-4px; }
+  html:has(.strip-photo-dialog[open]) { overflow:hidden; }
 
   /* INTRO / PHILOSOPHY */
   .intro { padding-block: 64px 40px; text-align: left; }
@@ -474,17 +483,12 @@ h1, h2, h3, h4, .booking h2, .academy-teaser h2,
 .routes-disclosure .route-row{border:0;background:rgba(255,255,255,.4);border-radius:12px;padding:22px;margin-top:12px}
 @media(max-width:640px){.routes-disclosure>summary{padding:22px 20px;font-size:20px}.routes-disclosure-content{padding:0 20px 20px}.routes-disclosure .route-row{padding:18px}.routes-disclosure{border-radius:14px}}
 </style><style>
-.photo-strip-track .interior-water-wide { width:462px; }
 .photo-strip-track .interior-water-wide img { width:100%;height:100%;object-fit:cover;object-position:50% 65%; }
-@media(max-width:640px){.photo-strip-track .interior-water-wide{width:284px;}}
 </style>
 <style id="november-photo-sizing">
-.photo-strip-track .nov-wide{width:462px;}
-.photo-strip-track .nov-wide img{width:100%;height:100%;object-fit:cover;transform:none;}
 .photo-strip-track .nov-lights img{object-position:50% 57%;}
 .photo-strip-track .nov-fire img{object-position:50% 40%;}
 .photo-strip-track .nov-tent img{object-position:50% 35%;}
-@media(max-width:640px){.photo-strip-track .nov-wide{width:284px;}}
 </style>
 <style id="vne-lowercase">html body, html body * { text-transform: lowercase !important; } html body input, html body textarea { text-transform: none !important; } html body .camp-contact-v2 .camp-contact-caption, html body .camp-contact-v2 .camp-contact-label { text-transform: none !important; }</style>
 <style id="booking-uppercase">html body #booking h2, html body #booking h2 * { text-transform: uppercase !important; }</style>
@@ -668,55 +672,59 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 </div>
 
 <!-- БЕГУЩАЯ ЛЕНТА — бесконечная прокрутка фото, сразу под хиро -->
-<div class="photo-strip">
+<div class="photo-strip" id="photo-strip" role="region" aria-label="Фотолента Вне шума">
   <div class="photo-strip-track" id="photoStripTrack">
-    <div class="photo-strip-frame"><img src="photos/strip/camp-cooking-jimny-20261123-web.webp" alt="Приготовление еды у Suzuki Jimny с раскрытой палаткой на крыше" decoding="async" loading="lazy" width="786" height="856" style="width:auto;max-width:none;transform:none"></div>
+    <a class="photo-strip-frame" href="photos/strip/camp-cooking-jimny-20261123-web.webp" aria-label="Открыть фото 1: Приготовление еды у Suzuki Jimny с раскрытой палаткой на крыше"><img src="photos/strip/camp-cooking-jimny-20261123-web.webp" alt="Приготовление еды у Suzuki Jimny с раскрытой палаткой на крыше" decoding="async" loading="lazy" width="786" height="856"></a>
     
-    <div class="photo-strip-frame"><img src="photos/strip/tailgate-table-wide-20261118-web.webp" alt="Откидной столик на задней двери Jimny с двумя тросами крепления, плиткой и кофейным набором" decoding="async" loading="lazy" width="916" height="746" style="width:auto;max-width:none;object-fit:contain;transform:none"></div>
-    <div class="photo-strip-frame nov-wide nov-lights"><img src="photos/strip/jimny-lights-grey.webp" alt="Серый Jimny с гирляндой на вечернем берегу" decoding="async" loading="lazy" width="1440" height="2560"></div>
-    <div class="photo-strip-frame nov-wide nov-fire"><img src="photos/strip/campfire-kettle-20261102.jpg" alt="Чайник у костра на берегу" decoding="async" loading="lazy" width="1920" height="2560"></div>
-    <div class="photo-strip-frame nov-wide nov-tent"><img src="photos/strip/jimny-tent-camp-20261102-web.webp" alt="Jimny с раскрытой палаткой и лагерем" decoding="async" loading="lazy" width="870" height="1100"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/stove-gas-kit-20261030.jpg" alt="Газовая плита и два баллона в багажнике Suzuki Jimny" decoding="async" loading="lazy" width="612" height="490"></div>
+    <a class="photo-strip-frame" href="photos/strip/tailgate-table-wide-20261118-web.webp" aria-label="Открыть фото 2: Откидной столик на задней двери Jimny с двумя тросами крепления, плиткой и кофейным набором"><img src="photos/strip/tailgate-table-wide-20261118-web.webp" alt="Откидной столик на задней двери Jimny с двумя тросами крепления, плиткой и кофейным набором" decoding="async" loading="lazy" width="916" height="746"></a>
+    <a class="photo-strip-frame nov-wide nov-lights" href="photos/strip/jimny-lights-grey.webp" aria-label="Открыть фото 3: Серый Jimny с гирляндой на вечернем берегу"><img src="photos/strip/jimny-lights-grey.webp" alt="Серый Jimny с гирляндой на вечернем берегу" decoding="async" loading="lazy" width="1440" height="2560"></a>
+    <a class="photo-strip-frame nov-wide nov-fire" href="photos/strip/campfire-kettle-20261102.jpg" aria-label="Открыть фото 4: Чайник у костра на берегу"><img src="photos/strip/campfire-kettle-20261102.jpg" alt="Чайник у костра на берегу" decoding="async" loading="lazy" width="1920" height="2560"></a>
+    <a class="photo-strip-frame nov-wide nov-tent" href="photos/strip/jimny-tent-camp-20261102-web.webp" aria-label="Открыть фото 5: Jimny с раскрытой палаткой и лагерем"><img src="photos/strip/jimny-tent-camp-20261102-web.webp" alt="Jimny с раскрытой палаткой и лагерем" decoding="async" loading="lazy" width="870" height="1100"></a>
+    <a class="photo-strip-frame" href="photos/strip/stove-gas-kit-20261030.jpg" aria-label="Открыть фото 6: Газовая плита и два баллона в багажнике Suzuki Jimny"><img src="photos/strip/stove-gas-kit-20261030.jpg" alt="Газовая плита и два баллона в багажнике Suzuki Jimny" decoding="async" loading="lazy" width="612" height="490"></a>
     
     
-    <div class="photo-strip-frame"><img src="photos/strip/2495-horizontal-web.jpg" alt="" decoding="async" loading="lazy" width="1600" height="900"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/strip-9.jpg" alt="" loading="lazy" width="1004" height="1100"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/cutlery-original-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1672" height="941"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_09_26.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/beach-coffee-tailgate-20261123-web.webp" alt="Кофе на берегу рядом с откидным столиком на двери Suzuki Jimny" decoding="async" loading="lazy" width="676" height="614" style="width:auto;max-width:none;transform:none"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_09_19.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_09_11.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_58.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_48.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_37.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_31.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <a class="photo-strip-frame" href="photos/strip/2495-horizontal-web.jpg" aria-label="Открыть фото 7"><img src="photos/strip/2495-horizontal-web.jpg" alt="" decoding="async" loading="lazy" width="1600" height="900"></a>
+    <a class="photo-strip-frame" href="photos/strip/strip-9.jpg" aria-label="Открыть фото 8"><img src="photos/strip/strip-9.jpg" alt="" loading="lazy" width="1004" height="1100"></a>
+    <a class="photo-strip-frame" href="photos/strip/cutlery-original-horizontal.jpg" aria-label="Открыть фото 9"><img src="photos/strip/cutlery-original-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1672" height="941"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_09_26.jpg" aria-label="Открыть фото 10"><img src="photos/strip/own-20261026-10_09_26.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/beach-coffee-tailgate-20261123-web.webp" aria-label="Открыть фото 11: Кофе на берегу рядом с откидным столиком на двери Suzuki Jimny"><img src="photos/strip/beach-coffee-tailgate-20261123-web.webp" alt="Кофе на берегу рядом с откидным столиком на двери Suzuki Jimny" decoding="async" loading="lazy" width="676" height="614"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_09_19.jpg" aria-label="Открыть фото 12"><img src="photos/strip/own-20261026-10_09_19.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_09_11.jpg" aria-label="Открыть фото 13"><img src="photos/strip/own-20261026-10_09_11.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_08_58.jpg" aria-label="Открыть фото 14"><img src="photos/strip/own-20261026-10_08_58.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_08_48.jpg" aria-label="Открыть фото 15"><img src="photos/strip/own-20261026-10_08_48.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_08_37.jpg" aria-label="Открыть фото 16"><img src="photos/strip/own-20261026-10_08_37.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_08_31.jpg" aria-label="Открыть фото 17"><img src="photos/strip/own-20261026-10_08_31.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
     
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_07.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_08_07.jpg" aria-label="Открыть фото 18"><img src="photos/strip/own-20261026-10_08_07.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
     
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_08_01.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_07_52.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-10_07_45.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/coffee-clean-web.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/flower-tea-web.jpg" alt="" decoding="async" loading="lazy" width="1400" height="788"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_25_43.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/tent-close-no-logo-web.webp" alt="" decoding="async" loading="lazy" width="1254" height="1254"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/hammock-retouched-v2-web.webp" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_08_01.jpg" aria-label="Открыть фото 19"><img src="photos/strip/own-20261026-10_08_01.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_07_52.jpg" aria-label="Открыть фото 20"><img src="photos/strip/own-20261026-10_07_52.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-10_07_45.jpg" aria-label="Открыть фото 21"><img src="photos/strip/own-20261026-10_07_45.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/coffee-clean-web.jpg" aria-label="Открыть фото 22"><img src="photos/strip/coffee-clean-web.jpg" alt="" decoding="async" loading="lazy" width="1400" height="933"></a>
+    <a class="photo-strip-frame" href="photos/strip/flower-tea-web.jpg" aria-label="Открыть фото 23"><img src="photos/strip/flower-tea-web.jpg" alt="" decoding="async" loading="lazy" width="1400" height="788"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-12_25_43.jpg" aria-label="Открыть фото 24"><img src="photos/strip/own-20261026-12_25_43.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></a>
+    <a class="photo-strip-frame" href="photos/strip/tent-close-no-logo-web.webp" aria-label="Открыть фото 25"><img src="photos/strip/tent-close-no-logo-web.webp" alt="" decoding="async" loading="lazy" width="1254" height="1254"></a>
+    <a class="photo-strip-frame" href="photos/strip/hammock-retouched-v2-web.webp" aria-label="Открыть фото 26"><img src="photos/strip/hammock-retouched-v2-web.webp" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
     
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_26_18.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-12_26_18.jpg" aria-label="Открыть фото 27"><img src="photos/strip/own-20261026-12_26_18.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></a>
     
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_26_31.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/coffee-sunset-no-city-v2.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_25_26.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/cooking-mushrooms-web.webp" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/window-sunset.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_26_54-web.webp" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-12_48_30.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-13_08_25-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
-    <div class="photo-strip-frame"><img src="photos/strip/own-20261026-13_12_04-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></div>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-12_26_31.jpg" aria-label="Открыть фото 28"><img src="photos/strip/own-20261026-12_26_31.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></a>
+    <a class="photo-strip-frame" href="photos/strip/coffee-sunset-no-city-v2.jpg" aria-label="Открыть фото 29"><img src="photos/strip/coffee-sunset-no-city-v2.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-12_25_26.jpg" aria-label="Открыть фото 30"><img src="photos/strip/own-20261026-12_25_26.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></a>
+    <a class="photo-strip-frame" href="photos/strip/cooking-mushrooms-web.webp" aria-label="Открыть фото 31"><img src="photos/strip/cooking-mushrooms-web.webp" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
+    <a class="photo-strip-frame" href="photos/strip/window-sunset.jpg" aria-label="Открыть фото 32"><img src="photos/strip/window-sunset.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-12_26_54-web.webp" aria-label="Открыть фото 33"><img src="photos/strip/own-20261026-12_26_54-web.webp" alt="" decoding="async" loading="lazy" width="1600" height="1066"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-12_48_30.jpg" aria-label="Открыть фото 34"><img src="photos/strip/own-20261026-12_48_30.jpg" alt="" decoding="async" loading="lazy" width="1600" height="1066"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-13_08_25-horizontal.jpg" aria-label="Открыть фото 35"><img src="photos/strip/own-20261026-13_08_25-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
+    <a class="photo-strip-frame" href="photos/strip/own-20261026-13_12_04-horizontal.jpg" aria-label="Открыть фото 36"><img src="photos/strip/own-20261026-13_12_04-horizontal.jpg" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
     
-    <div class="photo-strip-frame"><img src="photos/strip/flower-tea-174701.jpg" alt="Чай с цветами в походном чайнике" decoding="async" loading="lazy" width="1600" height="900"></div>
+    <a class="photo-strip-frame" href="photos/strip/flower-tea-174701.jpg" aria-label="Открыть фото 37: Чай с цветами в походном чайнике"><img src="photos/strip/flower-tea-174701.jpg" alt="Чай с цветами в походном чайнике" decoding="async" loading="lazy" width="1600" height="900"></a>
   </div>
 </div>
+<dialog class="strip-photo-dialog" id="stripPhotoDialog" aria-label="Просмотр фотографии">
+  <button type="button" class="strip-photo-close" aria-label="Закрыть фото" autofocus>×</button>
+  <img alt="">
+</dialog>
 
 <main><section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
 <span class="section-eyebrow">Казань · Suzuki Jimny</span><h2 id="fleet-title">Выберите автомобиль и даты</h2>
@@ -1000,30 +1008,31 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 
 
 <script>
-  // Бегущая лента фото — дублируем набор один раз для бесшовного цикла,
-  // едем автопрокруткой (requestAnimationFrame), но человек может сам
-  // перетащить мышкой или свайпнуть пальцем — тогда автопрокрутка
-  // приостанавливается и возобновляется через паузу после отпускания.
+  // Photo-strip browsing: a tap opens a single photo; a drag only scrolls.
   (function photoStrip(){
-    const strip = document.querySelector('.photo-strip');
+    const strip = document.getElementById('photo-strip');
     const track = document.getElementById('photoStripTrack');
-    if (!strip || !track) return;
-    const originalHTML = track.innerHTML;
-    track.innerHTML = originalHTML + originalHTML;
-
-    let setWidth = 0;
-    function measure() { setWidth = track.scrollWidth / 2; }
-
-    let autoplay = true;
-    let resumeTimer = null;
-    const SPEED = 18; // pixels per second, independent of display refresh rate
-    let previousTime = 0;
+    const dialog = document.getElementById('stripPhotoDialog');
+    if (!strip || !track || !dialog) return;
+    const full = dialog.querySelector('img');
+    const originalFrames = Array.from(track.children);
+    for (const frame of originalFrames) {
+      const copy = frame.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.tabIndex = -1;
+      track.append(copy);
+    }
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const canHover = matchMedia('(hover: hover)');
+    let setWidth = 0, autoplay = true, resumeTimer, previousTime = 0, trigger;
     let position = strip.scrollLeft;
+    function measure() { setWidth = track.scrollWidth / 2; }
     function tick(now) {
       const elapsed = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
       previousTime = now;
-      if (autoplay && setWidth) {
-        position = (position + SPEED * elapsed) % setWidth;
+      const usingKeyboard = track.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+      if (autoplay && setWidth && !dialog.open && !reduceMotion.matches && !usingKeyboard && !(canHover.matches && strip.matches(':hover'))) {
+        position = (position + 18 * elapsed) % setWidth;
         strip.scrollLeft = position;
       } else {
         position = strip.scrollLeft;
@@ -1031,53 +1040,72 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
       requestAnimationFrame(tick);
     }
     measure();
-    requestAnimationFrame(tick);
     new ResizeObserver(measure).observe(track);
-    track.querySelectorAll('img').forEach(img => {
-      img.addEventListener('load', measure, { once: true });
-    });
+    requestAnimationFrame(tick);
 
-    window.addEventListener('resize', measure);
-
-    function pause() {
-      autoplay = false;
-      clearTimeout(resumeTimer);
-    }
+    function pause() { autoplay = false; clearTimeout(resumeTimer); }
     function scheduleResume() {
       clearTimeout(resumeTimer);
       resumeTimer = setTimeout(() => { position = strip.scrollLeft; autoplay = true; }, 2500);
     }
 
-    // Перетаскивание мышкой
-    let dragging = false, startX = 0, startScroll = 0;
-    track.addEventListener('mousedown', (e) => {
-      dragging = true;
-      track.classList.add('dragging');
+    let mouseDown = false, didDrag = false, startX = 0, startScroll = 0;
+    track.addEventListener('dragstart', e => e.preventDefault());
+    track.addEventListener('mousedown', e => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      mouseDown = true;
+      didDrag = false;
       startX = e.pageX;
       startScroll = strip.scrollLeft;
       pause();
     });
-    window.addEventListener('mousemove', (e) => {
-      if (!dragging) return;
-      strip.scrollLeft = startScroll - (e.pageX - startX);
+    window.addEventListener('mousemove', e => {
+      if (!mouseDown) return;
+      const delta = e.pageX - startX;
+      if (!didDrag && Math.abs(delta) < 6) return;
+      didDrag = true;
+      track.classList.add('dragging');
+      strip.scrollLeft = startScroll - delta;
     });
-    window.addEventListener('mouseup', () => {
-      if (!dragging) return;
-      dragging = false;
+    function endDrag() {
+      if (!mouseDown) return;
+      mouseDown = false;
       track.classList.remove('dragging');
-      if (setWidth) {
-        if (strip.scrollLeft >= setWidth) strip.scrollLeft -= setWidth;
-        else if (strip.scrollLeft < 0) strip.scrollLeft += setWidth;
-      }
+      if (didDrag && setWidth && strip.scrollLeft >= setWidth) strip.scrollLeft -= setWidth;
+      scheduleResume();
+    }
+    window.addEventListener('mouseup', endDrag);
+    window.addEventListener('blur', endDrag);
+    strip.addEventListener('touchstart', pause, { passive:true });
+    strip.addEventListener('touchend', scheduleResume, { passive:true });
+    strip.addEventListener('touchcancel', scheduleResume, { passive:true });
+    strip.addEventListener('wheel', () => { pause(); scheduleResume(); }, { passive:true });
+
+    track.addEventListener('click', e => {
+      const frame = e.target.closest('a.photo-strip-frame');
+      if (!frame) return;
+      if (didDrag && e.detail > 0) { didDrag = false; e.preventDefault(); return; }
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof dialog.showModal !== 'function') return;
+      e.preventDefault();
+      if (dialog.open) return;
+      trigger = frame;
+      const src = frame.querySelector('img');
+      full.alt = src.alt || frame.getAttribute('aria-label').replace('Открыть фото', 'Фото');
+      full.src = frame.href;
+      pause();
+      dialog.showModal();
+    });
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      full.removeAttribute('src');
+      if (trigger) trigger.focus({ preventScroll:true });
       scheduleResume();
     });
-
-    // Свайп пальцем — используем нативный скролл контейнера,
-    // просто ставим на паузу автопрокрутку на время касания.
-    strip.addEventListener('touchstart', pause, { passive: true });
-    strip.addEventListener('touchend', scheduleResume, { passive: true });
-
-    strip.addEventListener('wheel', () => { pause(); scheduleResume(); }, { passive: true });
   })();
 
   // Hero slideshow — автопрокрутка + точки
