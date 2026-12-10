@@ -1,0 +1,40 @@
+html.shuran-lightbox-open{overflow:hidden}
+#photos .gallery a[aria-haspopup="dialog"]{cursor:zoom-in}
+.shuran-lightbox{
+  width:min(1040px,calc(100% - 32px));max-width:none;max-height:calc(100% - 24px);
+  padding:0;overflow:auto;overscroll-behavior:contain;
+  color:#f8f3e8;background:#2d352c;border:1px solid #697261;border-radius:15px;
+  box-shadow:0 22px 80px #171b16a0
+}
+.shuran-lightbox::backdrop{background:#171d18db}
+.shuran-lightbox__panel{padding:12px}
+.shuran-lightbox__bar,.shuran-lightbox__info{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.shuran-lightbox__bar{padding:0 0 9px 4px}
+.shuran-lightbox__bar h2{margin:0;font-size:clamp(14px,2.3vw,19px);line-height:1.4}
+.shuran-lightbox__stage{
+  position:relative;display:grid;place-items:center;
+  height:min(68vh,700px);height:min(68dvh,700px);margin:0;
+  background:#20271f;border-radius:8px;overflow:hidden;touch-action:pan-y pinch-zoom
+}
+.shuran-lightbox__image{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block;user-select:none}
+.shuran-lightbox__image[hidden],.shuran-lightbox__error[hidden]{display:none}
+.shuran-lightbox__error{padding:12px 66px;margin:0;text-align:center}
+.shuran-lightbox__control{
+  display:grid;place-items:center;flex:0 0 auto;
+  width:46px;height:46px;padding:0;color:#fffaf0;background:#263327ed;
+  border:1px solid #cfdbc3;border-radius:50%;cursor:pointer;line-height:1;-webkit-tap-highlight-color:transparent
+}
+.shuran-lightbox__control:hover{background:#485742}
+.shuran-lightbox__control:focus-visible{outline:3px solid #f4e1ad;outline-offset:2px}
+.shuran-lightbox__control svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round}
+.shuran-lightbox__prev,.shuran-lightbox__next{position:absolute;top:50%;transform:translateY(-50%)}
+.shuran-lightbox__prev{left:10px}.shuran-lightbox__next{right:10px}
+.shuran-lightbox__info{min-height:36px;padding:9px 4px 0;margin:0;font-size:13px;line-height:1.45}
+.shuran-lightbox__count{color:#e3ead9;white-space:nowrap}
+@media(max-width:720px){
+  .shuran-lightbox{width:calc(100% - 20px)}
+  .shuran-lightbox__panel{padding:8px}
+  .shuran-lightbox__stage{height:min(62vh,calc(100vw - 36px));height:min(62dvh,calc(100vw - 36px))}
+  .shuran-lightbox__prev{left:6px}.shuran-lightbox__next{right:6px}
+  .shuran-lightbox__info{min-height:42px}
+}
