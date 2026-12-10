@@ -59,7 +59,18 @@
   next.addEventListener('click', () => render(index + 1));
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
+    const target = event.target;
+    if (target === dialog || target === stage || target.classList.contains('shuran-lightbox__panel')) {
+      dialog.close();
+    } else if (target === image && image.naturalWidth && image.naturalHeight) {
+      // object-fit adds empty space around some images; it is also the backdrop.
+      const box = image.getBoundingClientRect();
+      const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+      if (Math.abs(event.clientX - box.x - box.width / 2) > image.naturalWidth * scale / 2 ||
+          Math.abs(event.clientY - box.y - box.height / 2) > image.naturalHeight * scale / 2) {
+        dialog.close();
+      }
+    }
   });
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
