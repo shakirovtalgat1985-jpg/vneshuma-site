@@ -577,6 +577,10 @@ strong,b{font-weight:600}
  #fleet .fleet-switch button{white-space:nowrap;flex:1}
 }
 
+@media(max-width:360px){
+ #fleet .fleet-toolbar>button,#fleet .fleet-toolbar>.fleet-switch{grid-column:1 / -1}
+}
+
 /* Keep interactive vehicle visuals and booking actions; hide only descriptive content. */
 #fleet #fleet-cards .fleet-card-body{padding:16px;flex:0 0 auto}
 #fleet #fleet-cards .fleet-card-body > :not(button){display:none!important}
