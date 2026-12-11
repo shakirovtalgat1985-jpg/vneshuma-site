@@ -27,8 +27,22 @@ html.shuran-lightbox-open{overflow:hidden}
   place-items:center;min-width:0;min-height:0;margin:0;padding-inline:58px;
   touch-action:pan-y pinch-zoom
 }
-.shuran-lightbox__image{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block;user-select:none}
-.shuran-lightbox__image[hidden],.shuran-lightbox__error[hidden]{display:none}
+.shuran-lightbox__frame{
+  position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden
+}
+.shuran-lightbox__image{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+  pointer-events:none;user-select:none;-webkit-touch-callout:none
+}
+.shuran-lightbox__image--enter{animation:shuran-photo-enter 220ms cubic-bezier(.22,.61,.36,1) both}
+@keyframes shuran-photo-enter{
+  from{transform:translateX(var(--photo-slide));opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+.shuran-lightbox__error{
+  position:absolute;z-index:1;inset:auto 0 0;background:#000b
+}
+.shuran-lightbox__error[hidden]{display:none}
 .shuran-lightbox__error{padding:12px 58px;margin:0;text-align:center}
 .shuran-lightbox__control{
   display:grid;place-items:center;width:48px;height:48px;padding:0;
@@ -40,10 +54,21 @@ html.shuran-lightbox-open{overflow:hidden}
   width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.1;
   stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #000c)
 }
-.shuran-lightbox__prev,.shuran-lightbox__next{position:absolute;top:50%;transform:translateY(-50%)}
+.shuran-lightbox__prev,.shuran-lightbox__next{position:absolute;z-index:2;top:50%;transform:translateY(-50%)}
 .shuran-lightbox__prev{left:5px}.shuran-lightbox__next{right:5px}
-@media(max-width:720px){
+@media(max-width:720px),(max-height:500px) and (pointer:coarse){
   .shuran-lightbox__stage{padding-inline:0}
+  .shuran-lightbox__frame{
+    width:min(100%,calc((100vh - 84px) * 4 / 3));
+    width:min(100%,calc((100dvh - 84px) * 4 / 3));height:auto;aspect-ratio:4/3
+  }
+  .shuran-lightbox__image{object-fit:cover}
+  .shuran-lightbox__image--top{object-position:center top}
+  #photos .gallery img{height:auto;aspect-ratio:4/3}
+
   .shuran-lightbox__prev{left:3px}
   .shuran-lightbox__next{right:3px}
+}
+@media(prefers-reduced-motion:reduce){
+  .shuran-lightbox__image--enter{animation:none}
 }
