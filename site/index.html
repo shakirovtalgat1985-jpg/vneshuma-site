@@ -689,6 +689,17 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 @media(max-width:640px){.route-showcase{grid-template-columns:minmax(0,1fr)}}
 </style>
 
+<style id="mobile-booking-spacing">
+.booking-payment-link{padding-bottom:32px}
+@media(max-width:640px){
+ #trip-calculator{padding-bottom:18px}
+ #trip-calculator .calc-dates{gap:8px}
+ #trip-calculator .calc-dates label{gap:6px;margin-bottom:0}
+ .booking-payment-link{padding-bottom:14px}
+ #booking{padding-top:28px}
+}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
@@ -971,7 +982,7 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 
 
 
-  <div class="wrap" style="padding-bottom:32px"><a class="product-link" href="/payment-info.html">Оплата, выдача и возврат →</a></div>
+  <div class="wrap booking-payment-link"><a class="product-link" href="/payment-info.html">Оплата, выдача и возврат →</a></div>
   <section class="booking wrap" id="booking">
     <div class="booking-inner">
       <h2>Бронирование</h2>
