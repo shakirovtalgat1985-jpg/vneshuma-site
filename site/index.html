@@ -82,17 +82,32 @@
   .strip-photo-dialog { box-sizing:border-box; width:min(1100px,calc(100vw - 28px)); max-width:100%; max-height:100%; margin:auto; padding:0; border:0; background:transparent; color:#fff; overflow:hidden; }
   .strip-photo-dialog[open] { display:grid; gap:8px; }
   .strip-photo-dialog::backdrop { background:rgba(12,13,11,.93); }
-  .strip-photo-toolbar { display:flex; align-items:center; justify-content:space-between; }
-  .strip-photo-count { margin:0; padding:0 6px; color:#fff; font:500 13px/1.3 system-ui,sans-serif; }
-  .strip-photo-stage { position:relative; display:grid; place-items:center; min-height:0; height:calc(100vh - 82px); height:calc(100dvh - 82px); }
-  .strip-photo-stage img { display:block; max-width:100%; max-height:100%; min-width:0; min-height:0; width:auto; height:auto; object-fit:contain; }
-  .strip-photo-control { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; border:1px solid #fff9; background:rgba(25,26,22,.86); color:#fff; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; font:28px/1 system-ui,sans-serif; }
-  .strip-photo-control:hover { background:#242520; }
-  .strip-photo-control:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  .strip-photo-toolbar { display:flex; justify-content:flex-end; }
+  .strip-photo-count { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .strip-photo-stage { position:relative; display:grid; place-items:center; min-height:0; height:calc(100vh - 82px); height:calc(100dvh - 82px); touch-action:pan-y pinch-zoom; }
+  .strip-photo-crop { position:relative; width:100%; height:100%; overflow:hidden; }
+  .strip-photo-crop img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; user-select:none; }
+  .strip-photo-crop .strip-photo-enter { animation:strip-photo-enter 220ms cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes strip-photo-enter {
+    from { transform:translateX(var(--strip-slide)); opacity:0; }
+    to { transform:translateX(0); opacity:1; }
+  }
+  .strip-photo-error { position:absolute; z-index:2; bottom:0; inset-inline:0; margin:0; padding:6px; text-align:center; background:#000c; }
+  .strip-photo-error a { color:inherit; }
+  .strip-photo-control { display:grid; z-index:1; place-items:center; width:48px; height:48px; padding:0; border:0; border-radius:0; background:transparent; color:#fff; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; font:28px/1 system-ui,sans-serif; text-shadow:0 1px 3px #000; }
+  .strip-photo-control:focus-visible { outline:2px solid #fff; outline-offset:-2px; }
   .strip-photo-prev,.strip-photo-next { position:absolute; top:50%; transform:translateY(-50%); }
-  .strip-photo-prev { left:5px; }
-  .strip-photo-next { right:5px; }
-  .strip-photo-control svg { width:20px; height:20px; pointer-events:none; }
+  .strip-photo-prev { left:3px; }
+  .strip-photo-next { right:3px; }
+  .strip-photo-control svg { width:23px; height:23px; pointer-events:none; filter:drop-shadow(0 1px 2px #000); }
+  @media(max-width:720px),(max-height:500px) and (pointer:coarse) {
+    .strip-photo-dialog { width:100vw; }
+    .strip-photo-crop { width:min(100%,calc((100vh - 82px) * 4 / 3)); width:min(100%,calc((100dvh - 82px) * 4 / 3)); height:auto; aspect-ratio:4/3; }
+    .strip-photo-crop img { object-fit:cover; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .strip-photo-crop .strip-photo-enter { animation:none; }
+  }
   html:has(.strip-photo-dialog[open]) { overflow:hidden; }
 
   /* INTRO / PHILOSOPHY */
@@ -758,7 +773,8 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
     <button type="button" class="strip-photo-control strip-photo-close" aria-label="Закрыть фото" autofocus>×</button>
   </div>
   <div class="strip-photo-stage">
-    <img alt="">
+    <div class="strip-photo-crop"></div>
+    <p class="strip-photo-error" hidden>Фото не загрузилось. <a href="#photo-strip">Открыть файл</a></p>
     <button type="button" class="strip-photo-control strip-photo-prev" aria-label="Предыдущее фото">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
@@ -1043,11 +1059,16 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
     const track = document.getElementById('photoStripTrack');
     const dialog = document.getElementById('stripPhotoDialog');
     if (!strip || !track || !dialog) return;
-    const full = dialog.querySelector('img');
+    const stage = dialog.querySelector('.strip-photo-stage');
+    const crop = dialog.querySelector('.strip-photo-crop');
+    const error = dialog.querySelector('.strip-photo-error');
+    const original = error.querySelector('a');
     const count = dialog.querySelector('.strip-photo-count');
     const originalFrames = Array.from(track.querySelectorAll('a.photo-strip-frame'));
     if (!originalFrames.length) return;
-    let activeIndex = 0;
+    let activeIndex = 0, revision = 0, shown, touchStart, ignoreTapUntil = 0;
+    const prepared = new Map();
+    const wrapIndex = i => (i + originalFrames.length) % originalFrames.length;
     originalFrames.forEach((frame, index) => {
       frame.dataset.photoIndex = index;
       const copy = frame.cloneNode(true);
@@ -1055,14 +1076,89 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
       copy.tabIndex = -1;
       track.append(copy);
     });
-    function showPhoto(index) {
-      activeIndex = (index + originalFrames.length) % originalFrames.length;
-      const frame = originalFrames[activeIndex];
+    function preparePhoto(index, priority) {
+      const cached = prepared.get(index);
+      if (cached) {
+        if (priority === 'high') cached.image.fetchPriority = 'high';
+        return cached.promise;
+      }
+      const frame = originalFrames[index];
       const thumb = frame.querySelector('img');
-      full.alt = thumb.alt || 'Фото ' + (activeIndex + 1);
-      full.src = frame.href;
+      const image = new Image();
+      image.alt = thumb.alt || 'Фото ' + (index + 1);
+      image.draggable = false;
+      image.decoding = 'async';
+      image.fetchPriority = priority;
+      image.style.objectPosition = getComputedStyle(thumb).objectPosition;
+      const promise = new Promise((resolve, reject) => {
+        image.onload = () => {
+          const ready = () => image.naturalWidth ? resolve(image) : reject();
+          if (typeof image.decode === 'function') image.decode().then(ready, ready);
+          else ready();
+        };
+        image.onerror = reject;
+        image.src = frame.href;
+      });
+      const entry = { image, promise };
+      prepared.set(index, entry);
+      promise.catch(() => { if (prepared.get(index) === entry) prepared.delete(index); });
+      return promise;
+    }
+    function showThumbnail(frame) {
+      const thumb = frame.querySelector('img');
+      if (!thumb.complete || !thumb.naturalWidth) return;
+      const image = new Image();
+      image.alt = thumb.alt || 'Фото ' + (Number(frame.dataset.photoIndex) + 1);
+      image.draggable = false;
+      image.style.objectPosition = getComputedStyle(thumb).objectPosition;
+      image.src = thumb.currentSrc || thumb.src;
+      crop.replaceChildren(image);
+      shown = image;
+    }
+    async function showPhoto(index, direction = 0) {
+      activeIndex = wrapIndex(index);
+      const request = ++revision;
+      const ready = preparePhoto(activeIndex, 'high');
+      const nearby = new Set([activeIndex, wrapIndex(activeIndex - 1), wrapIndex(activeIndex + 1)]);
+      for (const neighbor of nearby) {
+        if (neighbor !== activeIndex) preparePhoto(neighbor, 'low').catch(() => {});
+      }
+      for (const id of prepared.keys()) {
+        if (!nearby.has(id)) prepared.delete(id);
+      }
+      error.hidden = true;
+      original.href = originalFrames[activeIndex].href;
+      let image;
+      try { image = await ready; } catch {
+        if (request === revision && dialog.open) error.hidden = false;
+        return;
+      }
+      if (request !== revision || !dialog.open) return;
+      const outgoing = shown;
+      for (const layer of crop.children) {
+        if (layer !== outgoing && layer !== image) layer.remove();
+      }
+      if (image !== outgoing) {
+        outgoing?.classList.remove('strip-photo-enter');
+        outgoing?.setAttribute('aria-hidden', 'true');
+        image.classList.remove('strip-photo-enter');
+        image.removeAttribute('aria-hidden');
+        crop.append(image);
+        shown = image;
+        if (outgoing && direction && !reduceMotion.matches) {
+          image.style.setProperty('--strip-slide', direction > 0 ? '12%' : '-12%');
+          image.classList.add('strip-photo-enter');
+          setTimeout(() => {
+            if (outgoing !== shown) outgoing.remove();
+            if (request === revision && image === shown) image.classList.remove('strip-photo-enter');
+          }, 260);
+        } else {
+          outgoing?.remove();
+        }
+      }
       count.textContent = (activeIndex + 1) + ' / ' + originalFrames.length;
     }
+    function step(direction) { showPhoto(activeIndex + direction, direction); }
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const canHover = matchMedia('(hover: hover)');
     let setWidth = 0, autoplay = true, resumeTimer, previousTime = 0, trigger;
@@ -1130,27 +1226,53 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
       e.preventDefault();
       if (dialog.open) return;
       trigger = frame;
-      showPhoto(Number(frame.dataset.photoIndex));
       pause();
       dialog.showModal();
+      showThumbnail(frame);
+      showPhoto(Number(frame.dataset.photoIndex));
     });
     dialog.querySelector('.strip-photo-close').addEventListener('click', () => dialog.close());
-    dialog.querySelector('.strip-photo-prev').addEventListener('click', () => showPhoto(activeIndex - 1));
-    dialog.querySelector('.strip-photo-next').addEventListener('click', () => showPhoto(activeIndex + 1));
+    dialog.querySelector('.strip-photo-prev').addEventListener('click', () => step(-1));
+    dialog.querySelector('.strip-photo-next').addEventListener('click', () => step(1));
     dialog.addEventListener('keydown', e => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
-        showPhoto(activeIndex + (e.key === 'ArrowLeft' ? -1 : 1));
+        step(e.key === 'ArrowLeft' ? -1 : 1);
       }
     });
     dialog.addEventListener('click', e => {
+      if (performance.now() < ignoreTapUntil) return;
+      if (e.target === stage) { dialog.close(); return; }
       if (e.target !== dialog) return;
       const box = dialog.getBoundingClientRect();
       if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dialog.close();
     });
+    stage.addEventListener('touchstart', e => {
+      const finger = e.touches.length === 1 && e.touches[0];
+      touchStart = finger && !e.target.closest('button, a') ? { id: finger.identifier, x: finger.clientX, y: finger.clientY } : undefined;
+    }, { passive:true });
+    stage.addEventListener('touchend', e => {
+      const start = touchStart;
+      touchStart = undefined;
+      if (!start || e.touches.length) return;
+      const finger = Array.from(e.changedTouches).find(t => t.identifier === start.id);
+      if (!finger) return;
+      const dx = finger.clientX - start.x, dy = finger.clientY - start.y;
+      if (Math.abs(dx) < 36 || Math.abs(dx) <= 1.35*Math.abs(dy)) return;
+      if (e.cancelable) e.preventDefault();
+      ignoreTapUntil = performance.now() + 300;
+      step(dx < 0 ? 1 : -1);
+    }, { passive:false });
+    stage.addEventListener('touchcancel', () => { touchStart = undefined; }, { passive:true });
     dialog.addEventListener('close', () => {
-      full.removeAttribute('src');
+      if (dialog.open) return;
+      ++revision;
+      shown = undefined;
+      touchStart = undefined;
+      ignoreTapUntil = 0;
+      crop.replaceChildren();
+      count.textContent = '';
       if (trigger) trigger.focus({ preventScroll:true });
       scheduleResume();
     });
@@ -1258,7 +1380,7 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
           {
             "time": "14:00",
             "title": "Кофе у воды",
-            "tip": "Смелите зёрна вручную и заварите кофе в гейзерной кофеварке."
+            "tip": "Осталось смолоть зёрна вручную и сварить кофе в гейзерной кофеварке."
           },
           {
             "time": "Вечер",
