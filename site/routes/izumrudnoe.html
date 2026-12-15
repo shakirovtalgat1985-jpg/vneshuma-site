@@ -48,7 +48,10 @@
 /* /LAKE-PHOTOS-STYLE */
 
 /* Изумрудное: карта, схема, фото и фильм */
-.lake-map{height:clamp(290px,44vw,440px);background:#e5dfd1}
+.lake-map{height:clamp(290px,44vw,440px);position:relative;overflow:hidden;background:#e6e5d7}
+#lake-map-fallback{display:block;width:100%;height:100%;position:absolute;inset:0}
+#lake-map-credit{position:absolute;right:4px;bottom:2px;font:11px/1.5 system-ui,sans-serif;background:#f8f6ec;padding:1px 5px}
+#lake-road-map .leaflet-tooltip{font:600 12px/1.3 system-ui,sans-serif}
 .lake-map-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 .lake-route{margin:22px 0 0;padding:16px;background:#ece4d5;border:1px solid #d5ccbc;border-radius:8px}
 .lake-route h3{margin:0 0 12px}
@@ -133,7 +136,7 @@
 <section class="block" id="map" aria-labelledby="lake-map-title">
 <h2 id="lake-map-title">Казань → Изумрудное</h2>
 <p class="tip">На карте показана дорога от центра Казани к озеру в Юдино. Это не точка выдачи автомобиля или место ночёвки.</p>
-<iframe class="map lake-map" title="Автомобильный маршрут из Казани к Изумрудному озеру" src="https://yandex.ru/map-widget/v1/?ll=49.024080%2C55.806200&amp;z=12&amp;mode=routes&amp;rtext=55.78803%2C49.12413~55.822552%2C48.924029&amp;rtt=auto" width="1120" height="410" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<div id="lake-road-map" class="map lake-map" aria-label="Карта дороги из Казани к Изумрудному озеру"><svg id="lake-map-fallback" viewBox="0 0 920 410" role="img" aria-label="Схема дороги из центра Казани к району Изумрудного озера"><defs><pattern id="lake-map-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#cbcdbc" stroke-width="1"/></pattern></defs><rect width="920" height="410" fill="#e6e5d7"/><rect width="920" height="410" fill="url(#lake-map-grid)"/><polyline points="814,297 814,289 835,277 839,259 772,248 765,226 754,229 724,257 674,243 622,208 611,205 584,208 536,225 495,218 389,227 394,234 387,235 366,232 347,223 332,230 297,218 258,194 213,185 212,172 204,162 183,160 158,163 115,155 100,158 91,154 102,138 113,139 113,144 137,146 196,144 197,122 208,120 212,115 233,117" fill="none" stroke="#fbf8ee" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/><polyline points="814,297 814,289 835,277 839,259 772,248 765,226 754,229 724,257 674,243 622,208 611,205 584,208 536,225 495,218 389,227 394,234 387,235 366,232 347,223 332,230 297,218 258,194 213,185 212,172 204,162 183,160 158,163 115,155 100,158 91,154 102,138 113,139 113,144 137,146 196,144 197,122 208,120 212,115 233,117" fill="none" stroke="#42593b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="814" cy="297" r="8" fill="#42593b" stroke="#fbf8ee" stroke-width="3"/><circle cx="233" cy="117" r="8" fill="#42593b" stroke="#fbf8ee" stroke-width="3"/><g font-family="system-ui,sans-serif" font-size="25" font-weight="600" fill="#2f4030"><text x="742" y="338">Казань</text><text x="168" y="95">Изумрудное</text></g></svg><a id="lake-map-credit" href="https://www.openstreetmap.org/copyright/ru">© OpenStreetMap</a></div>
 <p class="lake-map-links"><a href="https://yandex.ru/maps/?mode=routes&amp;rtext=55.78803%2C49.12413~55.822552%2C48.924029&amp;rtt=auto" target="_blank" rel="noopener">Открыть маршрут в Яндекс Картах ↗</a><a href="https://yandex.ru/maps/org/izumrudnoye_ozero/159638110111/" target="_blank" rel="noopener">Озеро на карте ↗</a></p>
 <div class="lake-route" id="route-illustration" aria-labelledby="lake-art-title"><h3 id="lake-art-title">Маршрут по шагам</h3><ol>
 <li><svg class="lake-city" viewBox="0 0 220 130" aria-hidden="true"><path d="M24 113h172M42 110V70h25v40m0-16V54h25v56m10 0V80h25v30m11 0V56h29v54M66 70l13-17 13 17m46-14 14-22 15 22m-15-22V24m-75 87V85m16 0v26m57-37v22m-12-10h27M93 112V98a9 9 0 0 1 18 0v14"/></svg><div class="lake-route-label"><span class="lake-route-num" aria-hidden="true">1</span><div><strong>Казань</strong><small>Получение автомобиля</small></div></div></li>
@@ -178,6 +181,36 @@
 <footer><nav class="actions" aria-label="Все маршруты"><a href="/#travel-routes">← Все маршруты</a></nav></footer>
 </main>
 <script>
+
+const lakeMap = document.getElementById('lake-road-map');
+const road = [[55.78803,49.12413],[55.789589,49.124405],[55.79195,49.131784],[55.795506,49.132939],[55.797639,49.109402],[55.802126,49.107181],[55.801537,49.103126],[55.79581,49.092782],[55.798741,49.075265],[55.805541,49.057039],[55.806191,49.053044],[55.805644,49.043757],[55.802243,49.026586],[55.803628,49.012314],[55.801869,48.975125],[55.800482,48.977009],[55.800273,48.974623],[55.800903,48.967135],[55.8027,48.960314],[55.801304,48.955323],[55.803585,48.942903],[55.80844,48.92914],[55.810148,48.913407],[55.812681,48.91291],[55.81472,48.910385],[55.815106,48.902904],[55.8145,48.894292],[55.816152,48.878995],[55.81545,48.873848],[55.816334,48.870532],[55.819458,48.874529],[55.819303,48.878186],[55.818336,48.878356],[55.81787,48.886787],[55.818285,48.907416],[55.82263,48.907693],[55.822975,48.911776],[55.824053,48.913049],[55.823694,48.920423]];
+function loadLakeMap(){
+ const base='https://unpkg.com/leaflet@1.9.4/dist/leaflet';
+ Promise.all(['css','js'].map(ext=>new Promise((resolve,reject)=>{
+  const tag=document.createElement(ext==='css'?'link':'script');
+  if(ext==='css'){tag.rel='stylesheet';tag.href=base+'.css';}
+  else tag.src=base+'.js';
+  tag.onload=resolve; tag.onerror=reject; document.head.append(tag);
+ }))).then(()=>{
+  const map=L.map(lakeMap,{scrollWheelZoom:false,maxZoom:15});
+  map.attributionControl.setPrefix(false);
+  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright/ru">OpenStreetMap</a>'}).addTo(map);
+  const clearFallback=()=>{document.getElementById('lake-map-fallback')?.remove();document.getElementById('lake-map-credit')?.remove();};
+  tiles.once('tileload',clearFallback);
+  L.polyline(road,{color:'#fbf8ee',weight:8,interactive:false}).addTo(map);
+  const line=L.polyline(road,{color:'#42593b',weight:4,interactive:false}).addTo(map);
+  L.circleMarker(road[0],{radius:6,color:'#42593b',fillOpacity:1}).addTo(map).bindTooltip('Казань',{permanent:true,direction:'left'});
+  L.circleMarker(road.at(-1),{radius:6,color:'#42593b',fillOpacity:1}).addTo(map).bindTooltip('Изумрудное',{permanent:true,direction:'right'});
+  map.fitBounds(line.getBounds(),{padding:[27,24]});
+ }).catch(()=>{ /* The embedded route graphic remains available. */ });
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();loadLakeMap();}
+ },{rootMargin:'150px'});
+ observer.observe(lakeMap);
+}else loadLakeMap();
+
 const lakeModal = document.querySelector('.lake-modal');
 const lakeLinks = [...document.querySelectorAll('#photos .gallery a')];
 const lakePicture = lakeModal.querySelector('img');
