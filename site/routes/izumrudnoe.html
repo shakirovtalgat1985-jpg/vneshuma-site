@@ -72,20 +72,75 @@
  .lake-film-layout{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
  .lake-film-copy{padding:0}
 }
-</style></head><body>
+
+.lake-hero-image{aspect-ratio:1.75}.lake-hero-image img{object-position:center 57%;transform:none}
+.route-guide{width:100%;max-width:none}
+.lake-route{padding:clamp(16px,3vw,34px);background:#efe5d2}
+.lake-route h3{margin:0 0 14px}
+.lake-route ol{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 30px}
+.lake-route li{grid-column:span 2}
+.lake-route li:nth-child(4){grid-column:5/7;grid-row:2}
+.lake-route li:nth-child(5){grid-column:3/5;grid-row:2}
+.lake-route img,.lake-route .lake-city{aspect-ratio:1.75;border-radius:0;margin-bottom:4px}
+.lake-route img{mask-image:radial-gradient(ellipse 75% 73% at center,#000 58%,transparent 99%);object-fit:cover}
+.lake-route .lake-city{stroke:#465331;background:none;stroke-width:2}
+.lake-route li+li::before{content:none}
+.lake-route li:not(:last-child)::after{content:"→";position:absolute;top:40%;right:-25px;color:#465331;font-size:23px}
+.lake-route li:nth-child(3)::after{content:"↓";top:auto;bottom:-29px;right:50%}
+.lake-route li:nth-child(4)::after{content:"←";top:40%;right:auto;left:-26px}
+.lake-route-label{display:flex;align-items:flex-start;gap:8px}
+.lake-route-num{display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#465331;color:#fff}
+.lake-route strong{font-size:clamp(13px,1.65vw,18px);line-height:1.2}
+.lake-route small{margin-top:4px;font-size:clamp(11px,1.25vw,13px)}
+@media(max-width:680px){
+ .lake-hero-image{aspect-ratio:4/3}
+ .lake-route ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .lake-route li,.lake-route li:nth-child(4),.lake-route li:nth-child(5){grid-column:auto;grid-row:auto}
+ .lake-route li:not(:last-child)::after,.lake-route li:nth-child(3)::after,.lake-route li:nth-child(4)::after{content:none}
+ .lake-route-label{gap:5px}.lake-route-num{flex-basis:20px;height:20px}
+}
+</style><link rel="stylesheet" href="/routes/route-guide.css"></head><body>
 <header><nav class="wrap top" aria-label="Навигация"><a class="brand" href="/">ВНЕ ШУМА</a><a href="/#travel-routes">← Все маршруты</a></nav></header>
 <main class="wrap">
-<section class="hero"><p class="metadata">ДВА ДНЯ · ОДНА НОЧЬ</p><div class="hero-heading"><h1>Изумрудное</h1><p class="hero-landmarks">Сосновый лес, песчаные склоны и озеро в Юдино</p></div><p>Первый день на Изумрудном проведите пешком. Гуляйте по сосновому лесу, выходите по тропам к видам на озеро и песчаные склоны бывшего карьера. Вечером остановитесь на площадке рядом с озером.</p><div class="lake-hero-image"><img src="/izumrud-route/panorama.webp" alt="Изумрудное озеро и песчаные склоны с возвышенности" width="1768" height="942" fetchpriority="high" decoding="async"></div></section>
+<section class="hero"><p class="metadata">ДВА ДНЯ · ОДНА НОЧЬ</p><div class="hero-heading"><h1>Изумрудное</h1><p class="hero-landmarks">Сосновый лес, песчаные склоны и озеро в Юдино</p></div><p>Первый день на Изумрудном проведите пешком. Гуляйте по сосновому лесу, выходите по тропам к видам на озеро и песчаные склоны бывшего карьера. Вечером остановитесь на площадке рядом с озером.</p><div class="lake-hero-image"><img src="/izumrud-route/between-the-pines.webp" alt="Изумрудное озеро и сосновый берег в Юдино" width="1312" height="1006" fetchpriority="high" decoding="async"></div></section>
+<section class="route-guide" id="route-guide" aria-labelledby="route-guide-title">
+ <div class="route-guide-copy">
+  <p class="route-guide-kicker">ПУТЕВОДИТЕЛЬ</p>
+  <h2 id="route-guide-title">Изумрудное <span>под рукой</span></h2>
+  <p><strong>Всё уже на этой странице.</strong> Листайте ниже: там карта, фотографии и сценарий по дням с остановками, рецептами и подсказками для лагеря.</p>
+ </div>
+ <figure class="route-guide-art" role="img" aria-label="Иллюстрация к путеводителю по Изумрудному. Карта, фото и полный сценарий находятся ниже на этой странице.">
+  <div class="rg-desktop" aria-hidden="true">
+   <div class="rg-display"><div class="rg-screen">
+    <div class="rg-screen-head"><span class="rg-wordmark">ВНЕ ШУМА</span><span class="rg-screen-nav">МАРШРУТ · КАРТА · ПРОГРАММА</span></div>
+    <div class="rg-screen-view"><img src="/izumrud-route/between-the-pines.webp" alt="" decoding="async" loading="lazy"><div class="rg-screen-title"><b>Изумрудное</b><span>ОДНА НОЧЬ У ОЗЕРА</span></div></div>
+    <div class="rg-screen-base">КАЗАНЬ → ИЗУМРУДНОЕ</div>
+   </div></div>
+   <span class="rg-stand"></span>
+  </div>
+  <div class="rg-phone" aria-hidden="true"><div class="rg-phone-screen">
+   <div class="rg-phone-label">ПРОГРАММА · ДЕНЬ 1</div>
+   <div class="rg-phone-row"><span>14:00</span><b>Выезд из Казани</b></div>
+   <div class="rg-phone-row"><span>15:00</span><b>Тропы среди сосен</b></div>
+   <img src="/izumrud-route/pines-on-the-bank.webp" alt="" decoding="async" loading="lazy">
+   <div class="rg-phone-row"><span>Вечером</span><b>Лагерь у озера</b></div>
+   <div class="rg-phone-notes">Кофе · прогулка · закат</div>
+   <div class="rg-phone-next"><span>ДЕНЬ 2</span><b>Завтрак и дорога домой</b></div><span class="rg-phone-foot"></span>
+  </div></div>
+  <div class="rg-book" aria-hidden="true"><small>СЦЕНАРИЙ ПУТЕШЕСТВИЯ</small><b>Изумрудное</b><span>ОДНА НОЧЬ У ОЗЕРА</span><img src="/izumrud-route/evening-shore.webp" alt="" decoding="async" loading="lazy"></div>
+ </figure>
+</section>
 <section class="block" id="map" aria-labelledby="lake-map-title">
 <h2 id="lake-map-title">Казань → Изумрудное</h2>
 <p class="tip">На карте показана дорога от центра Казани к озеру в Юдино. Это не точка выдачи автомобиля или место ночёвки.</p>
 <iframe class="map lake-map" title="Автомобильный маршрут из Казани к Изумрудному озеру" src="https://yandex.ru/map-widget/v1/?ll=49.024080%2C55.806200&amp;z=12&amp;mode=routes&amp;rtext=55.78803%2C49.12413~55.822552%2C48.924029&amp;rtt=auto" width="1120" height="410" loading="lazy" referrerpolicy="no-referrer"></iframe>
 <p class="lake-map-links"><a href="https://yandex.ru/maps/?mode=routes&amp;rtext=55.78803%2C49.12413~55.822552%2C48.924029&amp;rtt=auto" target="_blank" rel="noopener">Открыть маршрут в Яндекс Картах ↗</a><a href="https://yandex.ru/maps/org/izumrudnoye_ozero/159638110111/" target="_blank" rel="noopener">Озеро на карте ↗</a></p>
-<div class="lake-route" id="route-illustration"><h3>Маршрут по шагам</h3><ol>
-<li><svg class="lake-city" viewBox="0 0 120 80" aria-hidden="true"><path d="M22 56h76M31 56V37h11v19m0-7V28h10v28m5 0V43h10v13m8 0V30h13v26M39 37v-5m44-2V20m-7 10 6-7 6 7m-55 28h55"/></svg><strong>Казань</strong><small>Получение автомобиля</small></li>
-<li><img src="/izumrud-route/panorama.webp" alt="" style="object-position:46% 56%;--lake-light:1.01;--lake-sat:1" width="300" height="200" loading="lazy" decoding="async"><strong>Изумрудное</strong><small>До Юдино на автомобиле</small></li>
-<li><img src="/izumrud-route/pines-on-the-bank.webp" alt="" style="object-position:48% 49%;--lake-light:1.09;--lake-sat:1.07" width="300" height="200" loading="lazy" decoding="async"><strong>Сосновый лес</strong><small>Пешком по тропам и к видам</small></li>
-<li><img src="/izumrud-route/evening-shore.webp" alt="" style="object-position:50% 62%;--lake-light:1.01;--lake-sat:1" width="300" height="200" loading="lazy" decoding="async"><strong>Ночёвка у озера</strong><small>На согласованной площадке</small></li>
+<div class="lake-route" id="route-illustration" aria-labelledby="lake-art-title"><h3 id="lake-art-title">Маршрут по шагам</h3><ol>
+<li><svg class="lake-city" viewBox="0 0 220 130" aria-hidden="true"><path d="M24 113h172M42 110V70h25v40m0-16V54h25v56m10 0V80h25v30m11 0V56h29v54M66 70l13-17 13 17m46-14 14-22 15 22m-15-22V24m-75 87V85m16 0v26m57-37v22m-12-10h27M93 112V98a9 9 0 0 1 18 0v14"/></svg><div class="lake-route-label"><span class="lake-route-num" aria-hidden="true">1</span><div><strong>Казань</strong><small>Получение автомобиля</small></div></div></li>
+<li><img src="/izumrud-route/panorama.webp" alt="" width="360" height="210" style="object-position:46% 56%" loading="lazy" decoding="async"><div class="lake-route-label"><span class="lake-route-num" aria-hidden="true">2</span><div><strong>Изумрудное</strong><small>До Юдино на автомобиле</small></div></div></li>
+<li><img src="/izumrud-route/pines-on-the-bank.webp" alt="" width="360" height="210" style="object-position:50% 46%" loading="lazy" decoding="async"><div class="lake-route-label"><span class="lake-route-num" aria-hidden="true">3</span><div><strong>Сосновые тропы</strong><small>Пешком к видам на озеро</small></div></div></li>
+<li><img src="/izumrud-route/evening-shore.webp" alt="" width="360" height="210" style="object-position:50% 62%" loading="lazy" decoding="async"><div class="lake-route-label"><span class="lake-route-num" aria-hidden="true">4</span><div><strong>Лагерь у озера</strong><small>Одна ночь</small></div></div></li>
+<li><svg class="lake-city" viewBox="0 0 220 130" aria-hidden="true"><path d="M24 113h172M42 110V70h25v40m0-16V54h25v56m10 0V80h25v30m11 0V56h29v54M66 70l13-17 13 17m46-14 14-22 15 22m-15-22V24m-75 87V85m16 0v26m57-37v22m-12-10h27M93 112V98a9 9 0 0 1 18 0v14"/></svg><div class="lake-route-label"><span class="lake-route-num" aria-hidden="true">5</span><div><strong>Казань</strong><small>Возврат автомобиля до 11:00</small></div></div></li>
 </ol></div>
 <p class="tip">Припаркуйтесь на разрешённой стоянке и продолжайте пешком. Точную площадку для ночёвки и условия подъезда уточните до выезда.</p>
 </section>
