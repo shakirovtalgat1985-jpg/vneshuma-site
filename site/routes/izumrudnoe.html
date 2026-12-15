@@ -197,7 +197,7 @@ body.lake-video-open{overflow:hidden}
 </filter></defs></svg>
 <div class="gallery"><figure><a href="/izumrud-route/panorama.webp" aria-label="Открыть фото: Озеро с возвышенности" style="--lake-pos:46% 50%;--lake-light:1;--lake-sat:0.95;--lake-contrast:1"><img src="/izumrud-route/panorama.webp" alt="Озеро с возвышенности" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Озеро с возвышенности</figcaption></figure>
 <figure><a href="/izumrud-route/pines-on-the-bank-sun.webp" aria-label="Открыть фото: Песчаный берег за соснами" style="--lake-pos:48% 49%;--lake-grade:none"><img src="/izumrud-route/pines-on-the-bank-sun.webp" alt="Песчаный берег за соснами" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Песчаный берег за соснами</figcaption></figure>
-<figure><a href="/izumrud-route/pine-on-the-slope.webp" aria-label="Открыть фото: Сосна на песчаном склоне" style="--lake-pos:50% 56%;--lake-light:1.01;--lake-sat:0.97;--lake-contrast:1"><img src="/izumrud-route/pine-on-the-slope.webp" alt="Сосна на песчаном склоне" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Сосна на песчаном склоне</figcaption></figure>
+<figure><a href="/izumrud-route/pine-on-the-slope-jimny.webp" aria-label="Открыть фото: Сосна на песчаном склоне" style="--lake-pos:50% 56%;--lake-light:1.01;--lake-sat:0.97;--lake-contrast:1"><img src="/izumrud-route/pine-on-the-slope-jimny.webp" alt="Сосна на песчаном склоне" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Сосна на песчаном склоне · с визуализацией автомобиля</figcaption></figure>
 <figure><a href="/izumrud-route/between-the-pines.webp" aria-label="Открыть фото: Вид на озеро между деревьями" style="--lake-pos:50% 50%;--lake-light:1.02;--lake-sat:0.97;--lake-contrast:0.99"><img src="/izumrud-route/between-the-pines.webp" alt="Вид на озеро между деревьями" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Вид на озеро между деревьями</figcaption></figure>
 <figure><a href="/izumrud-route/path-by-the-water.webp" aria-label="Открыть фото: Тропа вдоль воды" style="--lake-pos:56% 68%;--lake-light:1;--lake-sat:0.9;--lake-contrast:0.99"><img src="/izumrud-route/path-by-the-water.webp" alt="Тропа вдоль воды" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Тропа вдоль воды</figcaption></figure>
 <figure><a href="/izumrud-route/green-water.webp" aria-label="Открыть фото: Вода у самого берега" style="--lake-pos:52% 50%;--lake-light:1.02;--lake-sat:0.94;--lake-contrast:0.99"><img src="/izumrud-route/green-water.webp" alt="Вода у самого берега" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Вода у самого берега</figcaption></figure>
@@ -310,7 +310,7 @@ function displayLakePicture(index) {
   lakePicture.src = link.href;
   lakePicture.alt = text;
   lakePicture.style.cssText = link.style.cssText;
-  lakeModal.querySelector('figcaption').textContent = text;
+  lakeModal.querySelector('figcaption').textContent = link.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || text;
 }
 lakeLinks.forEach((link,index)=>link.addEventListener('click',event=>{
   if (!lakeModal.showModal || event.metaKey || event.ctrlKey || event.shiftKey) return;
