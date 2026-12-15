@@ -46,11 +46,49 @@
 @media(max-width:720px){.lake-hero-image{aspect-ratio:4/3}.lake-hero-image img{transform:none}}
 
 /* /LAKE-PHOTOS-STYLE */
+
+/* Изумрудное: карта, схема, фото и фильм */
+.lake-map{height:clamp(290px,44vw,440px);background:#e5dfd1}
+.lake-map-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.lake-route{margin:22px 0 0;padding:16px;background:#ece4d5;border:1px solid #d5ccbc;border-radius:8px}
+.lake-route h3{margin:0 0 12px}
+.lake-route ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0}
+.lake-route li{position:relative;min-width:0;font-size:13px}
+.lake-route li+li::before{content:"→";position:absolute;left:-18px;top:calc(50% - 20px);color:#54584c;font-size:18px}
+.lake-route img,.lake-route .lake-city{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:6px;margin-bottom:7px}
+.lake-city{background:#dcd4c2;stroke:#515c43;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.lake-route strong,.lake-route small{display:block}.lake-route small{font-size:11px;color:#494e41}
+#photos .gallery img,.lake-modal img,.lake-route img{filter:url(#lake-soft-lift) brightness(var(--lake-light,1)) saturate(var(--lake-sat,1)) contrast(var(--lake-contrast,1.055))}
+.lake-hero-image img{filter:url(#lake-soft-lift) saturate(.98) contrast(1.055)}
+.lake-film-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center;gap:24px;padding:18px;background:#ece4d5;border-radius:8px}
+.lake-film-copy{padding:0 clamp(0px,3vw,28px)}
+.lake-film-copy p:last-child{margin-bottom:0}
+.lake-film{width:min(100%,282px,calc(max(360px,68svh)*.5625));margin:0 auto}
+.lake-film video{height:auto;object-fit:contain}
+@media(max-width:680px){
+ .lake-route{padding:12px}
+ .lake-route ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 20px}
+ .lake-route li:nth-child(odd)::before{content:none}
+ .lake-film-layout{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+ .lake-film-copy{padding:0}
+}
 </style></head><body>
 <header><nav class="wrap top" aria-label="Навигация"><a class="brand" href="/">ВНЕ ШУМА</a><a href="/#travel-routes">← Все маршруты</a></nav></header>
 <main class="wrap">
 <section class="hero"><p class="metadata">ДВА ДНЯ · ОДНА НОЧЬ</p><div class="hero-heading"><h1>Изумрудное</h1><p class="hero-landmarks">Сосновый лес, песчаные склоны и озеро в Юдино</p></div><p>Первый день на Изумрудном проведите пешком. Гуляйте по сосновому лесу, выходите по тропам к видам на озеро и песчаные склоны бывшего карьера. Вечером остановитесь на площадке рядом с озером.</p><div class="lake-hero-image"><img src="/izumrud-route/panorama.webp" alt="Изумрудное озеро и песчаные склоны с возвышенности" width="1768" height="942" fetchpriority="high" decoding="async"></div></section>
-<section class="block" id="map"><h2>Казань → Юдино</h2><ol class="scheme"><li><strong>Казань</strong><br>Выезд в Юдино</li><li><strong>Изумрудное</strong><br>От парковки к озеру пешком</li><li><strong>Стоянка на ночь</strong><br>Площадка рядом с озером</li></ol><p class="tip">До выезда уточните точку стоянки и условия ночёвки с палаткой на крыше. <a href="https://yandex.ru/maps/org/izumrudnoye_ozero/159638110111/">Озеро на Яндекс Картах</a>.</p></section>
+<section class="block" id="map" aria-labelledby="lake-map-title">
+<h2 id="lake-map-title">Казань → Изумрудное</h2>
+<p class="tip">На карте показана дорога от центра Казани к озеру в Юдино. Это не точка выдачи автомобиля или место ночёвки.</p>
+<iframe class="map lake-map" title="Автомобильный маршрут из Казани к Изумрудному озеру" src="https://yandex.ru/map-widget/v1/?ll=49.024080%2C55.806200&amp;z=12&amp;mode=routes&amp;rtext=55.78803%2C49.12413~55.822552%2C48.924029&amp;rtt=auto" width="1120" height="410" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p class="lake-map-links"><a href="https://yandex.ru/maps/?mode=routes&amp;rtext=55.78803%2C49.12413~55.822552%2C48.924029&amp;rtt=auto" target="_blank" rel="noopener">Открыть маршрут в Яндекс Картах ↗</a><a href="https://yandex.ru/maps/org/izumrudnoye_ozero/159638110111/" target="_blank" rel="noopener">Озеро на карте ↗</a></p>
+<div class="lake-route" id="route-illustration"><h3>Маршрут по шагам</h3><ol>
+<li><svg class="lake-city" viewBox="0 0 120 80" aria-hidden="true"><path d="M22 56h76M31 56V37h11v19m0-7V28h10v28m5 0V43h10v13m8 0V30h13v26M39 37v-5m44-2V20m-7 10 6-7 6 7m-55 28h55"/></svg><strong>Казань</strong><small>Получение автомобиля</small></li>
+<li><img src="/izumrud-route/panorama.webp" alt="" style="object-position:46% 56%;--lake-light:1.01;--lake-sat:1" width="300" height="200" loading="lazy" decoding="async"><strong>Изумрудное</strong><small>До Юдино на автомобиле</small></li>
+<li><img src="/izumrud-route/pines-on-the-bank.webp" alt="" style="object-position:48% 49%;--lake-light:1.09;--lake-sat:1.07" width="300" height="200" loading="lazy" decoding="async"><strong>Сосновый лес</strong><small>Пешком по тропам и к видам</small></li>
+<li><img src="/izumrud-route/evening-shore.webp" alt="" style="object-position:50% 62%;--lake-light:1.01;--lake-sat:1" width="300" height="200" loading="lazy" decoding="async"><strong>Ночёвка у озера</strong><small>На согласованной площадке</small></li>
+</ol></div>
+<p class="tip">Припаркуйтесь на разрешённой стоянке и продолжайте пешком. Точную площадку для ночёвки и условия подъезда уточните до выезда.</p>
+</section>
 <section class="block" id="highlights"><h2>Что ждёт на Изумрудном</h2><ul class="moments"><li><strong>Сосновый лес</strong><p>Пройдите по лесной тропе от парковки. Зимой хорошо слышно, как под ногами хрустит снег.</p></li><li><strong>Озеро с высоты</strong><p>У бывшего карьера остались песчаные склоны. Вид на озеро открывается и с тропы, не нужно подходить к краю.</p></li><li><strong>Кофе на воздухе</strong><p>Возьмите термос и обед с собой. После прогулки можно устроить паузу с видом на озеро.</p></li></ul></section>
 <section class="block" id="program"><h2>Программа по дням</h2>
 <div class="program-prep"><p><strong>Что взять с собой:</strong> воду, обед, термос, тёплую одежду, обувь с нескользкой подошвой, налобный фонарь и спальник по погоде.</p><p class="tip">Получение автомобиля с 14:00. На следующий день верните его до 11:00. Часы прогулок ориентировочные. Место для ночёвки с палаткой на крыше и условия готовки уточните заранее.</p></div>
@@ -68,31 +106,23 @@
 <div class="program-time"><strong class="program-clock">ДО 11:00</strong><div><h4>Возврат автомобиля</h4><p>Верните машину и снаряжение на согласованное место.</p></div></div>
 </section></section>
 <section id="photos" class="block"><h2>Изумрудное в фотографиях</h2>
-<svg class="photo-filter-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="lake-soft-lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.95" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.95" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.95" offset="0"/></feComponentTransfer></filter></defs></svg>
-<div class="gallery"><figure><a href="/izumrud-route/panorama.webp" aria-label="Открыть фото: Озеро с возвышенности" style="--lake-pos:46% 50%;--lake-light:1.01;--lake-sat:0.83"><img src="/izumrud-route/panorama.webp" alt="Озеро с возвышенности" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Озеро с возвышенности</figcaption></figure>
-<figure><a href="/izumrud-route/pines-on-the-bank.webp" aria-label="Открыть фото: Песчаный берег за соснами" style="--lake-pos:48% 49%;--lake-light:1.11;--lake-sat:0.96"><img src="/izumrud-route/pines-on-the-bank.webp" alt="Песчаный берег за соснами" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Песчаный берег за соснами</figcaption></figure>
-<figure><a href="/izumrud-route/pine-on-the-slope.webp" aria-label="Открыть фото: Сосна на песчаном склоне" style="--lake-pos:50% 56%;--lake-light:1.025;--lake-sat:0.91"><img src="/izumrud-route/pine-on-the-slope.webp" alt="Сосна на песчаном склоне" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Сосна на песчаном склоне</figcaption></figure>
-<figure><a href="/izumrud-route/between-the-pines.webp" aria-label="Открыть фото: Вид на озеро между деревьями" style="--lake-pos:50% 50%;--lake-light:1.045;--lake-sat:0.88"><img src="/izumrud-route/between-the-pines.webp" alt="Вид на озеро между деревьями" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Вид на озеро между деревьями</figcaption></figure>
-<figure><a href="/izumrud-route/path-by-the-water.webp" aria-label="Открыть фото: Тропа вдоль воды" style="--lake-pos:56% 68%;--lake-light:1.02;--lake-sat:0.8"><img src="/izumrud-route/path-by-the-water.webp" alt="Тропа вдоль воды" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Тропа вдоль воды</figcaption></figure>
-<figure><a href="/izumrud-route/green-water.webp" aria-label="Открыть фото: Вода у самого берега" style="--lake-pos:52% 50%;--lake-light:1.025;--lake-sat:0.86"><img src="/izumrud-route/green-water.webp" alt="Вода у самого берега" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Вода у самого берега</figcaption></figure>
-<figure><a href="/izumrud-route/evening-shore.webp" aria-label="Открыть фото: Берег в вечернем свете" style="--lake-pos:50% 62%;--lake-light:1.025;--lake-sat:0.95"><img src="/izumrud-route/evening-shore.webp" alt="Берег в вечернем свете" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Берег в вечернем свете</figcaption></figure>
-<figure><a href="/izumrud-route/sunset.webp" aria-label="Открыть фото: Закат над озером" style="--lake-pos:50% 62%;--lake-light:1.045;--lake-sat:0.91"><img src="/izumrud-route/sunset.webp" alt="Закат над озером" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Закат над озером</figcaption></figure>
+<svg class="photo-filter-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="lake-soft-lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.91" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.91" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.91" offset="0"/></feComponentTransfer></filter></defs></svg>
+<div class="gallery"><figure><a href="/izumrud-route/panorama.webp" aria-label="Открыть фото: Озеро с возвышенности" style="--lake-pos:46% 50%;--lake-light:1.01;--lake-sat:0.99;--lake-contrast:1.055"><img src="/izumrud-route/panorama.webp" alt="Озеро с возвышенности" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Озеро с возвышенности</figcaption></figure>
+<figure><a href="/izumrud-route/pines-on-the-bank.webp" aria-label="Открыть фото: Песчаный берег за соснами" style="--lake-pos:48% 49%;--lake-light:1.09;--lake-sat:1.07;--lake-contrast:1.035"><img src="/izumrud-route/pines-on-the-bank.webp" alt="Песчаный берег за соснами" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Песчаный берег за соснами</figcaption></figure>
+<figure><a href="/izumrud-route/pine-on-the-slope.webp" aria-label="Открыть фото: Сосна на песчаном склоне" style="--lake-pos:50% 56%;--lake-light:1.01;--lake-sat:1.01;--lake-contrast:1.065"><img src="/izumrud-route/pine-on-the-slope.webp" alt="Сосна на песчаном склоне" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Сосна на песчаном склоне</figcaption></figure>
+<figure><a href="/izumrud-route/between-the-pines.webp" aria-label="Открыть фото: Вид на озеро между деревьями" style="--lake-pos:50% 50%;--lake-light:1.035;--lake-sat:1;--lake-contrast:1.065"><img src="/izumrud-route/between-the-pines.webp" alt="Вид на озеро между деревьями" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Вид на озеро между деревьями</figcaption></figure>
+<figure><a href="/izumrud-route/path-by-the-water.webp" aria-label="Открыть фото: Тропа вдоль воды" style="--lake-pos:56% 68%;--lake-light:1.01;--lake-sat:0.91;--lake-contrast:1.03"><img src="/izumrud-route/path-by-the-water.webp" alt="Тропа вдоль воды" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Тропа вдоль воды</figcaption></figure>
+<figure><a href="/izumrud-route/green-water.webp" aria-label="Открыть фото: Вода у самого берега" style="--lake-pos:52% 50%;--lake-light:1.01;--lake-sat:0.94;--lake-contrast:1.045"><img src="/izumrud-route/green-water.webp" alt="Вода у самого берега" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Вода у самого берега</figcaption></figure>
+<figure><a href="/izumrud-route/evening-shore.webp" aria-label="Открыть фото: Берег в вечернем свете" style="--lake-pos:50% 62%;--lake-light:1.01;--lake-sat:1;--lake-contrast:1.05"><img src="/izumrud-route/evening-shore.webp" alt="Берег в вечернем свете" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Берег в вечернем свете</figcaption></figure>
+<figure><a href="/izumrud-route/sunset.webp" aria-label="Открыть фото: Закат над озером" style="--lake-pos:50% 62%;--lake-light:1.025;--lake-sat:1;--lake-contrast:1.05"><img src="/izumrud-route/sunset.webp" alt="Закат над озером" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Закат над озером</figcaption></figure>
 </div></section>
 <dialog class="lake-modal" aria-label="Фотографии Изумрудного"><figure><img alt=""><figcaption></figcaption></figure><button class="lake-prev" type="button" aria-label="Предыдущая фотография">‹</button><button class="lake-next" type="button" aria-label="Следующая фотография">›</button><button class="lake-close" type="button" aria-label="Закрыть фотографию">×</button></dialog>
-<section class="block" id="video" aria-labelledby="izumrudnoe-video-title"><h2 id="izumrudnoe-video-title">Фильм об Изумрудном</h2><div class="lake-film"><button type="button" class="lake-film-play"><img src="/izumrud-route/vertical-preview.jpg" alt="" width="504" height="896" loading="lazy" decoding="async"><span>▶ Смотреть фильм</span></button><video controls playsinline preload="none" hidden aria-label="Фильм об Изумрудном" data-src="/izumrud-route/izumrudnoe-film-vertical.mp4"></video><noscript><a href="/izumrud-route/izumrudnoe-film-vertical.mp4">Открыть фильм</a></noscript></div></section>
+<section class="block" id="video" aria-labelledby="izumrudnoe-video-title">
+<div class="lake-film-layout"><div class="lake-film-copy"><h2 id="izumrudnoe-video-title">Фильм об Изумрудном</h2><p>Сосновые тропы, вид на озеро с песчаного склона и кофе на воздухе.</p></div>
+<div class="lake-film"><video controls playsinline preload="none" poster="/izumrud-route/vertical-preview.jpg" width="504" height="896" aria-labelledby="izumrudnoe-video-title"><source src="/izumrud-route/izumrudnoe-film-vertical.mp4" type="video/mp4"><a href="/izumrud-route/izumrudnoe-film-vertical.mp4">Открыть фильм</a></video></div></div></section>
 <footer><nav class="actions" aria-label="Все маршруты"><a href="/#travel-routes">← Все маршруты</a></nav></footer>
 </main>
 <script>
-const filmPlay = document.querySelector('.lake-film-play');
-filmPlay.addEventListener('click', () => {
-  const film = document.querySelector('.lake-film video');
-  film.src = film.dataset.src;
-  film.hidden = false;
-  filmPlay.hidden = true;
-  film.focus();
-  film.play().catch(() => {});
-});
-
 const lakeModal = document.querySelector('.lake-modal');
 const lakeLinks = [...document.querySelectorAll('#photos .gallery a')];
 const lakePicture = lakeModal.querySelector('img');
