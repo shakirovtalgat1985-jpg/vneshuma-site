@@ -117,6 +117,22 @@
 .lake-film-dialog video{display:block;width:min(100%,360px,calc(max(160px,100vh - 106px)*.5625));width:min(100%,360px,calc(max(160px,100dvh - 106px)*.5625));height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto;border-radius:6px;background:#141612}
 body.lake-video-open{overflow:hidden}
 
+
+/* Акцент на плеере: покачивается только значок, текст остаётся неподвижным. */
+.lake-hero-play{gap:10px;min-height:54px;padding:5px 16px 5px 6px;border-color:#fffaf0;background:#f8f2e6;color:#242b21;font-size:clamp(12px,1.3vw,15px);font-weight:600;box-shadow:0 3px 16px #17201755}
+.lake-hero-play svg{display:block;flex:none;width:40px;height:40px;padding:8px;border-radius:50%;background:#3e5239;color:#fff;transform-origin:center}
+.lake-hero-play:hover{background:#fffaf0;color:#242b21}
+.lake-hero-play:hover svg{background:#2b3d27}
+.lake-hero-play:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #263025}
+@media (prefers-reduced-motion:no-preference){
+ .lake-hero-play svg{animation:lake-play-nudge 2s .6s ease-in-out 2}
+ @keyframes lake-play-nudge{
+  0%,65%,100%{transform:none}
+  12%,36%{transform:rotate(-8deg) scale(1.09)}
+  24%,48%{transform:rotate(8deg) scale(1.09)}
+ }
+}
+
 </style><link rel="stylesheet" href="/routes/route-guide.css"></head><body>
 <header><nav class="wrap top" aria-label="Навигация"><a class="brand" href="/">ВНЕ ШУМА</a><a href="/#travel-routes">← Все маршруты</a></nav></header>
 <main class="wrap">
