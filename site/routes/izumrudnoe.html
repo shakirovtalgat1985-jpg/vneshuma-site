@@ -102,10 +102,25 @@
  .lake-route li:not(:last-child)::after,.lake-route li:nth-child(3)::after,.lake-route li:nth-child(4)::after{content:none}
  .lake-route-label{gap:5px}.lake-route-num{flex-basis:20px;height:20px}
 }
+
+.lake-hero-image{position:relative}
+.lake-hero-play{position:absolute;z-index:1;left:clamp(12px,2.4vw,25px);bottom:clamp(12px,2.4vw,25px);display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 14px 8px 10px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:#262b22ed;color:#fff;text-decoration:none;font-size:clamp(11px,1.3vw,14px);line-height:1.2}
+.lake-hero-play:hover{background:#374432}
+.lake-hero-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lake-film-dialog{position:fixed;inset:0;width:min(100% - 24px,440px);max-width:none;max-height:calc(100% - 24px);margin:auto;padding:0;border:1px solid #53554a;border-radius:12px;background:#262920;color:#fff;overflow:auto}
+.lake-film-dialog::backdrop{background:rgba(15,18,14,.84)}
+.lake-film-dialog-inner{padding:10px 12px 12px}
+.lake-film-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 8px;border:0}
+.lake-film-dialog-head h2{margin:0;font-size:clamp(14px,3vw,19px)}
+.lake-film-dismiss{display:grid;place-items:center;flex:0 0 44px;height:44px;border:1px solid #73776a;border-radius:50%;background:#34382e;color:#fff;cursor:pointer}
+.lake-film-dismiss:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lake-film-dialog video{display:block;width:min(100%,360px,calc(max(160px,100vh - 106px)*.5625));width:min(100%,360px,calc(max(160px,100dvh - 106px)*.5625));height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto;border-radius:6px;background:#141612}
+body.lake-video-open{overflow:hidden}
+
 </style><link rel="stylesheet" href="/routes/route-guide.css"></head><body>
 <header><nav class="wrap top" aria-label="Навигация"><a class="brand" href="/">ВНЕ ШУМА</a><a href="/#travel-routes">← Все маршруты</a></nav></header>
 <main class="wrap">
-<section class="hero"><p class="metadata">ДВА ДНЯ · ОДНА НОЧЬ</p><div class="hero-heading"><h1>Изумрудное</h1><p class="hero-landmarks">Сосновый лес, песчаные склоны и озеро в Юдино</p></div><p>Первый день на Изумрудном проведите пешком. Гуляйте по сосновому лесу, выходите по тропам к видам на озеро и песчаные склоны бывшего карьера. Вечером остановитесь на площадке рядом с озером.</p><div class="lake-hero-image"><img src="/izumrud-route/between-the-pines.webp" alt="Изумрудное озеро и сосновый берег в Юдино" width="1312" height="1006" fetchpriority="high" decoding="async"></div></section>
+<section class="hero"><p class="metadata">ДВА ДНЯ · ОДНА НОЧЬ</p><div class="hero-heading"><h1>Изумрудное</h1><p class="hero-landmarks">Сосновый лес, песчаные склоны и озеро в Юдино</p></div><p>Первый день на Изумрудном проведите пешком. Гуляйте по сосновому лесу, выходите по тропам к видам на озеро и песчаные склоны бывшего карьера. Вечером остановитесь на площадке рядом с озером.</p><div class="lake-hero-image"><img src="/izumrud-route/between-the-pines.webp" alt="Изумрудное озеро и сосновый берег в Юдино" width="1312" height="1006" fetchpriority="high" decoding="async"><a class="lake-hero-play" href="/izumrud-route/izumrudnoe-film-vertical.mp4" aria-haspopup="dialog" aria-controls="lake-film-dialog" aria-label="Смотреть фильм об Изумрудном"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.4v13.2a.8.8 0 0 0 1.24.67l10.05-6.6a.8.8 0 0 0 0-1.34L9.24 4.73A.8.8 0 0 0 8 5.4Z"/></svg><span>Смотреть фильм</span></a></div></section>
 <section class="route-guide" id="route-guide" aria-labelledby="route-guide-title">
  <div class="route-guide-copy">
   <p class="route-guide-kicker">ПУТЕВОДИТЕЛЬ</p>
@@ -174,6 +189,11 @@
 <figure><a href="/izumrud-route/evening-shore.webp" aria-label="Открыть фото: Берег в вечернем свете" style="--lake-pos:50% 62%;--lake-light:1.01;--lake-sat:1;--lake-contrast:1.05"><img src="/izumrud-route/evening-shore.webp" alt="Берег в вечернем свете" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Берег в вечернем свете</figcaption></figure>
 <figure><a href="/izumrud-route/sunset.webp" aria-label="Открыть фото: Закат над озером" style="--lake-pos:50% 62%;--lake-light:1.025;--lake-sat:1;--lake-contrast:1.05"><img src="/izumrud-route/sunset.webp" alt="Закат над озером" loading="lazy" decoding="async" width="800" height="600"></a><figcaption>Закат над озером</figcaption></figure>
 </div></section>
+<dialog class="lake-film-dialog" id="lake-film-dialog" aria-labelledby="lake-film-dialog-title">
+<div class="lake-film-dialog-inner">
+  <header class="lake-film-dialog-head"><h2 id="lake-film-dialog-title">Фильм об Изумрудном</h2><button class="lake-film-dismiss" type="button" aria-label="Закрыть видео" autofocus><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>
+  <video controls playsinline preload="none" poster="/izumrud-route/vertical-preview.jpg" width="504" height="896" aria-labelledby="lake-film-dialog-title"><source src="/izumrud-route/izumrudnoe-film-vertical.mp4" type="video/mp4"><a href="/izumrud-route/izumrudnoe-film-vertical.mp4">Открыть фильм</a></video>
+</div></dialog>
 <dialog class="lake-modal" aria-label="Фотографии Изумрудного"><figure><img alt=""><figcaption></figcaption></figure><button class="lake-prev" type="button" aria-label="Предыдущая фотография">‹</button><button class="lake-next" type="button" aria-label="Следующая фотография">›</button><button class="lake-close" type="button" aria-label="Закрыть фотографию">×</button></dialog>
 <section class="block" id="video" aria-labelledby="izumrudnoe-video-title">
 <div class="lake-film-layout"><div class="lake-film-copy"><h2 id="izumrudnoe-video-title">Фильм об Изумрудном</h2><p>Сосновые тропы, вид на озеро с песчаного склона и кофе на воздухе.</p></div>
@@ -181,6 +201,26 @@
 <footer><nav class="actions" aria-label="Все маршруты"><a href="/#travel-routes">← Все маршруты</a></nav></footer>
 </main>
 <script>
+
+const lakeHeroPlay=document.querySelector('.lake-hero-play');
+const lakeFilmDialog=document.getElementById('lake-film-dialog');
+const lakeModalVideo=lakeFilmDialog.querySelector('video');
+const lakeInlineVideo=document.querySelector('#video video');
+lakeHeroPlay.addEventListener('click',event=>{
+ if(typeof lakeFilmDialog.showModal!=='function'||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+ try{lakeFilmDialog.showModal();}catch(e){return;}
+ event.preventDefault();
+ document.body.classList.add('lake-video-open');
+ lakeInlineVideo?.pause();
+ lakeModalVideo.play().catch(()=>{});
+});
+lakeFilmDialog.querySelector('.lake-film-dismiss').addEventListener('click',()=>lakeFilmDialog.close());
+lakeFilmDialog.addEventListener('click',event=>{if(event.target===lakeFilmDialog) lakeFilmDialog.close();});
+lakeFilmDialog.addEventListener('close',()=>{
+ lakeModalVideo.pause();
+ document.body.classList.remove('lake-video-open');
+ lakeHeroPlay.focus({preventScroll:true});
+});
 
 const lakeMap = document.getElementById('lake-road-map');
 const road = [[55.78803,49.12413],[55.789589,49.124405],[55.79195,49.131784],[55.795506,49.132939],[55.797639,49.109402],[55.802126,49.107181],[55.801537,49.103126],[55.79581,49.092782],[55.798741,49.075265],[55.805541,49.057039],[55.806191,49.053044],[55.805644,49.043757],[55.802243,49.026586],[55.803628,49.012314],[55.801869,48.975125],[55.800482,48.977009],[55.800273,48.974623],[55.800903,48.967135],[55.8027,48.960314],[55.801304,48.955323],[55.803585,48.942903],[55.80844,48.92914],[55.810148,48.913407],[55.812681,48.91291],[55.81472,48.910385],[55.815106,48.902904],[55.8145,48.894292],[55.816152,48.878995],[55.81545,48.873848],[55.816334,48.870532],[55.819458,48.874529],[55.819303,48.878186],[55.818336,48.878356],[55.81787,48.886787],[55.818285,48.907416],[55.82263,48.907693],[55.822975,48.911776],[55.824053,48.913049],[55.823694,48.920423]];
