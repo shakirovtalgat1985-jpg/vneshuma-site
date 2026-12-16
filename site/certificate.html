@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Целый день на Jimny за 4 990 ₽ | Вне шума</title>
-  <meta name="description" content="Дневная поездка на Suzuki Jimny из Казани. Черновик кампании «Вне шума».">
-  <meta property="og:title" content="Целый день на Jimny за 4 990 ₽ | Вне шума">
+  <title>Сбор на покупку автомобиля | Вне шума</title>
+  <meta name="description" content="Краудфандинг «Вне шума»: сбор на покупку автомобиля. Сертификат на день аренды за 4 990 ₽.">
+  <meta property="og:title" content="Сбор на покупку автомобиля | Вне шума">
   <meta property="og:image" content="https://vneshuma.ru/photos/hero-jimny-shore-web.webp">
   <link rel="icon" href="/favicon.ico">
   <style>
@@ -31,26 +31,47 @@
     .details article{border-top:1px solid var(--line);padding-top:13px}.details p{max-width:37ch}
     footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--quiet);font-size:.85rem}
     @media(max-width:700px){.grid,.details{grid-template-columns:1fr}.photo{aspect-ratio:16/10}.details{gap:10px}}
+
+    .countdown{background:#fff;color:#080808;border-bottom:1px solid var(--line);text-align:center;padding-block:clamp(20px,4.7vw,50px)}
+    .countdown h2{margin:0;font:inherit;font-size:clamp(.7rem,2.4vw,1rem);letter-spacing:.13em;text-transform:uppercase}
+    .countdown-digits{display:inline-grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(9px,3vw,34px);margin:8px auto 13px;font-variant-numeric:tabular-nums}
+    .countdown-unit{position:relative;display:grid;justify-items:center;min-width:0}
+    .countdown-unit:not(:last-child)::after{content:":";position:absolute;left:100%;width:clamp(9px,3vw,34px);top:0;font:600 clamp(28px,8.5vw,110px)/1 "Courier New",monospace;text-align:center}
+    .countdown-value{font:700 clamp(28px,8.5vw,110px)/1 "Courier New",monospace;letter-spacing:-.08em;padding-inline:.06em .12em}
+    .countdown-unit small{color:#262626;font-size:clamp(.62rem,2.6vw,.83rem)}
+    .countdown-note{margin:0;font-size:.75rem;color:#484848}
   </style>
 </head>
 <body>
   <header><div class="wrap"><a class="brand" href="/">вне шума</a><span class="tag">черновик · казань</span></div></header>
+  <section class="countdown" aria-labelledby="countdown-title" data-deadline="">
+    <div class="wrap">
+      <h2 id="countdown-title">До конца сбора</h2>
+      <div class="countdown-digits" role="timer" aria-live="off">
+        <span class="countdown-unit"><span class="countdown-value" data-part>30</span><small>дни</small></span>
+        <span class="countdown-unit"><span class="countdown-value" data-part>00</span><small>часы</small></span>
+        <span class="countdown-unit"><span class="countdown-value" data-part>00</span><small>минуты</small></span>
+        <span class="countdown-unit"><span class="countdown-value" data-part>00</span><small>секунды</small></span>
+      </div>
+      <p class="countdown-note">Предпросмотр. Месяц отсчитывается с запуска сбора.</p>
+    </div>
+  </section>
   <main class="wrap">
     <div class="intro">
-      <p class="tag">собираем на третий jimny</p>
-      <h1>Целый день на Jimny</h1>
-      <p class="lead">Возьмите Suzuki Jimny в Казани и проведите день с семьёй за городом.</p>
+      <p class="tag">краудфандинг · вне шума</p>
+      <h1>Сбор на покупку автомобиля</h1>
+      <p class="lead">Помогите купить ещё один автомобиль к сезону. За участие можно приобрести сертификат на день семейной поездки.</p>
     </div>
     <div class="grid">
       <picture>
         <source media="(max-width:640px)" srcset="/photos/hero-jimny-mobile-web.webp">
-        <img class="photo" src="/photos/hero-jimny-shore-web.webp" alt="Suzuki Jimny проекта «Вне шума» на берегу" fetchpriority="high">
+        <img class="photo" src="/photos/hero-jimny-shore-web.webp" alt="Автомобиль проекта «Вне шума» на берегу" fetchpriority="high">
       </picture>
       <aside class="payout" aria-label="Цель и вознаграждение">
         <div class="campaign">
-          <h2>Третий Jimny к сезону</h2>
+          <h2>Новый автомобиль к сезону</h2>
           <div class="track" aria-hidden="true"></div>
-          <p class="muted">Сбор ещё не начался · срок после запуска — 2 месяца.</p>
+          <p class="muted">Сбор ещё не начался · срок после запуска: месяц.</p>
         </div>
         <div class="offer">
           <p class="tag">сертификат на одну поездку</p>
@@ -68,5 +89,33 @@
     </section>
   </main>
   <footer><div class="wrap"><a href="/">вне шума</a> · <a href="/rental-terms.html">условия аренды</a></div></footer>
+<script>
+(() => {
+  const box = document.querySelector(".countdown");
+  const parts = box.querySelectorAll("[data-part]");
+  const note = box.querySelector(".countdown-note");
+  const deadline = Date.parse(box.dataset.deadline);
+  const demo = !Number.isFinite(deadline);
+  let endsAt = deadline;
+  if (demo) {
+    const key = "vneshuma-certificate-month-preview-v1";
+    endsAt = Date.now() + 30 * 86400000;
+    try {
+      const remembered = Number(sessionStorage.getItem(key));
+      if (remembered > Date.now()) endsAt = remembered;
+      else sessionStorage.setItem(key, String(endsAt));
+    } catch { /* The preview still works when storage is disabled. */ }
+  } else {
+    note.hidden = true;
+  }
+  function tick() {
+    const seconds = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+    const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+    parts.forEach((part, i) => { part.textContent = String(values[i]).padStart(2, "0"); });
+    if (seconds > 0) setTimeout(tick, Math.min(1000, (endsAt - Date.now()) % 1000 + 1));
+  }
+  tick();
+})();
+</script>
 </body>
 </html>
