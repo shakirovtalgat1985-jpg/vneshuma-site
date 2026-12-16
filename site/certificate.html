@@ -45,6 +45,16 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 .reactions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:.9rem}
 .comments{margin:10px auto 0;padding:0;list-style:none;font-size:.9rem}
 .comments li{border-top:1px solid #eee;padding:9px 12px;overflow-wrap:anywhere}
+.apply{font:inherit;font-weight:650;border:0;cursor:pointer}
+.request-dialog{position:relative;width:min(400px,calc(100% - 28px));color:#080808;border:1px solid #dedede;padding:24px;text-align:left;background:white}
+.request-dialog::backdrop{background:rgba(0,0,0,.42)}
+.request-dialog h2{margin:0 30px 13px 0;font-size:1.2rem}
+.request-close{position:absolute;right:9px;top:7px;min-width:36px;min-height:36px;font-size:1.5rem;border:0;background:white;cursor:pointer}
+.request-dialog fieldset{margin:0;padding:0;border:0;min-width:0}
+.request-dialog label{display:block;margin:10px 0}
+.request-dialog input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid #888;font:16px/1.3 system-ui,sans-serif}
+.request-note,.request-status{font-size:.83rem;margin:10px 0 0;color:#444}
+.request-dialog fieldset:disabled .apply{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -56,8 +66,8 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <p class="offer-summary">Заберите автомобиль в Казани утром, проведите день за городом и верните его вечером.</p>
 <p class="offer-reference">Для сравнения: <a href="/#rental-prices">летняя аренда на сутки</a> стоит 15 000 ₽ по базовому тарифу, сейчас 12 000 ₽ со скидкой.</p>
 <p class="offer-limit">Месяц на заявку. Количество поездок ограничено.</p>
-<a class="apply" href="https://t.me/Talgat_Shakirov?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%20%D0%BD%D0%B0%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%C2%AB%D0%92%D0%BD%D0%B5%20%D1%88%D1%83%D0%BC%D0%B0%C2%BB.%0A%D0%98%D0%BC%D1%8F%3A%20%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20">Оставить заявку</a>
-<p class="apply-note">Оставьте имя и телефон в Telegram. Оплачивать сейчас не нужно.</p>
+<button class="apply" type="button" id="open-request" aria-haspopup="dialog">Оставить заявку</button>
+<p class="apply-note">Оставьте имя и телефон. Оплачивать сейчас не нужно.</p>
 </section>
 <section class="countdown" data-deadline="" aria-label="Срок подачи заявок">
 <div role="timer" aria-label="Часы, минуты и секунды до конца текущего дня сбора">
@@ -87,6 +97,19 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <p id="no-comments">Комментарии пока не загружены.</p>
 <ul class="comments" id="comments-list" hidden></ul>
 </section>
+<dialog class="request-dialog" aria-labelledby="request-title">
+<button class="request-close" type="button" aria-label="Закрыть">×</button>
+<h2 id="request-title">Заявка на поездку</h2>
+<form id="certificate-request" method="post" action="/api/certificate-requests">
+<fieldset disabled>
+<label>Имя<input name="name" autocomplete="given-name" maxlength="60" required></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" required></label>
+<p class="request-note">Используем имя и телефон, чтобы ответить на заявку.</p>
+<button type="submit" class="apply">Отправить</button>
+</fieldset>
+<p class="request-status" role="status" aria-live="polite"></p>
+</form>
+</dialog>
 </main>
 <script>
 (() => {
@@ -157,6 +180,70 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
       document.getElementById("no-comments").hidden = true;
     }
   } catch { /* The Telegram application link does not depend on these totals. */ }
+})();
+</script>
+<script>
+(() => {
+  const button = document.getElementById("open-request");
+  const dialog = document.querySelector(".request-dialog");
+  const form = document.getElementById("certificate-request");
+  const fields = form.querySelector("fieldset");
+  const send = form.querySelector('button[type="submit"]');
+  const status = form.querySelector(".request-status");
+  let active = false;
+  let sending = false;
+  let sent = false;
+  let checking = false;
+  dialog.querySelector(".request-close").addEventListener("click", () => dialog.close());
+  button.addEventListener("click", async () => {
+    if (checking || sending || dialog.open) return;
+    if (sent) {
+      status.textContent = "Заявка уже отправлена. Мы свяжемся с вами.";
+      dialog.showModal();
+      return;
+    }
+    active = false;
+    checking = true;
+    fields.disabled = true;
+    status.textContent = "Проверяем, открыт ли приём заявок…";
+    dialog.showModal();
+    try {
+      const response = await fetch(form.action, {cache:"no-store", signal:AbortSignal.timeout(6000)});
+      active = response.ok && (await response.json()).accepting === true;
+    } catch { active = false; }
+    checking = false;
+    fields.disabled = !active;
+    status.textContent = active ? "" : "Приём заявок пока не открыт.";
+    if (active && dialog.open) form.elements.name.focus();
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!active || sending || sent) return;
+    const name = form.elements.name.value.trim().replace(/\s+/g," ");
+    const raw = form.elements.phone.value.trim();
+    const phone = raw.replace(/\D/g,"");
+    if (name.length < 2 || !/^\+?[\d ()-]{10,24}$/.test(raw) || !/^\d{10,15}$/.test(phone)) {
+      status.textContent = "Проверьте имя и телефон.";
+      return;
+    }
+    sending = true;
+    send.disabled = true;
+    status.textContent = "Отправляем заявку…";
+    try {
+      const response = await fetch(form.action,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name,phone: raw}),
+        signal:AbortSignal.timeout(12000)
+      });
+      if (!response.ok || (await response.json()).ok !== true) throw new Error();
+      form.reset();
+      sent = true;
+      fields.disabled = true;
+      status.textContent = "Заявка отправлена. Мы свяжемся с вами.";
+    } catch {
+      status.textContent = "Не удалось подтвердить отправку. Попробуйте ещё раз.";
+    } finally {sending = false; send.disabled = false;}
+  });
 })();
 </script>
 </body>
