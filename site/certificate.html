@@ -18,12 +18,14 @@ a:focus-visible{outline:2px solid;outline-offset:4px}
 main{width:100%;padding:clamp(20px,4vw,48px) 0 32px}
 .countdown{width:100%;max-width:1060px;margin-inline:auto;padding-inline:clamp(12px,3vw,30px)}
 h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-spacing:-.04em;margin:0 auto}
-.clock{--unit-gap:clamp(9px,3vw,34px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--unit-gap);margin:clamp(18px,3.8vw,40px) auto 0}
+.clock{--unit-gap:clamp(9px,3vw,34px);display:grid;grid-template-columns:minmax(0,3fr) repeat(2,minmax(0,2fr)) minmax(0,3fr);gap:var(--unit-gap);margin:clamp(18px,3.8vw,40px) auto 0}
 .unit{min-width:0;position:relative}
 .glyphs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(3px,.75vw,10px)}
+.triple .glyphs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .glyphs svg{width:100%;height:auto;display:block}
 .label{display:block;color:#444;margin-top:clamp(5px,1vw,12px);font:500 clamp(.63rem,1.3vw,.98rem)/1.2 monospace;letter-spacing:.03em}
 .pair-colon .glyphs::after{content:"";position:absolute;top:50%;left:calc(100% + var(--unit-gap)/2);width:clamp(3px,.68vw,9px);height:clamp(3px,.68vw,9px);background:#080808;box-shadow:0 clamp(8px,2vw,24px) 0 #080808;transform:translate(-50%,calc(0px - clamp(8px,2vw,24px)/2))}
+.pair-dot .glyphs::after{content:"";position:absolute;top:82%;left:calc(100% + var(--unit-gap)/2);width:clamp(3px,.68vw,9px);height:clamp(3px,.68vw,9px);background:#080808;transform:translate(-50%,-50%)}
 .countdown-note{margin:14px 0 0;font-size:.73rem;color:#555}
 .reading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .offer{margin:clamp(17px,4vw,43px) auto 0;padding-inline:16px}
@@ -38,9 +40,14 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <main>
 <section class="countdown" data-deadline="" aria-labelledby="countdown-title">
 <h1 id="countdown-title">Сбор на покупку автомобиля</h1>
-<div role="timer" aria-label="Дни, часы, минуты, секунды до конца сбора">
-<span class="reading">30:00:00:00</span>
-<div class="clock" aria-hidden="true"><div class="unit pair-colon"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-3" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">дни</span></div><div class="unit pair-colon"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">часы</span></div><div class="unit pair-colon"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">минуты</span></div><div class="unit"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">секунды</span></div></div>
+<div role="timer" aria-label="Часы, минуты и секунды до конца сбора">
+<span class="reading">720:00:00</span>
+<div class="clock" aria-hidden="true">
+  <div class="unit pair-colon triple"><span class="glyphs"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-7" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-2" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">часы</span></div>
+  <div class="unit pair-colon"><span class="glyphs"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">минуты</span></div>
+  <div class="unit pair-dot"><span class="glyphs"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">секунды</span></div>
+  <div class="unit triple"><span class="glyphs"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">мс</span></div>
+</div>
 </div>
 <p class="countdown-note">Предпросмотр. Месяц с запуска сбора.</p>
 </section>
@@ -69,13 +76,22 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
   } else {
     note.hidden = true;
   }
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function tick() {
-    const seconds = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-    const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
-    const display = values.map(value => String(value).padStart(2, "0"));
-    digits.forEach((digit, i) => { digit.setAttribute("href", "#digit-" + display.join("")[i]); });
-    reading.textContent = display.join(":");
-    if (seconds > 0) setTimeout(tick, Math.min(1000, (endsAt - Date.now()) % 1000 + 1));
+    const ms = Math.max(0, endsAt - Date.now());
+    const seconds = Math.floor(ms / 1000);
+    const values = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+    const whole = values.map((value, i) => String(value).padStart(i === 0 ? 3 : 2, "0")).join(":");
+    const display = whole.replaceAll(":", "") + String(ms % 1000).padStart(3, "0");
+    digits.forEach((digit, i) => {
+      const target = "#digit-" + display[i];
+      if (digit.getAttribute("href") !== target) digit.setAttribute("href", target);
+    });
+    if (reading.textContent !== whole) reading.textContent = whole;
+    if (ms > 0) {
+      if (reducedMotion.matches) setTimeout(tick, Math.min(ms, 250));
+      else requestAnimationFrame(tick);
+    }
   }
   tick();
 })();
