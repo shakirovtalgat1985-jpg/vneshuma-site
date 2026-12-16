@@ -1,98 +1,70 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Сбор на покупку автомобиля | Вне шума</title>
-  <meta name="description" content="Краудфандинг «Вне шума»: сбор на покупку автомобиля. Сертификат на день аренды за 4 990 ₽.">
-  <meta property="og:title" content="Сбор на покупку автомобиля | Вне шума">
-  <meta property="og:image" content="https://vneshuma.ru/photos/hero-jimny-shore-web.webp">
-  <link rel="icon" href="/favicon.ico">
-  <style>
-    :root{color-scheme:light;--bg:#fafaf7;--ink:#151914;--quiet:#4c564a;--line:#d5dbd1;--sage:#e6ebe1}*{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "IBM Plex Mono",ui-monospace,Consolas,monospace}
-    a{color:inherit;text-underline-offset:.24em}a:focus-visible{outline:2px solid;outline-offset:4px}
-    .wrap{width:min(100%,1120px);margin:auto;padding-inline:clamp(20px,5vw,48px)}
-    header{border-bottom:1px solid var(--line)}header .wrap{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .brand{letter-spacing:.18em;text-decoration:none}.tag{color:var(--quiet);font-size:.77rem;letter-spacing:.1em}
-    .intro{padding-block:clamp(25px,6vw,57px) 25px}
-    h1{font-size:clamp(2rem,6.1vw,4.2rem);line-height:1.04;font-weight:600;letter-spacing:-.07em;margin:.2em 0 .32em}
-    h2{font-size:1.15rem;line-height:1.3;margin:0 0 .5em}p{margin:0 0 .7em}.lead{color:var(--quiet);max-width:56ch}
-    .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,36px);align-items:start}
-    .photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-    .payout{min-width:0;border:1px solid var(--line);background:#fff}
-    .campaign,.offer{padding:clamp(15px,3vw,24px)}
-    .track{height:5px;border-radius:4px;background:var(--line);margin:14px 0 11px}
-    .muted{color:var(--quiet);font-size:.82rem}.offer{background:var(--sage);border-top:1px solid var(--line)}
-    .price{font-size:1.7rem;line-height:1.25;font-weight:600;margin:0 0 8px}
-    .pay{display:block;width:100%;margin:12px 0 7px;border:1px solid #6c7869;padding:12px;background:transparent;color:#364133;font:inherit;cursor:not-allowed}
-    .details{margin-block:clamp(24px,5vw,45px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .details article{border-top:1px solid var(--line);padding-top:13px}.details p{max-width:37ch}
-    footer{border-top:1px solid var(--line);padding-block:18px 26px;color:var(--quiet);font-size:.85rem}
-    @media(max-width:700px){.grid,.details{grid-template-columns:1fr}.photo{aspect-ratio:16/10}.details{gap:10px}}
-
-    .countdown{background:#fff;color:#080808;border-bottom:1px solid var(--line);text-align:center;padding-block:clamp(20px,4.7vw,50px)}
-    .countdown h2{margin:0;font:inherit;font-size:clamp(.7rem,2.4vw,1rem);letter-spacing:.13em;text-transform:uppercase}
-    .countdown-digits{display:inline-grid;grid-template-columns:repeat(4,1fr);column-gap:clamp(9px,3vw,34px);margin:8px auto 13px;font-variant-numeric:tabular-nums}
-    .countdown-unit{position:relative;display:grid;justify-items:center;min-width:0}
-    .countdown-unit:not(:last-child)::after{content:":";position:absolute;left:100%;width:clamp(9px,3vw,34px);top:0;font:600 clamp(28px,8.5vw,110px)/1 "Courier New",monospace;text-align:center}
-    .countdown-value{font:700 clamp(28px,8.5vw,110px)/1 "Courier New",monospace;letter-spacing:-.08em;padding-inline:.06em .12em}
-    .countdown-unit small{color:#262626;font-size:clamp(.62rem,2.6vw,.83rem)}
-    .countdown-note{margin:0;font-size:.75rem;color:#484848}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Сбор на покупку автомобиля | Вне шума</title>
+<meta name="description" content="Краудфандинг «Вне шума»: сбор на покупку автомобиля.">
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#080808;background:#fff;text-align:center;font:15px/1.5 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:2px solid;outline-offset:4px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.brand{font-family:monospace;font-size:.81rem;letter-spacing:.25em;text-decoration:none}
+.bar{margin:0;line-height:1;padding:clamp(16px,3vw,26px) 12px;position:absolute;inset:0 0 auto}
+main{width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:56px 0 24px}
+.countdown{width:100%;padding-inline:clamp(12px,2.2vw,40px)}
+h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-spacing:-.04em;margin:0 auto}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(17px,3.8vw,82px);margin:clamp(14px,4.2vw,56px) auto 0}
+.unit{min-width:0;position:relative}
+.glyphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(4px,.9vw,17px)}
+.glyphs svg{width:100%;height:auto;display:block}
+.label{display:block;color:#444;margin-top:clamp(5px,1vw,12px);font:500 clamp(.68rem,1.3vw,1.06rem)/1.2 monospace;letter-spacing:.08em}
+.pair-colon::after{content:"";position:absolute;top:calc((100% - 1.65rem)*.5);left:calc(100% + clamp(17px,3.8vw,82px)/2);width:clamp(4px,.82vw,15px);height:clamp(4px,.82vw,15px);background:#080808;box-shadow:0 clamp(12px,2.2vw,32px) 0 #080808;transform:translate(-50%,calc(0px - clamp(12px,2.2vw,32px)/2))}
+.countdown-note{margin:14px 0 0;font-size:.73rem;color:#555}
+.reading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.offer{margin:clamp(17px,4vw,43px) auto 0;padding-inline:16px}
+.offer p{margin:4px 0}
+.price{font-weight:700}
+.pay{font:inherit;margin:7px auto 0;padding:8px 18px;border:1px solid #bbb;background:#fff;color:#555}
+@media(max-width:620px){
+ .clock{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3.2vw,18px) clamp(17px,5vw,36px);max-width:510px}
+ .pair-colon:nth-child(2)::after{display:none}
+ .pair-colon::after{left:calc(100% + clamp(17px,5vw,36px)/2)}
+ .glyphs{gap:5px}
+ .clock{margin-top:16px}
+ .bar{padding-block:14px}
+ main{padding-block:40px 16px}
+}
+@media(max-height:700px) and (max-width:620px){.clock{width:min(100%,356px)}.countdown-note{margin-top:8px}.offer{margin-top:12px}}
+@media(max-height:530px) and (min-width:621px){.clock{width:min(100%,890px)}}
+</style>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="/">вне шума</a><span class="tag">черновик · казань</span></div></header>
-  <section class="countdown" aria-labelledby="countdown-title" data-deadline="">
-    <div class="wrap">
-      <h2 id="countdown-title">До конца сбора</h2>
-      <div class="countdown-digits" role="timer" aria-live="off">
-        <span class="countdown-unit"><span class="countdown-value" data-part>30</span><small>дни</small></span>
-        <span class="countdown-unit"><span class="countdown-value" data-part>00</span><small>часы</small></span>
-        <span class="countdown-unit"><span class="countdown-value" data-part>00</span><small>минуты</small></span>
-        <span class="countdown-unit"><span class="countdown-value" data-part>00</span><small>секунды</small></span>
-      </div>
-      <p class="countdown-note">Предпросмотр. Месяц отсчитывается с запуска сбора.</p>
-    </div>
-  </section>
-  <main class="wrap">
-    <div class="intro">
-      <p class="tag">краудфандинг · вне шума</p>
-      <h1>Сбор на покупку автомобиля</h1>
-      <p class="lead">Помогите купить ещё один автомобиль к сезону. За участие можно приобрести сертификат на день семейной поездки.</p>
-    </div>
-    <div class="grid">
-      <picture>
-        <source media="(max-width:640px)" srcset="/photos/hero-jimny-mobile-web.webp">
-        <img class="photo" src="/photos/hero-jimny-shore-web.webp" alt="Автомобиль проекта «Вне шума» на берегу" fetchpriority="high">
-      </picture>
-      <aside class="payout" aria-label="Цель и вознаграждение">
-        <div class="campaign">
-          <h2>Новый автомобиль к сезону</h2>
-          <div class="track" aria-hidden="true"></div>
-          <p class="muted">Сбор ещё не начался · срок после запуска: месяц.</p>
-        </div>
-        <div class="offer">
-          <p class="tag">сертификат на одну поездку</p>
-          <p class="price">4 990 ₽</p>
-          <p>Один день аренды. Выдача в Казани.</p>
-          <button type="button" class="pay" disabled>Оплатить по СБП</button>
-          <p class="muted">Оплата пока не открыта.</p>
-        </div>
-      </aside>
-    </div>
-    <section class="details" aria-label="Как воспользоваться сертификатом">
-      <article><h2>01 · Сертификат</h2><p>После оплаты получите сертификат и чек.</p></article>
-      <article><h2>02 · Дата</h2><p>Выберите свободный день в тёплый сезон.</p></article>
-      <article><h2>03 · Поездка</h2><p>Заберите машину в Казани и верните вечером. Время согласуем заранее.</p></article>
-    </section>
-  </main>
-  <footer><div class="wrap"><a href="/">вне шума</a> · <a href="/rental-terms.html">условия аренды</a></div></footer>
+<svg class="defs" aria-hidden="true" focusable="false"><defs><g id="digit-0"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#080808"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#080808"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#f2f2f2"/></g><g id="digit-1"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#f2f2f2"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#f2f2f2"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#f2f2f2"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#f2f2f2"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#f2f2f2"/></g><g id="digit-2"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#f2f2f2"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#080808"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#f2f2f2"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g><g id="digit-3"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#f2f2f2"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#f2f2f2"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g><g id="digit-4"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#f2f2f2"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#f2f2f2"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#f2f2f2"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#080808"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g><g id="digit-5"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#f2f2f2"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#f2f2f2"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#080808"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g><g id="digit-6"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#f2f2f2"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#080808"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#080808"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g><g id="digit-7"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#f2f2f2"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#f2f2f2"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#f2f2f2"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#f2f2f2"/></g><g id="digit-8"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#080808"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#080808"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g><g id="digit-9"><polygon points="7,3 66,3 73,10 66,17 14,17 7,10" fill="#080808"/><polygon points="68,20 75,13 80,20 80,62 73,70 68,63" fill="#080808"/><polygon points="68,80 73,73 80,81 80,123 75,130 68,123" fill="#080808"/><polygon points="14,125 66,125 73,132 66,139 7,139 7,132" fill="#080808"/><polygon points="0,81 7,73 12,80 12,123 5,130 0,123" fill="#f2f2f2"/><polygon points="0,20 5,13 12,20 12,63 7,70 0,62" fill="#080808"/><polygon points="13,65 66,65 73,72 66,79 13,79 7,72" fill="#080808"/></g></defs></svg>
+<header class="bar"><a class="brand" href="/">вне шума</a></header>
+<main>
+<section class="countdown" data-deadline="" aria-labelledby="countdown-title">
+<h1 id="countdown-title">Сбор на покупку автомобиля</h1>
+<div role="timer" aria-label="Дни, часы, минуты, секунды до конца сбора">
+<span class="reading">30:00:00:00</span>
+<div class="clock" aria-hidden="true"><div class="unit pair-colon"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-3" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">дни</span></div><div class="unit pair-colon"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">часы</span></div><div class="unit pair-colon"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">минуты</span></div><div class="unit"><span class="glyphs" aria-hidden="true"><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg><svg viewBox="0 0 80 142" focusable="false"><use href="#digit-0" data-digit></use></svg></span><span class="label">секунды</span></div></div>
+</div>
+<p class="countdown-note">Предпросмотр. Месяц с запуска сбора.</p>
+</section>
+<section class="offer" aria-label="Сертификат">
+<p>Однодневная поездка из Казани · <strong class="price">4 990 ₽</strong></p>
+<button class="pay" type="button" disabled>СБП пока недоступна</button>
+</section>
+</main>
 <script>
 (() => {
   const box = document.querySelector(".countdown");
-  const parts = box.querySelectorAll("[data-part]");
+  const digits = box.querySelectorAll("[data-digit]");
+  const reading = box.querySelector(".reading");
   const note = box.querySelector(".countdown-note");
   const deadline = Date.parse(box.dataset.deadline);
   const demo = !Number.isFinite(deadline);
@@ -111,7 +83,9 @@
   function tick() {
     const seconds = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
     const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
-    parts.forEach((part, i) => { part.textContent = String(values[i]).padStart(2, "0"); });
+    const display = values.map(value => String(value).padStart(2, "0"));
+    digits.forEach((digit, i) => { digit.setAttribute("href", "#digit-" + display.join("")[i]); });
+    reading.textContent = display.join(":");
     if (seconds > 0) setTimeout(tick, Math.min(1000, (endsAt - Date.now()) % 1000 + 1));
   }
   tick();
