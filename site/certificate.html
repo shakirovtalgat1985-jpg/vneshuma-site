@@ -32,6 +32,14 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 .price{font-weight:700}
 .apply{display:inline-block;margin:10px auto 0;padding:11px 20px;background:#080808;color:#fff;text-decoration:none;font-weight:650}
 .offer .apply-note{margin-top:8px;color:#555;font-size:.81rem}
+.campaign-progress,.community{width:min(calc(100% - 24px),560px);margin:28px auto 0;border-top:1px solid #dedede;padding:17px 0 0}
+.campaign-progress h2,.community h2{margin:0 0 7px;font-size:1rem}
+.campaign-progress p,.community p{margin:4px 0}
+.pledged strong{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
+.money-in,.supporters,.community p{font-size:.84rem;color:#555}
+.reactions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:.9rem}
+.comments{margin:10px auto 0;padding:0;list-style:none;font-size:.9rem}
+.comments li{border-top:1px solid #eee;padding:9px 12px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -51,10 +59,26 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <p class="countdown-note">Сбор длится месяц · <span class="day-progress">День 1 из 30</span></p>
 <p class="countdown-note preview-note">Предпросмотр</p>
 </section>
+<section class="campaign-progress" aria-labelledby="progress-title">
+<h2 id="progress-title">Прогресс сбора</h2>
+<p class="pledged"><strong id="pledged-amount">—</strong> по заявкам</p>
+<p class="money-in">Оплачено: <strong id="paid-amount">—</strong></p>
+<p class="supporters">Заявок: <strong id="supporter-count">—</strong> · по 5 000 ₽ за поездку</p>
+</section>
 <section class="offer" aria-label="Сертификат">
-<p>Однодневная поездка из Казани · <strong class="price">4 990 ₽</strong></p>
+<p>Однодневная поездка из Казани · <strong class="price">5 000 ₽</strong></p>
 <a class="apply" href="https://t.me/Talgat_Shakirov?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D1%83%20%D0%BD%D0%B0%20%D1%81%D0%B5%D1%80%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%20%C2%AB%D0%92%D0%BD%D0%B5%20%D1%88%D1%83%D0%BC%D0%B0%C2%BB.%0A%D0%98%D0%BC%D1%8F%3A%20%0A%D0%A2%D0%B5%D0%BB%D0%B5%D1%84%D0%BE%D0%BD%3A%20">Оставить заявку</a>
 <p class="apply-note">Укажите имя и телефон в Telegram. Оплата не нужна, цену подтвердим лично.</p>
+</section>
+<section class="community" aria-labelledby="community-title">
+<h2 id="community-title">Сообщество</h2>
+<div class="reactions">
+<a href="https://t.me/Talgat_Shakirov?text=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D1%8E%20%D1%81%D0%B1%D0%BE%D1%80%20%C2%AB%D0%92%D0%BD%D0%B5%20%D1%88%D1%83%D0%BC%D0%B0%C2%BB!%20%E2%99%A5">♥ Поддержать · <span id="like-count">—</span></a>
+<a href="https://t.me/Talgat_Shakirov?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%20%D0%BA%20%D1%81%D0%B1%D0%BE%D1%80%D1%83%20%C2%AB%D0%92%D0%BD%D0%B5%20%D1%88%D1%83%D0%BC%D0%B0%C2%BB%3A%0A">Оставить комментарий</a>
+</div>
+<p>Реакции и комментарии отправляются в Telegram.</p>
+<p id="no-comments">Комментарии пока не загружены.</p>
+<ul class="comments" id="comments-list" hidden></ul>
 </section>
 </main>
 <script>
@@ -98,6 +122,34 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
     if (ms > 0) setTimeout(tick, ms % 1000 || 1000);
   }
   tick();
+})();
+</script>
+<script>
+(async () => {
+  const format = new Intl.NumberFormat("ru-RU");
+  const count = value => Number.isSafeInteger(value) && value >= 0 && value <= 1000000000;
+  try {
+    const response = await fetch("./certificate-progress.json", {cache: "no-store"});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (![data.supporters, data.likes, data.paidRubles].every(count) || data.supporters > 1000000) return;
+    document.getElementById("pledged-amount").textContent = format.format(data.supporters * 5000) + " ₽";
+    document.getElementById("paid-amount").textContent = format.format(data.paidRubles) + " ₽";
+    document.getElementById("supporter-count").textContent = format.format(data.supporters);
+    document.getElementById("like-count").textContent = format.format(data.likes);
+    const list = document.getElementById("comments-list");
+    for (const comment of (Array.isArray(data.comments) ? data.comments : []).slice(0, 20)) {
+      if (typeof comment !== "string" || !comment.trim() || comment.length > 700) continue;
+      const item = document.createElement("li");
+      item.textContent = comment;
+      list.append(item);
+    }
+    document.getElementById("no-comments").textContent = "Пока нет опубликованных комментариев.";
+    if (list.childElementCount > 0) {
+      list.hidden = false;
+      document.getElementById("no-comments").hidden = true;
+    }
+  } catch { /* The Telegram application link does not depend on these totals. */ }
 })();
 </script>
 </body>
