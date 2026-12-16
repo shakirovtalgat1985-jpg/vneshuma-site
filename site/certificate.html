@@ -13,11 +13,11 @@ body{margin:0;color:#080808;background:#fff;text-align:center;font:15px/1.5 syst
 a{color:inherit;text-underline-offset:.2em}
 a:focus-visible{outline:2px solid;outline-offset:4px}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
-.brand{font-family:monospace;font-size:.81rem;letter-spacing:.25em;text-decoration:none}
+.brand{font-size:.83rem;color:#555;text-decoration:none}
 .bar{margin:0;line-height:1;padding:clamp(16px,3vw,26px) 12px}
 main{width:100%;padding:clamp(20px,4vw,48px) 0 32px}
 .countdown{width:100%;max-width:1060px;margin-inline:auto;padding-inline:clamp(12px,3vw,30px)}
-h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-spacing:-.04em;margin:0 auto}
+h1{font-size:clamp(1.65rem,6.1vw,3.8rem);line-height:1.1;font-weight:700;letter-spacing:-.045em;margin:0 auto}
 .clock{--unit-gap:clamp(9px,3vw,34px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--unit-gap);max-width:500px;margin:0 auto}
 .unit{min-width:0;position:relative}
 .glyphs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(3px,.75vw,10px)}
@@ -30,12 +30,16 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 .offer{margin:0 auto;padding-inline:16px;max-width:680px}
 .offer p{margin:4px auto}
 .offer-price{white-space:nowrap}
-.offer .offer-support{margin-top:8px;color:#444}
+.offer .offer-support{margin-top:10px;color:#444}
+.offer-support span{display:block}
+.offer .apply{margin-top:16px;border-radius:4px}
 .countdown{margin-top:clamp(22px,4vw,36px)}
 .price{font-weight:700}
 .apply{display:inline-block;margin:10px auto 0;padding:11px 20px;background:#080808;color:#fff;text-decoration:none;font-weight:650}
 .campaign-progress,.community{width:min(calc(100% - 24px),560px);margin:28px auto 0;border-top:1px solid #dedede;padding:17px 0 0}
-.campaign-progress h2,.community h2{margin:0 0 7px;font-size:1rem}
+.campaign-progress h2{margin:0 0 7px;font-size:1rem}
+.community summary{width:fit-content;margin:0 auto;cursor:pointer;font-weight:650}
+.community[open] .reactions{margin-top:12px}
 .campaign-progress p,.community p{margin:4px 0}
 .pledged strong{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
 .money-in,.supporters,.community p{font-size:.84rem;color:#555}
@@ -59,8 +63,8 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <header class="bar"><a class="brand" href="/">Краудфандинг «Вне шума»</a></header>
 <main>
 <section class="offer" aria-labelledby="offer-title">
-<h1 id="offer-title">Дневное путешествие за <span class="offer-price">5 000 ₽</span></h1>
-<p class="offer-support">Поддержите проект</p>
+<h1 id="offer-title">Путешествие за <span class="offer-price">5 000 ₽</span></h1>
+<p class="offer-support">Поддержите наш проект.<span>Собираем на новый автомобиль.</span></p>
 <button class="apply" type="button" id="open-request" aria-haspopup="dialog">Оставить заявку</button>
 </section>
 <section class="countdown" data-deadline="" aria-label="Срок подачи заявок">
@@ -76,13 +80,13 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <p class="countdown-note preview-note">Предпросмотр</p>
 </section>
 <section class="campaign-progress" aria-labelledby="progress-title">
-<h2 id="progress-title">Сбор на покупку автомобиля</h2>
+<h2 id="progress-title">Ход сбора</h2>
 <p class="pledged"><strong id="pledged-amount">—</strong> по заявкам</p>
 <p class="money-in">Оплачено: <strong id="paid-amount">—</strong></p>
 <p class="supporters">Заявок: <strong id="supporter-count">—</strong></p>
 </section>
-<section class="community" aria-labelledby="community-title">
-<h2 id="community-title">Сообщество</h2>
+<details class="community">
+<summary>Реакции и комментарии</summary>
 <div class="reactions">
 <a href="https://t.me/Talgat_Shakirov?text=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D1%8E%20%D1%81%D0%B1%D0%BE%D1%80%20%C2%AB%D0%92%D0%BD%D0%B5%20%D1%88%D1%83%D0%BC%D0%B0%C2%BB!%20%E2%99%A5">♥ Поддержать · <span id="like-count">—</span></a>
 <a href="https://t.me/Talgat_Shakirov?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9%20%D0%BA%20%D1%81%D0%B1%D0%BE%D1%80%D1%83%20%C2%AB%D0%92%D0%BD%D0%B5%20%D1%88%D1%83%D0%BC%D0%B0%C2%BB%3A%0A">Оставить комментарий</a>
@@ -90,7 +94,7 @@ h1{font-size:clamp(1.2rem,4vw,2.9rem);line-height:1.13;font-weight:650;letter-sp
 <p>Реакции и комментарии отправляются в Telegram.</p>
 <p id="no-comments">Комментарии пока не загружены.</p>
 <ul class="comments" id="comments-list" hidden></ul>
-</section>
+</details>
 <dialog class="request-dialog" aria-labelledby="request-title">
 <button class="request-close" type="button" aria-label="Закрыть">×</button>
 <h2 id="request-title">Заявка на поездку</h2>
