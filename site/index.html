@@ -669,8 +669,11 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 </style>
 
 <style id="route-showcase-style">
-#travel-routes{padding-block:26px 48px}
-#travel-routes .routes-heading{margin-bottom:20px}
+main #fleet{padding-block-end:6px}
+#travel-routes{padding-block:10px 48px}
+#travel-routes .routes-heading{margin-bottom:14px}
+#travel-routes .routes-heading h2{margin-block:0 4px;line-height:1.15}
+#travel-routes .routes-heading>p:last-child{margin:0;line-height:1.5}
 .route-showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .route-tile{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:3/2;min-height:220px;overflow:hidden;background:#32352d;color:#fff;text-align:center;border-radius:10px;scroll-margin-top:24px}
 .route-tile img,.route-tile::after{position:absolute;inset:0;width:100%;height:100%}
@@ -805,11 +808,11 @@ main section:has(> .info-disclosure), main section:has(> .routes-disclosure), ma
 <p id="fleet-feedback" role="status" aria-live="polite"></p>
 <div id="fleet-cards" class="fleet-cards"><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-360.webp" alt="Автомобиль цвета хаки с закрытой палаткой" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-beige-v9.webp" alt="Автомобиль · бежевый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-grey-v3.webp" alt="Автомобиль · серый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article></div>
 <div id="fleet-calendar" hidden><div class="fleet-calendar-nav"><button type="button" id="fleet-prev" aria-label="Предыдущий месяц">←</button><h3 id="fleet-month"></h3><button type="button" id="fleet-next" aria-label="Следующий месяц">→</button></div><p class="fleet-legend"><span><i class="free"></i>свободен</span><span><i class="busy"></i>занят</span><span><i class="unknown"></i>уточнить</span></p><p class="fleet-hint">Нажмите день получения, затем день возврата в строке хаки. На телефоне листайте сетку вбок →</p><div class="fleet-scroll" tabindex="0" aria-label="Календарь автомобилей, горизонтальная прокрутка"><table id="fleet-grid"></table></div></div>
-<p class="fleet-note">Изображения автомобилей — визуализации цветов. Доступность подтверждаем при ответе на заявку; выбранные даты ещё не закрепляют автомобиль.</p><noscript><p>Для выбора дат включите JavaScript или напишите нам. Бежевый и серый недоступны. Хаки занят 10–13 декабря 2026 и 6–8 января 2027.</p></noscript>
+<noscript><p>Для выбора дат включите JavaScript или напишите нам. Бежевый и серый недоступны. Хаки занят 10–13 декабря 2026 и 6–8 января 2027.</p></noscript>
 </section>
 
 <section class="wrap launch-routes" id="travel-routes" aria-labelledby="travel-routes-title">
-<div class="routes-heading"><p class="routes-kicker">ВНЕ ШУМА · ИЗ КАЗАНИ</p><h2 id="travel-routes-title">Наши маршруты</h2><p>Самостоятельные поездки на автомобиле с палаткой на крыше.</p></div>
+<div class="routes-heading"><h2 id="travel-routes-title">Наши маршруты</h2><p>Самостоятельные поездки на автомобиле с палаткой на крыше.</p></div>
 <div class="route-showcase">
   <article class="route-tile" id="shuran" aria-labelledby="shuran-title">
     <img src="/photos/shuran-cover-kama-clear.webp" width="1483" height="1061" alt="Церковь над высоким берегом Камы в Шуране" loading="lazy" decoding="async">
