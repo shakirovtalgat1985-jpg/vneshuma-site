@@ -1,0 +1,9 @@
+{
+  "skills": [
+    {"name":"ui-ux-pro-max","archive":"ui","repo":"nextlevelbuilder/ui-ux-pro-max-skill","commit":"babcba7506f82f64221d38b2899698dcd046bced","prefix":".claude/skills/ui-ux-pro-max","sha256":"e395a1377174ffd6e2aa00a63e7e16df6afe6fcb32c2210bbac2b60117e4e0fd"},
+    {"name":"playwright","archive":"pw","repo":"openai/skills","commit":"49f948faa9258a0c61caceaf225e179651397431","prefix":"skills/.curated/playwright","sha256":"0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"},
+    {"name":"design-taste-frontend","archive":"taste","repo":"Leonxlnx/taste-skill","commit":"bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb","prefix":"skills/taste-skill","sha256":"eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78"},
+    {"name":"impeccable","archive":"imp","repo":"pbakaus/impeccable","commit":"e27f603ee6259fd7a7bc1429b9006a1bb3f16bca","prefix":".agents/skills/impeccable","sha256":"13a9adb502237d409e1341df034d020df6206bd44f6879d80b4ded48d751d20b"},
+    {"name":"img2threejs","archive":"img","repo":"img2threejs/img2threejs","commit":"6717911d843785cbd9c7f5dadc2f1730c4fc4830","prefix":"","sha256":"b9891e52011b491d9f86833bb819270178d8321586be26652f8829cf9a877a43","allow_roots":["SKILL.md","README.md","LICENSE","CHANGELOG.md","forge","grimoire","docs","runtime","assets","package.json","scripts","bin","skills","integrations"]}
+  ]
+}
