@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="image" href="/photos/vneshuma-logo-white-v1.webp" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-mobile-web.webp" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-shore-web.webp" media="(min-width: 641px)" fetchpriority="high">
-<script defer src="/fleet-v18.js"></script>
+<script defer src="/fleet-v19.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -768,7 +769,7 @@ html:has(#hero-video[open]){overflow:hidden}
 <!-- HERO: полноэкранное слайд-шоу, без подписей -->
 <div class="hero-slideshow" id="heroSlides">
   <div class="hero-slide active"><picture><source media="(max-width: 640px)" srcset="/photos/hero-jimny-mobile-web.webp"><img src="photos/hero-jimny-shore-web.webp" fetchpriority="high" loading="eager" alt="Автомобиль на берегу на закате"></picture></div>
-  <a href="#" class="brand hero-brand" aria-label="Вне шума — главная"><svg class="hero-logo-texture" xmlns="http://www.w3.org/2000/svg" width="221" height="157" viewBox="99 59 646 377" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><filter id="hero-mark-white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.2126 -.7152 -.0722 0 1"/><feComponentTransfer><feFuncA type="linear" slope="1.012" intercept="-0.012"/></feComponentTransfer></filter></defs><image href="/photos/vneshuma-logo-fast.png" width="840" height="560" filter="url(#hero-mark-white)"/></svg><span class="hero-logo-wordmark" aria-hidden="true">ВНЕ ШУМА</span></a>
+  <a href="#" class="brand hero-brand" aria-label="Вне шума — главная"><img class="hero-logo-texture" src="/photos/vneshuma-logo-white-v1.webp" width="221" height="157" alt="" aria-hidden="true" loading="eager" fetchpriority="high"><span class="hero-logo-wordmark" aria-hidden="true">ВНЕ ШУМА</span></a>
   <a class="hero-discount" id="hero-discount" href="#rental-prices" aria-label="Скидка 20% на аренду автомобиля — посмотреть цены"><strong>−20%</strong><span>на аренду авто</span><small>смотреть цены ↗</small></a>
   <a id="hero-video-open" class="hero-video-open" href="#video-journal" aria-haspopup="dialog"><span aria-hidden="true">▷</span> Видео вне шума</a>
   <div class="hero-dots" id="heroDots"></div>
@@ -822,6 +823,9 @@ html:has(#hero-video[open]){overflow:hidden}
     <a class="photo-strip-frame" href="photos/strip/own-20261026-13_12_04-horizontal.jpg" aria-label="Открыть фото 36"><img data-preview-src="/photos/strip/previews-v1/own-20261026-13_12_04-horizontal.webp" alt="" decoding="async" loading="lazy" width="1536" height="1024"></a>
     
     <a class="photo-strip-frame" href="photos/strip/flower-tea-174701.jpg" aria-label="Открыть фото 37: Чай с цветами в походном чайнике"><img data-preview-src="/photos/strip/previews-v1/flower-tea-174701.webp" alt="Чай с цветами в походном чайнике" decoding="async" loading="lazy" width="1600" height="900"></a>
+    <a class="photo-strip-frame" href="photos/strip/jimny-winter-pines-20261218.webp" aria-label="Открыть фото 38: Зелёный Jimny под заснеженными соснами"><img data-preview-src="/photos/strip/previews-v1/jimny-winter-pines-20261218.webp" alt="Зелёный Jimny под заснеженными соснами" decoding="async" loading="lazy" width="560" height="420"></a>
+    <a class="photo-strip-frame" href="photos/strip/jimny-winter-front-20261218.webp" aria-label="Открыть фото 39: Зелёный Jimny на снегу, вид спереди"><img data-preview-src="/photos/strip/previews-v1/jimny-winter-front-20261218.webp" alt="Зелёный Jimny на снегу, вид спереди" decoding="async" loading="lazy" width="560" height="420"></a>
+    <a class="photo-strip-frame" href="photos/strip/jimny-winter-rear-20261218.webp" aria-label="Открыть фото 40: Зелёный Jimny в зимнем лесу, вид сзади"><img data-preview-src="/photos/strip/previews-v1/jimny-winter-rear-20261218.webp" alt="Зелёный Jimny в зимнем лесу, вид сзади" decoding="async" loading="lazy" width="560" height="420"></a>
   </div>
 </div>
 <dialog class="strip-photo-dialog" id="stripPhotoDialog" aria-label="Просмотр фотографии">
@@ -843,11 +847,11 @@ html:has(#hero-video[open]){overflow:hidden}
 
 <main><section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
 <h1 id="fleet-title">Аренда внедорожника с палаткой на крыше в Казани</h1>
-<p style="margin:0 0 12px">Выберите автомобиль и даты</p>
 <div class="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-controls="fleet-cards" aria-pressed="true">Автомобили</button><button type="button" data-fleet-view="calendar" aria-controls="fleet-calendar" aria-pressed="false">Календарь</button></div></div>
 <p id="fleet-feedback" role="status" aria-live="polite"></p>
 <div id="fleet-cards" class="fleet-cards"><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-360.webp" alt="Автомобиль цвета хаки с закрытой палаткой" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-beige-v13.webp" alt="Автомобиль · бежевый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-grey-v3.webp" alt="Автомобиль · серый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article></div>
 <div id="fleet-calendar" hidden><div class="fleet-calendar-nav"><button type="button" id="fleet-prev" aria-label="Предыдущий месяц">←</button><h3 id="fleet-month"></h3><button type="button" id="fleet-next" aria-label="Следующий месяц">→</button></div><p class="fleet-legend"><span><i class="free"></i>свободен</span><span><i class="busy"></i>занят</span><span><i class="unknown"></i>уточнить</span></p><p class="fleet-hint">Нажмите день получения, затем день возврата в строке хаки. На телефоне листайте сетку вбок →</p><div class="fleet-scroll" tabindex="0" aria-label="Календарь автомобилей, горизонтальная прокрутка"><table id="fleet-grid"></table></div></div>
+<p class="fleet-caption" style="margin:12px 0 0">Выберите автомобиль и даты</p>
 <noscript><p>Для выбора дат включите JavaScript или напишите нам. Бежевый и серый недоступны. Хаки занят 10–13 декабря 2026 и 6–8 января 2027.</p></noscript>
 </section>
 
@@ -1131,21 +1135,34 @@ addEventListener('hashchange',revealRentalSection);revealRentalSection();
       track.append(copy);
     });
     const pendingPreviews = track.querySelectorAll('img[data-preview-src]');
-    const showPreview = image => {
+    const showPreview = (image, priority = 'auto') => {
+      if (!image.dataset.previewSrc) return;
+      image.fetchPriority = priority;
       image.loading = 'eager';
-      image.fetchPriority = 'low';
       image.src = image.dataset.previewSrc;
       image.removeAttribute('data-preview-src');
     };
+    let stripVisible = !('IntersectionObserver' in window);
+    const nearStrip = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      stripVisible = entries[0].isIntersecting;
+    }, {rootMargin:'500px 0px'}) : null;
+    nearStrip?.observe(strip);
     if ('IntersectionObserver' in window) {
+      // Load several previews in the direction a fling can reach before the user sees the edge.
       const previewObserver = new IntersectionObserver(entries => {
         for (const entry of entries) if (entry.isIntersecting) {
           previewObserver.unobserve(entry.target);
           showPreview(entry.target);
         }
-      }, {root:strip, rootMargin:'0px 400px'});
+      }, {root:strip, rootMargin:'0px 1150px'});
       pendingPreviews.forEach(image => previewObserver.observe(image));
-    } else pendingPreviews.forEach(showPreview);
+    } else {
+      pendingPreviews.forEach(image => {
+        image.loading = 'lazy';
+        image.src = image.dataset.previewSrc;
+        image.removeAttribute('data-preview-src');
+      });
+    }
     function preparePhoto(index, priority) {
       const cached = prepared.get(index);
       if (cached) {
@@ -1174,59 +1191,69 @@ addEventListener('hashchange',revealRentalSection);revealRentalSection();
       promise.catch(() => { if (prepared.get(index) === entry) prepared.delete(index); });
       return promise;
     }
-    function showThumbnail(frame) {
+    function makeThumbnail(frame) {
       const thumb = frame.querySelector('img');
-      if (!thumb.complete || !thumb.naturalWidth) return;
+      showPreview(thumb, 'high');
       const image = new Image();
       image.alt = thumb.alt || 'Фото ' + (Number(frame.dataset.photoIndex) + 1);
       image.draggable = false;
+      image.decoding = 'async';
+      image.fetchPriority = 'high';
       image.style.objectPosition = getComputedStyle(thumb).objectPosition;
       image.src = thumb.currentSrc || thumb.src;
-      crop.replaceChildren(image);
+      return image;
+    }
+    function displayPhoto(image, direction, request) {
+      const outgoing = shown;
+      if (image === outgoing) return;
+      for (const layer of crop.children) if (layer !== outgoing) layer.remove();
+      outgoing?.classList.remove('strip-photo-enter');
+      outgoing?.setAttribute('aria-hidden', 'true');
+      crop.append(image);
       shown = image;
+      if (outgoing && direction && !reduceMotion.matches) {
+        image.style.setProperty('--strip-slide', direction > 0 ? '12%' : '-12%');
+        image.classList.add('strip-photo-enter');
+        setTimeout(() => {
+          if (outgoing !== shown) outgoing.remove();
+          if (request === revision && image === shown) image.classList.remove('strip-photo-enter');
+        }, 260);
+      } else {
+        outgoing?.remove();
+      }
     }
     async function showPhoto(index, direction = 0) {
       activeIndex = wrapIndex(index);
       const request = ++revision;
+      const frame = originalFrames[activeIndex];
+      let previewShown = false, originalShown = false;
+      count.textContent = (activeIndex + 1) + ' / ' + originalFrames.length;
+      error.hidden = true;
+      original.href = frame.href;
+      const showPreviewIfCurrent = image => {
+        if (request !== revision || !dialog.open || originalShown || !image.naturalWidth) return;
+        displayPhoto(image, direction, request);
+        previewShown = true;
+      };
+      const cached = prepared.get(activeIndex);
+      if (!cached?.image.complete || !cached.image.naturalWidth) {
+        const thumb = makeThumbnail(frame);
+        if (thumb.complete) showPreviewIfCurrent(thumb);
+        else thumb.addEventListener('load', () => showPreviewIfCurrent(thumb), {once:true});
+      }
       const ready = preparePhoto(activeIndex, 'high');
       const nearby = new Set([activeIndex, wrapIndex(activeIndex - 1), wrapIndex(activeIndex + 1)]);
-      for (const neighbor of nearby) {
-        if (neighbor !== activeIndex) preparePhoto(neighbor, 'low').catch(() => {});
-      }
-      for (const id of prepared.keys()) {
-        if (!nearby.has(id)) prepared.delete(id);
-      }
-      error.hidden = true;
-      original.href = originalFrames[activeIndex].href;
+      for (const id of prepared.keys()) if (!nearby.has(id)) prepared.delete(id);
       let image;
       try { image = await ready; } catch {
         if (request === revision && dialog.open) error.hidden = false;
         return;
       }
       if (request !== revision || !dialog.open) return;
-      const outgoing = shown;
-      for (const layer of crop.children) {
-        if (layer !== outgoing && layer !== image) layer.remove();
-      }
-      if (image !== outgoing) {
-        outgoing?.classList.remove('strip-photo-enter');
-        outgoing?.setAttribute('aria-hidden', 'true');
-        image.classList.remove('strip-photo-enter');
-        image.removeAttribute('aria-hidden');
-        crop.append(image);
-        shown = image;
-        if (outgoing && direction && !reduceMotion.matches) {
-          image.style.setProperty('--strip-slide', direction > 0 ? '12%' : '-12%');
-          image.classList.add('strip-photo-enter');
-          setTimeout(() => {
-            if (outgoing !== shown) outgoing.remove();
-            if (request === revision && image === shown) image.classList.remove('strip-photo-enter');
-          }, 260);
-        } else {
-          outgoing?.remove();
-        }
-      }
-      count.textContent = (activeIndex + 1) + ' / ' + originalFrames.length;
+      originalShown = true;
+      displayPhoto(image, previewShown ? 0 : direction, request);
+      // The selected original goes first; warm just one likely next full-size image.
+      preparePhoto(wrapIndex(activeIndex + (direction || 1)), 'low').catch(() => {});
     }
     function step(direction) { showPhoto(activeIndex + direction, direction); }
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1238,7 +1265,7 @@ addEventListener('hashchange',revealRentalSection);revealRentalSection();
       const elapsed = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
       previousTime = now;
       const usingKeyboard = track.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-      if (autoplay && setWidth && !dialog.open && !reduceMotion.matches && !usingKeyboard && !(canHover.matches && strip.matches(':hover'))) {
+      if (stripVisible && autoplay && setWidth && !dialog.open && !reduceMotion.matches && !usingKeyboard && !(canHover.matches && strip.matches(':hover'))) {
         position = (position + 18 * elapsed) % setWidth;
         strip.scrollLeft = position;
       } else {
@@ -1298,7 +1325,6 @@ addEventListener('hashchange',revealRentalSection);revealRentalSection();
       trigger = frame;
       pause();
       dialog.showModal();
-      showThumbnail(frame);
       showPhoto(Number(frame.dataset.photoIndex));
     });
     dialog.querySelector('.strip-photo-close').addEventListener('click', () => dialog.close());
