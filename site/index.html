@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preload" as="image" href="/photos/hero-jimny-mobile-web.webp" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-shore-web.webp" media="(min-width: 641px)" fetchpriority="high">
-<script defer src="/fleet-v15.js"></script>
+<script defer src="/fleet-v16.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -706,6 +706,24 @@ main #fleet{padding-block-end:6px}
 }
 </style>
 
+<style id="fleet-rental-compact">
+#fleet .fleet-switch{width:min(100%,286px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;box-sizing:border-box;padding:3px;border:1px solid #d5d2c8;border-radius:999px;background:#eae8df;justify-self:start}
+#fleet .fleet-switch button{width:100%;border:0;border-radius:999px;min-height:44px;padding:8px 11px;background:transparent;color:#253126;text-transform:none;white-space:nowrap;box-shadow:none}
+#fleet .fleet-switch button[aria-pressed=true]{background:#344536;color:#fff;box-shadow:0 1px 3px #16201830}
+#fleet .fleet-switch button:focus-visible{outline:2px solid #496951;outline-offset:2px;z-index:1}
+.rental-details-wrap{padding-block:0 12px}
+#rental-details>summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:7px 15px;box-sizing:border-box;list-style:none;border:1px solid #d5d2c8;border-radius:999px;cursor:pointer;font-size:16px;text-transform:none}
+#rental-details summary::-webkit-details-marker{display:none}
+#rental-details>summary::after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#rental-details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+#rental-details .rental-details-list{max-width:760px;margin-top:8px}
+#rental-details .rental-details-list>section.wrap{width:100%;max-width:none;padding:0;margin:0;border:0}
+#rental-details .rental-details-list>section>details{border:0;border-radius:0;background:transparent;overflow:visible}
+#rental-details .rental-details-list>section>details>summary{display:flex;justify-content:flex-start;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:8px 0;margin:0;cursor:pointer;font-size:clamp(15px,2.4vw,17px);line-height:1.3}
+#rental-details .rental-details-list>section>details>summary::after{content:'+';font:400 18px/1 Arial,sans-serif;background:none;border:0;min-width:16px;width:auto;height:auto;position:static;color:inherit;transform:none}
+#rental-details .rental-details-list>section>details[open]>summary::after{content:'−'}
+#rental-details summary:focus-visible{outline:2px solid #496951;outline-offset:2px}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
@@ -804,7 +822,7 @@ main #fleet{padding-block-end:6px}
 <main><section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
 <h1 id="fleet-title">Аренда внедорожника с палаткой на крыше в Казани</h1>
 <p style="margin:0 0 12px">Выберите автомобиль и даты</p>
-<div class="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><button type="button" id="fleet-check">Показать наличие</button><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-pressed="true">Карточки</button><button type="button" data-fleet-view="calendar" aria-pressed="false">Календарь</button></div></div>
+<div class="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-controls="fleet-cards" aria-pressed="true">Автомобили</button><button type="button" data-fleet-view="calendar" aria-controls="fleet-calendar" aria-pressed="false">Календарь</button></div></div>
 <p id="fleet-feedback" role="status" aria-live="polite"></p>
 <div id="fleet-cards" class="fleet-cards"><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-360.webp" alt="Автомобиль цвета хаки с закрытой палаткой" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-beige-v9.webp" alt="Автомобиль · бежевый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-grey-v3.webp" alt="Автомобиль · серый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article></div>
 <div id="fleet-calendar" hidden><div class="fleet-calendar-nav"><button type="button" id="fleet-prev" aria-label="Предыдущий месяц">←</button><h3 id="fleet-month"></h3><button type="button" id="fleet-next" aria-label="Следующий месяц">→</button></div><p class="fleet-legend"><span><i class="free"></i>свободен</span><span><i class="busy"></i>занят</span><span><i class="unknown"></i>уточнить</span></p><p class="fleet-hint">Нажмите день получения, затем день возврата в строке хаки. На телефоне листайте сетку вбок →</p><div class="fleet-scroll" tabindex="0" aria-label="Календарь автомобилей, горизонтальная прокрутка"><table id="fleet-grid"></table></div></div>
@@ -861,6 +879,10 @@ main #fleet{padding-block-end:6px}
 </div>
 </section>
   <!-- КАК ПРОХОДИТ ПОЕЗДКА — снимает тревогу "что будет после клика на бронирование" -->
+<div class="wrap rental-details-wrap">
+<details id="rental-details" class="rental-details">
+<summary>Подробно об аренде</summary>
+<div class="rental-details-list">
 <section class="kit-section wrap" id="equipment" aria-labelledby="kit-title"><details class="info-disclosure"><summary id="kit-title">что входит в аренду</summary><div class="info-disclosure-content"><p class="kit-intro">Автомобиль с палаткой и снаряжением для поездки вдвоём. Перед выездом покажем, как всем пользоваться.</p><div id="kit-visuals" class="kit-stories"><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/jimny-tent-camp-20261102-web.webp" alt="Автомобиль с раскрытой палаткой в лагере" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>01 / сон</span><h3>ваша комната на крыше</h3><p>Палатка для двоих. Внутри — матрас, две подушки и два пледа. Постельное бельё и полотенца возьмите свои.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/camp-cooking-jimny-20261123-web.webp" alt="Приготовление еды рядом с автомобилем" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>02 / кухня</span><h3>готовить на свежем воздухе</h3><p>Газовая плита, два баллона и набор посуды уже в машине. Кемпинговый стол и два стула — для завтрака или ужина на стоянке.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/coffee-sunset-no-city-v2.jpg" alt="Гейзерная кофеварка и фонарь на столе у воды" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>03 / кофе</span><h3>утро начинается с кофе</h3><p>Зёрна, ручная кофемолка, гейзерная кофеварка и кружки входят в комплект. Можно приготовить кофе там, где остановились.</p></div></article><article class="kit-story"><div class="kit-story-photo"><img src="photos/strip/jimny-lights-grey.webp" alt="Серый автомобиль с гирляндой на вечернем берегу" loading="lazy" decoding="async"></div><div class="kit-story-copy"><span>04 / вечер</span><h3>свет для вашего лагеря</h3><p>Фонари и гирлянда входят в комплект. Расставьте мебель, включите свет и проведите вечер на природе.</p></div></article></div><h3 class="kit-inventory-title">весь комплект — в одном месте</h3><div class="kit-grid"><article class="kit-card"><h3>сон</h3><p>Палатка на крыше для двоих с лестницей, матрас, две подушки и два пледа.</p></article><article class="kit-card"><h3>кухня</h3><p>Газовая плита, два баллона газа, сковородка, котелок, ножи, вилки, ложки и кружки.</p></article><article class="kit-card"><h3>кофе</h3><p>Кофе в зёрнах, ручная кофемолка и гейзерная кофеварка. Кофе уже включён в аренду.</p></article><article class="kit-card"><h3>мебель</h3><p>Кемпинговый стол и два стула. На задней двери Jimny — откидной столик.</p></article><article class="kit-card"><h3>свет</h3><p>Фонари и гирлянда для лагеря.</p></article><article class="kit-card"><h3>вода и мелочи</h3><p>Канистра для воды, моющее средство, губки и мыло. Топор, пила, нож, огниво и спички.</p></article></div><p class="kit-intro">Для маршрута «Шуран» также подготовим ветрозадержатель для плитки, турку и травяной сбор.</p><figure class="kit-feature"><img src="photos/strip/tailgate-table-wide-20261118-web.webp" alt="Откидной столик на задней двери автомобиля с плитой, кофеваркой и кружками" width="916" height="746" loading="lazy" decoding="async"><figcaption><h3>столик всегда под рукой</h3><p>Откидной столик закреплён на задней двери автомобиля. Удобная поверхность для кофейного набора и посуды на стоянке.</p></figcaption></figure><div class="kit-bring"><h3>что взять с собой</h3><p>Постельное бельё, полотенца, продукты, питьевую воду, одежду по погоде и личные вещи. Для автономной зарядки — свой пауэрбанк.</p><p>Спальники, коврики, электростанция, душ и туалет в комплект не входят. Утепление для холодной ночёвки обсудим до поездки.</p></div></div></details></section>
   <section class="included-extras wrap" id="included-and-extra" aria-labelledby="included-extra-title"><details class="info-disclosure"><summary id="included-extra-title">включено и оплачивается отдельно</summary><div class="info-disclosure-content">
 
@@ -929,6 +951,24 @@ main #fleet{padding-block-end:6px}
 </div><p class="arrival-caption">Оба варианта — по предварительной брони. Получение с 14:00; другое время согласуем заранее. Подача автомобиля по любому адресу в пределах Казани бесплатна. Место возврата обсуждаем отдельно.</p></div></details></section>
 
 <section class="founder-story wrap" id="founder-story" aria-labelledby="founder-title"><details class="info-disclosure"><summary id="founder-title">Как появилось «Вне шума»</summary><div class="info-disclosure-content"><div class="founder-layout"><figure><img src="photos/strip/own-20261026-10_08_26.jpg" alt="Талгат рядом с автомобилем с палаткой на крыше" width="1400" height="933" loading="lazy" decoding="async"></figure><div class="founder-copy"><span class="section-eyebrow">Талгат · создатель проекта</span><p class="founder-lead">Мне всегда хотелось, чтобы путешествие начиналось не с долгой подготовки и списка нерешённых вопросов, а с простого решения: собраться и поехать.</p><p>На эту мысль меня вдохновили японская культура путешествий и Overland Campers Japan. Мне близко их внимание к дороге, автомобилю и деталям в лагере. Не просто добраться до места, а прожить весь путь — с остановками, кофе, ужином у костра и временем, которое принадлежит тебе.</p><p>Так родилась идея «Вне шума»: подготовить автомобиль, собрать в нём всё необходимое для путешествия и продумать маршруты, по которым можно отправиться самостоятельно. В машине уже есть палатка на крыше, спальное место, свет, походная кухня и снаряжение для отдыха на природе. Можно выбрать направление, взять с собой близкого человека и сосредоточиться на самом путешествии.</p><p>Я постоянно работаю над проектом: проверяю маршруты, ищу новые места, продумываю детали и прислушиваюсь к тому, что можно сделать лучше. Мне важно, чтобы каждая поездка была продумана, но оставляла место для своего ритма и неожиданных остановок.</p><p>Хочется, чтобы человек уезжал не просто на выходные, а за ощущением простора и свободы. Чтобы дорога помогла выдохнуть, мысли стали яснее, а после поездки осталось желание однажды повторить этот путь.</p><a class="product-link" href="https://t.me/Talgat_Shakirov">написать мне →</a><p><a class="product-link" href="#video-journal">смотреть видео: почему важно бывать на природе →</a></p></div></div></div></details></section>
+</div></details>
+</div>
+<script>
+(()=>{function revealRentalSection(){
+  const target=document.getElementById(location.hash.slice(1));
+  const root=document.getElementById('rental-details');
+  if(!target||!root.contains(target))return;
+  for(let n=target;n&&root.contains(n);n=n.parentElement){
+    if(n.localName==='details')n.open=true;
+    if(n.localName==='section'){
+      const d=n.querySelector(':scope > details');if(d)d.open=true;
+    }
+  }
+  requestAnimationFrame(()=>target.scrollIntoView());
+}
+addEventListener('hashchange',revealRentalSection);revealRentalSection();
+})();
+</script>
 <section class="video-journal wrap" id="video-journal" aria-label="Видео">
     <details><summary>Видео · Вне Шума</summary>
       <p class="video-note" id="video-note">Здесь появятся наши первые видео.</p>
