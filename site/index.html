@@ -6,7 +6,7 @@
 <link rel="preload" as="image" href="/photos/vneshuma-logo-white-v1.webp" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-mobile-web.webp" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-shore-web.webp" media="(min-width: 641px)" fetchpriority="high">
-<script defer src="/fleet-v19.js"></script>
+<script defer src="/fleet-v19.js?toolbar=1"></script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -572,7 +572,8 @@ strong,b{font-weight:600}
 /* Compact fleet date controls; vehicle cards and booking stay visible. */
 #fleet{padding-block:26px}
 #fleet #fleet-title{font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:300;margin:0 0 12px}
-#fleet .fleet-toolbar{gap:10px;padding:10px 12px;margin-top:0;border-radius:12px}
+#fleet .fleet-toolbar{gap:10px;padding:10px 12px;margin-top:clamp(12px,2vw,20px);border-radius:12px}
+#fleet :is(.fleet-toolbar,#fleet-cards){scroll-margin-top:16px}
 #fleet .fleet-toolbar label{gap:4px;min-width:0;font-size:14px}
 #fleet .fleet-toolbar input{min-width:0;min-height:44px;padding:7px 8px}
 #fleet .fleet-toolbar button{min-height:44px;padding:7px 10px;font-size:14px}
@@ -582,6 +583,7 @@ strong,b{font-weight:600}
 @media(max-width:800px){
  #fleet{padding-block:20px}
  #fleet .fleet-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}
+ #fleet .fleet-toolbar>.fleet-switch{grid-column:1 / -1}
  #fleet .fleet-toolbar label{font-size:12px}
  #fleet .fleet-toolbar input{font-size:14px}
  #fleet .fleet-toolbar button{min-width:0;font-size:12px;padding:6px 3px}
@@ -824,8 +826,6 @@ html:has(#hero-video[open]){overflow:hidden}
     
     <a class="photo-strip-frame" href="photos/strip/flower-tea-174701.jpg" aria-label="Открыть фото 37: Чай с цветами в походном чайнике"><img data-preview-src="/photos/strip/previews-v1/flower-tea-174701.webp" alt="Чай с цветами в походном чайнике" decoding="async" loading="lazy" width="1600" height="900"></a>
     <a class="photo-strip-frame" href="photos/strip/jimny-winter-pines-20261218.webp" aria-label="Открыть фото 38: Зелёный Jimny под заснеженными соснами"><img data-preview-src="/photos/strip/previews-v1/jimny-winter-pines-20261218.webp" alt="Зелёный Jimny под заснеженными соснами" decoding="async" loading="lazy" width="560" height="420"></a>
-    <a class="photo-strip-frame" href="photos/strip/jimny-winter-front-20261218.webp" aria-label="Открыть фото 39: Зелёный Jimny на снегу, вид спереди"><img data-preview-src="/photos/strip/previews-v1/jimny-winter-front-20261218.webp" alt="Зелёный Jimny на снегу, вид спереди" decoding="async" loading="lazy" width="560" height="420"></a>
-    <a class="photo-strip-frame" href="photos/strip/jimny-winter-rear-20261218.webp" aria-label="Открыть фото 40: Зелёный Jimny в зимнем лесу, вид сзади"><img data-preview-src="/photos/strip/previews-v1/jimny-winter-rear-20261218.webp" alt="Зелёный Jimny в зимнем лесу, вид сзади" decoding="async" loading="lazy" width="560" height="420"></a>
   </div>
 </div>
 <dialog class="strip-photo-dialog" id="stripPhotoDialog" aria-label="Просмотр фотографии">
@@ -847,9 +847,9 @@ html:has(#hero-video[open]){overflow:hidden}
 
 <main><section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
 <h1 id="fleet-title">Аренда внедорожника с палаткой на крыше в Казани</h1>
-<div class="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-controls="fleet-cards" aria-pressed="true">Автомобили</button><button type="button" data-fleet-view="calendar" aria-controls="fleet-calendar" aria-pressed="false">Календарь</button></div></div>
-<p id="fleet-feedback" role="status" aria-live="polite"></p>
 <div id="fleet-cards" class="fleet-cards"><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-360.webp" alt="Автомобиль цвета хаки с закрытой палаткой" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-beige-v13.webp" alt="Автомобиль · бежевый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article><article class="fleet-card"><div class="fleet-spin"><img src="/photos/jimny-spin-grey-v3.webp" alt="Автомобиль · серый" loading="lazy" width="640" height="366"></div><div class="fleet-card-body"><button type="button" disabled>Проверяем календарь…</button></div></article></div>
+<div class="fleet-toolbar" id="fleet-toolbar"><label>Получение · с 14:00<input type="date" id="fleet-start"></label><label>Возврат · до 11:00<input type="date" id="fleet-end"></label><div class="fleet-switch" role="group" aria-label="Вид автомобилей"><button type="button" data-fleet-view="cards" aria-controls="fleet-cards" aria-pressed="true">Автомобили</button><button type="button" data-fleet-view="calendar" aria-controls="fleet-calendar" aria-pressed="false">Календарь</button></div></div>
+<p id="fleet-feedback" role="status" aria-live="polite"></p>
 <div id="fleet-calendar" hidden><div class="fleet-calendar-nav"><button type="button" id="fleet-prev" aria-label="Предыдущий месяц">←</button><h3 id="fleet-month"></h3><button type="button" id="fleet-next" aria-label="Следующий месяц">→</button></div><p class="fleet-legend"><span><i class="free"></i>свободен</span><span><i class="busy"></i>занят</span><span><i class="unknown"></i>уточнить</span></p><p class="fleet-hint">Нажмите день получения, затем день возврата в строке хаки. На телефоне листайте сетку вбок →</p><div class="fleet-scroll" tabindex="0" aria-label="Календарь автомобилей, горизонтальная прокрутка"><table id="fleet-grid"></table></div></div>
 <p class="fleet-caption" style="margin:12px 0 0">Выберите автомобиль и даты</p>
 <noscript><p>Для выбора дат включите JavaScript или напишите нам. Бежевый и серый недоступны. Хаки занят 10–13 декабря 2026 и 6–8 января 2027.</p></noscript>
