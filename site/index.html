@@ -724,6 +724,27 @@ main #fleet{padding-block-end:6px}
 #rental-details .rental-details-list>section>details[open]>summary::after{content:'−'}
 #rental-details summary:focus-visible{outline:2px solid #496951;outline-offset:2px}
 </style>
+<style id="hero-video-style">
+.hero-video-open{position:absolute;z-index:3;left:clamp(16px,3vw,32px);bottom:max(20px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #fff9;border-radius:999px;background:#142019a8;color:#fff;text-decoration:none;font:500 13px/1.2 Arial,sans-serif;text-transform:none;backdrop-filter:blur(6px)}
+.hero-video-open:hover{background:#142019db}.hero-video-open:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#video-journal .video-grid article{min-width:0}
+#video-journal .video-grid video,#hero-video video{box-sizing:border-box;display:block;width:min(100%,360px,39vh);max-height:none;aspect-ratio:9/16;height:auto;margin-inline:auto;object-fit:contain;background:transparent;border:0;border-radius:0}
+#hero-video{position:fixed;inset:max(12px,4svh) 0 auto;margin:0 auto;width:min(370px,calc(100% - 24px));max-width:none;max-height:calc(100svh - max(24px,8svh));box-sizing:border-box;padding:0;border:0;border-radius:16px;background:#f9f8f4;color:#242824;box-shadow:0 12px 52px #0005;overflow:auto;overscroll-behavior:contain}
+#hero-video::backdrop{background:#141a159c}
+#hero-video .hero-video-inner{padding:10px 13px 15px}
+#hero-video header{position:static;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;background:transparent}
+#hero-video h2{margin:0;font:500 17px/1.2 Arial,sans-serif;text-transform:none}
+#hero-video button{cursor:pointer;color:inherit;font-family:Arial,sans-serif}
+#hero-video button:focus-visible{outline:2px solid #456b42;outline-offset:2px}
+#hero-video-close{width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:26px}
+#hero-video .hero-video-choices{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+#hero-video .hero-video-choices button{min-height:44px;flex:1;padding:5px 8px;border:1px solid #d5d2c8;border-radius:10px;background:transparent;font-size:12px;line-height:1.2}
+#hero-video .hero-video-choices button[aria-pressed=true]{background:#344536;color:#fff;border-color:#344536}
+#hero-video video{width:min(100%,280px,36svh)}
+#hero-video-status{font-size:13px;margin:6px 0}
+#hero-video-status[hidden]{display:none}
+html:has(#hero-video[open]){overflow:hidden}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
@@ -749,6 +770,7 @@ main #fleet{padding-block-end:6px}
   <div class="hero-slide active"><picture><source media="(max-width: 640px)" srcset="/photos/hero-jimny-mobile-web.webp"><img src="photos/hero-jimny-shore-web.webp" fetchpriority="high" loading="eager" alt="Автомобиль на берегу на закате"></picture></div>
   <a href="#" class="brand hero-brand" aria-label="Вне шума — главная"><svg class="hero-logo-texture" xmlns="http://www.w3.org/2000/svg" width="221" height="157" viewBox="99 59 646 377" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><filter id="hero-mark-white" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.2126 -.7152 -.0722 0 1"/><feComponentTransfer><feFuncA type="linear" slope="1.012" intercept="-0.012"/></feComponentTransfer></filter></defs><image href="/photos/vneshuma-logo-fast.png" width="840" height="560" filter="url(#hero-mark-white)"/></svg><span class="hero-logo-wordmark" aria-hidden="true">ВНЕ ШУМА</span></a>
   <a class="hero-discount" id="hero-discount" href="#rental-prices" aria-label="Скидка 20% на аренду автомобиля — посмотреть цены"><strong>−20%</strong><span>на аренду авто</span><small>смотреть цены ↗</small></a>
+  <a id="hero-video-open" class="hero-video-open" href="#video-journal" aria-haspopup="dialog"><span aria-hidden="true">▷</span> Видео вне шума</a>
   <div class="hero-dots" id="heroDots"></div>
 </div>
 
@@ -1684,37 +1706,15 @@ document.addEventListener('click', event => { const link=event.target.closest('a
 revealLinkedDetails();
 </script>
 
-<script>
-(() => {
- const section=document.querySelector('#video-journal details');
- let loaded=false;
- section.addEventListener('toggle',async()=>{
-  if(!section.open||loaded)return;
-  loaded=true;
-  try {
-   const response=await fetch('/videos/catalog.json');
-   if(!response.ok)throw new Error('catalog');
-   const items=await response.json();
-   if(!Array.isArray(items))throw new Error('format');
-   const grid=document.getElementById('video-grid');
-   for(const item of items){
-    if(!item||typeof item.src!=='string'||!item.src.startsWith('/videos/')||!item.title)continue;
-    const article=document.createElement('article');
-    const video=document.createElement('video');
-    video.controls=true;video.playsInline=true;video.preload='none';video.src=item.src;
-    video.setAttribute('aria-label',item.title);
-    if(item.poster&&item.poster.startsWith('/videos/'))video.poster=item.poster;
-    video.addEventListener('play',()=>grid.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()}));
-    const title=document.createElement('h3');title.textContent=item.title;
-    article.append(video,title);
-    if(item.description){const description=document.createElement('p');description.textContent=item.description;article.append(description)}
-    grid.append(article);
-   }
-   if(grid.children.length)document.getElementById('video-note').textContent='Выберите ролик и нажмите воспроизведение.';
-  }catch(e){loaded=false;document.getElementById('video-note').textContent='Не удалось загрузить видео. Попробуйте открыть раздел ещё раз.'}
- });
-})();
-</script>
+<dialog id="hero-video" aria-labelledby="hero-video-title">
+ <div class="hero-video-inner">
+  <header><h2 id="hero-video-title">Видео вне шума</h2><button id="hero-video-close" type="button" aria-label="Закрыть видео" autofocus>×</button></header>
+  <div id="hero-video-choices" class="hero-video-choices" role="group" aria-label="Выбрать ролик"></div>
+  <p id="hero-video-status" role="status">Загружаем видео…</p>
+  <div id="hero-video-player"></div>
+ </div>
+</dialog>
+<script defer src="/journal-video-v1.js"></script>
 
 <style>
 #messengerChoice{border:0;border-radius:24px;padding:28px;background:#f7f5ef;color:#242824;width:min(420px,calc(100vw - 32px));box-sizing:border-box;box-shadow:0 16px 70px #0004}#messengerChoice::backdrop{background:#0007}#messengerChoice h2{font-size:25px;margin:0 30px 12px 0}#messengerChoice p{font-size:14px;line-height:1.6;margin-bottom:20px}#messengerChoice .messenger-option{display:flex;justify-content:space-between;padding:17px 18px;margin-top:10px;border:1px solid #cccfc6;border-radius:14px;text-decoration:none;color:inherit}#messengerChoice .messenger-option:hover{background:#e9eade}#messengerChoice .messenger-close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:28px;cursor:pointer;color:inherit}
