@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="n d">
+<title id="n">Зимний родник</title><desc id="d">Иллюстрация лестницы с перилами, заснеженного берега и незамерзшей воды.</desc>
+<defs><linearGradient id="a" x2="0" y2="1"><stop stop-color="#cedfe9"/><stop offset="1" stop-color="#f8f2de"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#507a83"/><stop offset="1" stop-color="#83a6a8"/></linearGradient><pattern id="g" width="48" height="42" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="1.1" fill="#aebdbd" opacity=".3"/><circle cx="31" cy="25" r=".8" fill="#aebdbd" opacity=".3"/></pattern></defs>
+<rect width="960" height="600" fill="url(#a)"/><circle cx="763" cy="129" r="52" fill="#fbf4d7"/>
+<path fill="#d9e3df" d="M0 278Q188 200 382 270T688 238T960 240V600H0Z"/><path fill="#f3f5ef" d="M0 337Q174 288 319 331T556 322T960 304V600H0Z"/>
+<path fill="#e1e9e5" d="M0 408Q164 400 339 455T598 426T960 394V600H0Z"/><path fill="url(#g)" d="M0 300H960V600H0Z"/>
+<g fill="none" stroke="#79908e" stroke-linecap="round" opacity=".72">
+<path stroke-width="3" d="M125 319l-3-122m0 43-23-24m24 3 19-25m24 113 9-132m-5 75-24-24m26-15 18-21m14 101 13-127m-5 57-22-21m24 7 15-23m598 129 16-117m-9 71-21-26m27 6 22-24m35 95-1-154m1 66 23-25m-23 12-27-33m47 131 15-122m-8 64 16-18"/>
+<path stroke-width="2" d="M291 315l-5-70m0 22-13-15m13 14 14-15m419 58 2-82m0 33 11-16m-12 8-11-18"/></g>
+<path d="M560 437c-70 14-115 40-84 61 47 28 102-8 150 1s74 43 20 57c-32 8-63 7-95 44h409V457c-94-11-139-20-190-42-68-27-125-18-210 22Z" fill="#f5f4ec"/>
+<path d="M575 451c-55 10-103 29-78 44 31 16 81-11 138-3 74 9 95 51 24 74-23 7-46 12-68 34h369V472c-62-8-136-25-191-47-57-22-115 10-194 26Z" fill="url(#w)"/>
+<g fill="none" stroke="#c3d6d1" stroke-width="1.5" opacity=".75"><path d="M691 459q45-7 100 8m-52 29q49 1 101 12m-119 19q53 9 125 15m30-39 49 12m-185 53 89 6m-42-90 61 11"/></g>
+<path fill="#d8d1b9" d="m270 312 111 15 194 125-108 32Z"/><path fill="#edead8" d="m271 312 110 15 184 118-99 31Z"/>
+<g stroke="#857a68" stroke-width="2.25"><path d="m287 326 107 12m-91 2 109 10m-91 4 108 7m-90 7 108 5m-88 11 109 2m-87 13 111-1m-83 17 106-7m-83 20 108-13m-87 32 112-23m-89 43 110-28"/></g>
+<g fill="none" stroke="#665f55" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="5.6" d="m271 282 193 153m-83-134 185 106"/><path stroke-width="3.5" d="M271 282v30m43 4v32m44 3v36m52 5v38m54 5v42m-83-176v26m42-2v28m45-1v29m49 0v29m49-3v40"/></g>
+<g fill="none" stroke="#96a9a0" stroke-linecap="round" stroke-width="1.8"><path d="M105 435l-3-16m3 16 10-10m119 56-3-22m3 22 17-11m549-38 2-28m-2 28 13-18m35 35 4-18m-4 18-8-17m-479 64-7-17m7 17 6-14"/></g>
+</svg>
