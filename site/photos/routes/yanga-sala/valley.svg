@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="n d">
+<title id="n">Долина Нурминки</title><desc id="d">Схематичный пейзаж с луговыми склонами и извилистой рекой. Не навигационная карта.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#dfebef"/><stop offset="1" stop-color="#f8efd9"/></linearGradient><linearGradient id="meadow" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e0e5b3"/><stop offset="1" stop-color="#b3bf86"/></linearGradient></defs>
+<rect width="960" height="600" fill="url(#sky)"/>
+<circle cx="741" cy="139" r="52" fill="#fbf4d5"/>
+<path fill="#ccd6b0" d="M0 302Q145 205 323 290T661 277T960 252V600H0Z"/>
+<path fill="#b9c68e" d="M0 318Q111 228 236 300T490 431Q695 298 960 307V600H0Z"/>
+<path fill="url(#meadow)" d="M0 396Q155 296 336 390T554 422Q758 330 960 369V600H0Z"/>
+<path fill="none" stroke="#eef3cd" stroke-width="2" opacity=".8" d="M0 408Q169 339 302 404T527 440M0 437Q171 371 306 427T488 458M0 472Q119 414 247 441T443 475M960 388Q838 376 713 412T593 449M960 415Q848 396 749 424T616 463M960 453Q853 429 750 453T663 480"/>
+<path fill="none" stroke="#eef0d3" stroke-width="15" d="M509 418c-68 31 37 25 94 31s91 23 34 46-201 38-185 69 102 34 139 45"/>
+<path fill="none" stroke="#8eb8b8" stroke-width="8" d="M509 418c-68 31 37 25 94 31s91 23 34 46-201 38-185 69 102 34 139 45"/>
+<path fill="none" stroke="#78915c" stroke-width="1.6" d="M109 550q-2-14-12-20m12 20q2-15 13-27m60 23q2-18-8-28m8 28q4-11 13-17m574 40q0-17-12-27m12 27q2-15 15-24m33 15q0-19-9-28m9 28q5-13 13-19m36 10q0-20-10-28m10 28q2-14 15-20"/>
+<g fill="#eae4b2"><circle cx="123" cy="523" r="3"/><circle cx="97" cy="530" r="3"/><circle cx="195" cy="529" r="3"/><circle cx="755" cy="541" r="3"/><circle cx="830" cy="531" r="3"/><circle cx="862" cy="523" r="3"/></g>
+</svg>
