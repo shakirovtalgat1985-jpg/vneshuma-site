@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+<title id="title">Семрук и Белые горы</title><desc id="desc">Условная иллюстрация: от визит-центра к деревянному кинопосёлку над Камой</desc>
+<defs><linearGradient id="p" x2="0" y2="1"><stop stop-color="#f8f2e4"/><stop offset="1" stop-color="#eae2ca"/></linearGradient><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#958d73" stroke-opacity=".16"/></pattern></defs>
+<path d="M0 0h960v720H0z" fill="url(#p)"/><path d="M0 0h960v720H0z" fill="url(#g)"/>
+<path d="M0 432c47 2 154-27 228-18 134 16 117 67 234 68 111 2 199-78 332-46 60 14 112 46 166 32v252H0z" fill="#adbfba"/>
+<g fill="none" stroke="#f7f3e7" stroke-opacity=".72" stroke-width="2">
+<path d="M0 502c113-29 253-39 333 4s203 33 297-3 222-25 330 20M0 533c113-29 253-39 333 4s203 33 297-3 222-25 330 20M0 564c113-29 253-39 333 4s203 33 297-3 222-25 330 20M0 595c113-29 253-39 333 4s203 33 297-3 222-25 330 20M0 626c113-29 253-39 333 4s203 33 297-3 222-25 330 20M0 657c113-29 253-39 333 4s203 33 297-3 222-25 330 20"/></g>
+<path d="M0 404c126 12 111-80 241-102 103-18 135 41 221 28 75-12 104-80 217-74 112 6 171 76 281 22v188c-94 36-145-33-223-33-128 0-154 69-284 69-108 0-151-74-248-54-68 14-137 35-205 9z" fill="#d9d4b8"/>
+<path d="M0 397c126 12 111-80 241-102 103-18 135 41 221 28 75-12 104-80 217-74 112 6 171 76 281 22v25c-110 54-169-16-281-22-113-6-142 62-217 74-86 13-118-46-221-28C111 342 126 434 0 422z" fill="#c6caac"/>
+<path d="M204 359c84 8 103 43 198 47 103 6 174-68 296-58" fill="none" stroke="#747c57" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 11"/>
+<g fill="#6a7454" stroke="#faf6e9" stroke-width="4"><circle cx="204" cy="359" r="13"/><circle cx="698" cy="348" r="13"/></g>
+<g fill="#586143"><path d="M671 331v-30h54v30z"/><path d="m663 303 35-24 35 24zM757 327v-24h42v24z"/><path d="m751 304 27-19 27 19z"/></g>
+<g fill="#434a34" font-family="system-ui,sans-serif"><text x="64" y="106" font-size="54" font-weight="650">Семрук и Белые горы</text><text x="66" y="150" font-size="21" letter-spacing="3">СХЕМА МЕСТНОСТИ</text><text x="167" y="396" font-size="23">Визит-центр</text><text x="662" y="398" font-size="23">Кинопосёлок</text><text x="66" y="589" font-size="29" letter-spacing="3">КАМА</text></g></svg>
