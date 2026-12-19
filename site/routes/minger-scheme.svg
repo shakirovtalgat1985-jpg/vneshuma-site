@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title description">
+<title id="title">Казань и Мингер</title><desc id="description">Условная светлая схема поездки из Казани до села Мингер, рядом лес и пруды.</desc>
+<rect width="1000" height="600" fill="#eee7d7"/>
+<path d="M0 386Q135 324 272 371T546 379 780 320 1000 352V600H0Z" fill="#e1dfc8"/>
+<path d="M0 427Q179 384 353 451T664 435 1000 399V600H0Z" fill="#d8dbc2"/>
+<path d="M0 500Q185 415 352 511T675 484 1000 510V600H0Z" fill="#e7e2ca"/>
+<path d="M714 354c28-9 61-5 80 7s12 27-16 34c-43 11-98-9-64-41Z" fill="#93b3a7"/>
+<path d="M786 413c31-13 92-10 115 3s15 32-19 41c-45 11-133-12-96-44Z" fill="#87a99f"/>
+<path d="M696 444c16-4 43-4 56 3s7 16-5 21c-29 12-74-11-51-24Z" fill="#a2beb0"/>
+<g fill="#697e64">
+<path d="M890 311l15-34 15 34h-12v9h-6v-9Zm40-4 19-43 19 43h-16v11h-7v-11Zm-75 22 17-36 17 36h-14v8h-6v-8Zm-37-4 15-32 15 32h-12v8h-6v-8Zm149 9 16-35 16 35h-13v8h-7v-8Z"/>
+<path d="M686 426l11-25 11 25h-9v7h-5v-7Zm247 52 16-35 16 35h-13v8h-6v-8Zm-34 30 14-29 14 29h-11v8h-6v-8Z" opacity=".8"/>
+</g>
+<path d="M155 284C296 281 311 225 452 244S632 301 781 242" stroke="#51664f" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
+<g fill="#51664f" stroke="#f8f2e4" stroke-width="5"><circle cx="155" cy="284" r="13"/><circle cx="781" cy="242" r="16"/></g>
+<g fill="#343a30" font-family="Arial, sans-serif"><text x="155" y="338" text-anchor="middle" font-size="33">Казань</text><text x="781" y="206" text-anchor="middle" font-size="51" font-weight="700">Мингер</text><text x="474" y="214" text-anchor="middle" font-size="24">около 100 км</text></g>
+<path d="M86 89h108" stroke="#697e64" stroke-width="2"/><text x="86" y="76" font-family="Arial, sans-serif" font-size="21" letter-spacing="3" fill="#51664f">ВНЕ ШУМА</text>
+<text x="83" y="530" font-family="Arial, sans-serif" font-size="24" letter-spacing="2" fill="#4a5746">САБИНСКИЙ РАЙОН · 1 ДЕНЬ</text>
+</svg>
