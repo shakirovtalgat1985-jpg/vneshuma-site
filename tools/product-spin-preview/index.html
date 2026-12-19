@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Технический тест фото-360 · Вне шума</title>
+<link rel="stylesheet" href="./product-spin.css">
+<style>body{margin:0;padding:24px;
+background:#f6f3eb;color:#263028;font:16px/1.53 system-ui,sans-serif}
+main{width:min(980px,100%);margin:auto} .columns{display:grid;gap:22px}
+article{min-width:0;padding:16px;background:#fff;border:1px solid #d5d2c8;border-radius:8px}
+h1,h2{font-weight:550;line-height:1.16}h1{font-size:clamp(28px,6vw,46px)}
+@media(min-width:800px){.columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body><main>
+<h1>Технический тест 360°</h1><p>Абстрактный геометрический тест, не фотография товара и не версия каталога для покупателей.</p>
+<div class="columns"><article><h2>Проверка управления</h2><figure class="product-spin" data-product-spin="test-object">
+ <div data-spin-stage><img data-spin-photo src="poster.svg" width="720" height="480" alt="Схематический тестовый объект, не товар" draggable="false"></div>
+ <button type="button" data-spin-start hidden>Посмотреть на 360°</button>
+ <div data-spin-controls hidden>
+  <label>Угол поворота <input type="range" min="0" max="0" value="0" step="1" data-spin-range></label>
+  <button type="button" data-spin-back>Повернуть влево</button>
+  <button type="button" data-spin-next>Повернуть вправо</button>
+  <button type="button" data-spin-play aria-pressed="false">Вращать автоматически</button>
+  <button type="button" data-spin-reset>Обычное фото</button>
+ </div>
+ <figcaption data-spin-status role="status" aria-live="polite"></figcaption>
+</figure></article>
+<article><h2>Без подтверждённых ракурсов</h2><figure class="product-spin" >
+ <div data-spin-stage><img data-spin-photo src="poster.svg" width="720" height="480" alt="Обычная обложка, без ракурсов" draggable="false"></div>
+ <button type="button" data-spin-start hidden>Посмотреть на 360°</button>
+ <div data-spin-controls hidden>
+  <label>Угол поворота <input type="range" min="0" max="0" value="0" step="1" data-spin-range></label>
+  <button type="button" data-spin-back>Повернуть влево</button>
+  <button type="button" data-spin-next>Повернуть вправо</button>
+  <button type="button" data-spin-play aria-pressed="false">Вращать автоматически</button>
+  <button type="button" data-spin-reset>Обычное фото</button>
+ </div>
+ <figcaption data-spin-status role="status" aria-live="polite"></figcaption>
+</figure><p>Статичная фотография. Кнопки «360°» нет.</p></article></div>
+</main><script type="module" src="./preview.mjs"></script>
+</body></html>
