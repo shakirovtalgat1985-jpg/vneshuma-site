@@ -11,6 +11,8 @@ function syncToCalc(){ca.value=a.value;cb.value=b.value;ca.dispatchEvent(new Eve
 function statusText(s){return {empty:'Выберите даты',invalid:'Проверьте даты',busy:'Занят на эти даты',unknown:'Наличие нужно уточнить',free:'Свободен на выбранные даты'}[s]}
 
 let spinObserver;
+const reducedSpinMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const spinWakeups=new WeakMap();
 const spinAssets={khaki:'360',beige:'beige-v13',grey:'grey-v3'};
 const spinClips={khaki:'khaki-loop',beige:'beige-v13',grey:'grey-loop'};
 const shownName=car=>car.name;
@@ -18,45 +20,57 @@ function createSpin(car){
   const base='/photos/jimny-spin-'+spinAssets[car.id],spinPoster=base+'.webp',spinSource='/photos/jimny-spin-'+spinClips[car.id]+'.mp4';
   const wrap=document.createElement('button');wrap.type='button';wrap.className='fleet-spin fleet-spin-toggle';
   const video=document.createElement('video');
-  video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;
-  video.disablePictureInPicture=true;video.disableRemotePlayback=true;video.setAttribute('aria-hidden','true');
-  video.preload='none';video.poster=spinPoster;
+  video.muted=true;video.defaultMuted=true;video.setAttribute('muted','');
+  video.playsInline=true;video.setAttribute('playsinline','');
+  video.loop=true;video.disablePictureInPicture=true;video.disableRemotePlayback=true;
+  video.setAttribute('aria-hidden','true');
+  video.preload=reducedSpinMotion.matches?'none':'metadata';
+  video.autoplay=!reducedSpinMotion.matches;
+  video.poster=spinPoster;
   const setLabel=()=>wrap.setAttribute('aria-label',(video.paused?'Воспроизвести оборот: ':'Приостановить оборот: ')+shownName(car));
   setLabel();
   for(const name of ['play','pause']) video.addEventListener(name,setLabel);
-  let wantsPlay=false;
+  const retry=()=>{
+    if(!video.isConnected||video.dataset.touched||reducedSpinMotion.matches||document.hidden||!video.paused)return;
+    const rect=video.getBoundingClientRect();
+    if(rect.bottom<=0 || rect.top>=window.innerHeight || rect.right<=0 || rect.left>=window.innerWidth)return;
+    video.play().catch(()=>{});
+  };
+  spinWakeups.set(video,retry);
+  if('IntersectionObserver' in window){
+    spinObserver??=new IntersectionObserver(entries=>{
+      for(const entry of entries) if(entry.isIntersecting) spinWakeups.get(entry.target)?.();
+    },{threshold:0});
+    spinObserver.observe(video);
+  }
+  video.addEventListener('canplay',retry);
   wrap.addEventListener('click',()=>{
     video.dataset.touched='true';
-    if(video.paused&&!wantsPlay){
-      wantsPlay=true;
-      video.play().catch(()=>{}).finally(()=>{wantsPlay=false;});
-    }else{
-      wantsPlay=false;video.pause();
-    }
+    video.autoplay=false;
+    if(video.paused) video.play().catch(()=>{}); else video.pause();
   });
   wrap.addEventListener('contextmenu',event=>event.preventDefault());
-  video.dataset.spinDelay=String(({beige:180,grey:360})[car.id]||0);
-  video.src=spinSource;
   video.addEventListener('error',()=>{
+    spinObserver?.unobserve(video);
     const poster=document.createElement('img');poster.src=spinPoster;
     poster.alt=shownName(car)+' с закрытой палаткой';
     const still=document.createElement('div');still.className='fleet-spin';still.append(poster);wrap.replaceWith(still);
   },{once:true});
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  if('IntersectionObserver' in window && !reduced.matches){
-    spinObserver??=new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        if(!entry.isIntersecting || reduced.matches)continue;
-        spinObserver.unobserve(entry.target);
-        const delay=Number(entry.target.dataset.spinDelay)||0;
-        const play=()=>{if(entry.target.isConnected&&!entry.target.dataset.touched&&!reduced.matches)entry.target.play().catch(()=>{});};
-        if(delay)window.setTimeout(play,delay);else play();
-      }
-    },{threshold:.2});
-    spinObserver.observe(video);
-  }else if(!reduced.matches){video.autoplay=true;}
+  video.src=spinSource;
   wrap.append(video);return wrap;
 }
+function wakeVisibleFleet(){
+  for(const video of root.querySelectorAll('.fleet-spin video'))spinWakeups.get(video)?.();
+}
+document.addEventListener('visibilitychange',wakeVisibleFleet);
+window.addEventListener('pageshow',wakeVisibleFleet);
+reducedSpinMotion.addEventListener?.('change',()=>{
+  for(const video of root.querySelectorAll('.fleet-spin video')){
+    video.autoplay=!reducedSpinMotion.matches&&!video.dataset.touched;
+    if(reducedSpinMotion.matches&&!video.dataset.touched)video.pause();
+    else spinWakeups.get(video)?.();
+  }
+});
 
 function createTent(car){
   const visual=document.createElement('button');
