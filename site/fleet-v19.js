@@ -14,7 +14,7 @@ let spinObserver;
 const reducedSpinMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const spinWakeups=new WeakMap();
 const spinAssets={khaki:'360',beige:'beige-v13',grey:'grey-v3'};
-const spinClips={khaki:'khaki-loop',beige:'beige-v13',grey:'grey-loop'};
+const spinClips={khaki:'khaki-mobile-v1',beige:'beige-v13',grey:'grey-mobile-v1'};
 const shownName=car=>car.name;
 function createSpin(car){
   const base='/photos/jimny-spin-'+spinAssets[car.id],spinPoster=base+'.webp',spinSource='/photos/jimny-spin-'+spinClips[car.id]+'.mp4';
