@@ -27,9 +27,14 @@ function createSpin(car){
   video.preload='none';
   video.autoplay=!reducedSpinMotion.matches;
   video.poster=spinPoster;
+  video.controls=false;
+  const cover=document.createElement('img');cover.src=spinPoster;cover.alt='';
+  cover.loading='lazy';cover.decoding='async';cover.className='fleet-spin-cover';cover.setAttribute('aria-hidden','true');
   const setLabel=()=>wrap.setAttribute('aria-label',(video.paused?'Воспроизвести оборот: ':'Приостановить оборот: ')+shownName(car));
   setLabel();
-  for(const name of ['play','pause']) video.addEventListener(name,setLabel);
+  const syncCover=()=>{wrap.dataset.playing=String(!video.paused);setLabel();};
+  video.addEventListener('playing',syncCover);
+  video.addEventListener('pause',syncCover);
   let retryTimer=0,retryCount=0,playPending=false;
   const preload=()=>{
     if(reducedSpinMotion.matches||video.getAttribute('src'))return;
@@ -75,7 +80,7 @@ function createSpin(car){
     poster.alt=shownName(car)+' с закрытой палаткой';
     const still=document.createElement('div');still.className='fleet-spin';still.append(poster);wrap.replaceWith(still);
   },{once:true});
-  wrap.append(video);return wrap;
+  wrap.append(video,cover);return wrap;
 }
 function wakeVisibleFleet(){
   for(const video of root.querySelectorAll('.fleet-spin video'))spinWakeups.get(video)?.();
