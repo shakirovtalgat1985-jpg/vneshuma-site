@@ -1,0 +1,41 @@
+/*
+ * Site typography: one self-hosted face and exactly two text sizes.
+ * Keep the existing spacing, line height, weights, colors and graphic icons.
+ */
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url("/fonts/DejaVuSansMono.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Important rules in a named layer take precedence over historic inline
+   stylesheet overrides without rewriting unrelated page styles. */
+@layer vneshuma-typography {
+  :root {
+    --vne-size-body: 16px;
+    --vne-size-heading: 24px;
+  }
+
+  @media (max-width: 720px) {
+    :root { --vne-size-heading: 20px; }
+  }
+
+  body { --vne-size-current: var(--vne-size-body); }
+
+  :where(h1, h2, h3, h4, h5, h6, [role="heading"],
+    .info-disclosure > summary, .routes-disclosure > summary,
+    .prices-disclosure > summary, .video-journal summary,
+    .rental-faq > .faq-panel > .faq-toggle) {
+    --vne-size-current: var(--vne-size-heading);
+  }
+
+  :where(body, body *:not(svg, svg *, canvas,
+      [aria-hidden="true"]:not(.hero-logo-wordmark), [aria-hidden="true"] * ,
+      .strip-photo-control, .prices-toggle, .modal-close, .messenger-close,
+      #fleet-prev, #fleet-next, #hero-video-close, [class*="leaflet-control-zoom"])) {
+    font-family: "DejaVu Sans Mono", monospace !important;
+    font-size: var(--vne-size-current) !important;
+  }
+}
