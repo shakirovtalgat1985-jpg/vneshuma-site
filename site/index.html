@@ -6,7 +6,7 @@
 <link rel="preload" as="image" href="/photos/vneshuma-logo-white-v1.webp" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-mobile-web.webp" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-shore-web.webp" media="(min-width: 641px)" fetchpriority="high">
-<script defer src="/fleet-v19.js?spin=4"></script>
+<script defer src="/fleet-v19.js?spin=5"></script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -518,8 +518,6 @@ h1, h2, h3, h4, .booking h2, .academy-teaser h2,
 <style id="hero-discount-style">
 .hero-discount{position:absolute;top:max(28px,env(safe-area-inset-top));right:32px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 15px;color:#fff;background:rgba(23,29,23,.72);border:1px solid rgba(255,255,255,.68);border-radius:16px;text-decoration:none;backdrop-filter:blur(8px);transition:background-color .2s ease,border-color .2s ease}
 .hero-discount strong{--vne-size-current:var(--vne-size-heading);display:block;font-weight:400;line-height:1.15;letter-spacing:normal;white-space:nowrap;font-variant-position:normal}
-.hero-discount span,.hero-discount small{line-height:1.25;letter-spacing:normal}
-.hero-discount small{margin-top:3px;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .hero-discount:hover{background:rgba(23,29,23,.87);border-color:#fff}
 .hero-discount:focus-visible{outline:2px solid white;outline-offset:4px}
 @media(max-width:640px){.hero-discount{top:max(20px,env(safe-area-inset-top));right:16px;padding:10px 12px;border-radius:14px}}
@@ -631,6 +629,8 @@ strong,b{font-weight:600}
 #fleet .fleet-spin :is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 #fleet .fleet-spin-toggle{appearance:none;display:block;min-height:0;border:0;border-radius:0;padding:0;margin:0;background:transparent;box-shadow:none;opacity:1;cursor:pointer;touch-action:manipulation}
 #fleet .fleet-spin-toggle video{pointer-events:none}
+#fleet .fleet-spin-cover{z-index:1;pointer-events:none;background:#fff}
+#fleet .fleet-spin-toggle[data-playing="true"] .fleet-spin-cover{visibility:hidden}
 #fleet .fleet-spin-toggle:focus-visible{outline:2px solid #456b42;outline-offset:-3px}
 #fleet .fleet-spin-toggle video::-webkit-media-controls{display:none!important}
 #fleet .fleet-spin-toggle video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
@@ -790,7 +790,7 @@ html:has(#hero-video[open]){overflow:hidden}
 <div class="hero-slideshow" id="heroSlides">
   <div class="hero-slide active"><picture><source media="(max-width: 640px)" srcset="/photos/hero-jimny-mobile-web.webp"><img src="photos/hero-jimny-shore-web.webp" fetchpriority="high" loading="eager" alt="Автомобиль на берегу на закате"></picture></div>
   <a href="#" class="brand hero-brand" aria-label="Вне шума — главная"><img class="hero-logo-texture" src="/photos/vneshuma-logo-white-v1.webp" width="221" height="157" alt="" aria-hidden="true" loading="eager" fetchpriority="high"><span class="hero-logo-wordmark" aria-hidden="true">ВНЕ ШУМА</span></a>
-  <a class="hero-discount" id="hero-discount" href="#rental-prices" aria-label="Скидка 20% на аренду автомобиля — посмотреть цены"><strong>−20%</strong><span>на аренду авто</span><small>смотреть цены ↗</small></a>
+  <a class="hero-discount" id="hero-discount" href="#rental-prices"><strong>Скидка 20%</strong></a>
   <a id="hero-video-open" class="hero-video-open" href="#video-journal" aria-haspopup="dialog"><span aria-hidden="true">▷</span> Видео вне шума</a>
   <div class="hero-dots" id="heroDots"></div>
 </div>
