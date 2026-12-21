@@ -665,10 +665,10 @@ strong,b{font-weight:600}
 .extra-gallery header h3{margin:0;line-height:1.25}
 .extra-gallery button{min-width:44px;min-height:44px;border:1px solid #deded9;border-radius:6px;background:#fff;color:#242521;cursor:pointer}
 .extra-gallery button:focus-visible,.extra-cover:focus-visible{outline:2px solid #263d2b;outline-offset:3px}
-.extra-gallery-main{width:100%;height:min(53vh,480px);margin:8px 0}
+.extra-gallery-main{display:block;width:100%;height:auto;max-height:min(53vh,480px);max-height:min(53dvh,480px);aspect-ratio:16/9;object-fit:contain;object-position:center;margin:8px auto}
 .extra-gallery-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .extra-gallery-thumbs button{min-width:0;padding:2px}
-.extra-gallery-thumbs img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain}
+.extra-gallery-thumbs img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .extra-gallery-thumbs button[aria-current="true"]{border:2px solid #303d31}
 .extra-gallery-footer{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
 .extra-gallery-footer p{margin:0}
@@ -1069,7 +1069,7 @@ html:has(#hero-video[open]){overflow:hidden}
 </div>
 <dialog class="extra-gallery" id="extra-gallery" aria-labelledby="extra-gallery-title">
 <header><h3 id="extra-gallery-title"></h3><button type="button" data-close aria-label="Закрыть галерею">×</button></header>
-<img class="extra-gallery-main" alt="" width="720" height="480">
+<img class="extra-gallery-main" alt="" width="960" height="540">
 <div class="extra-gallery-thumbs" aria-label="Ракурсы товара"></div>
 <div class="extra-gallery-footer"><button type="button" data-prev aria-label="Предыдущий ракурс">←</button><p aria-live="polite"></p><button type="button" data-next aria-label="Следующий ракурс">→</button></div>
 </dialog>
