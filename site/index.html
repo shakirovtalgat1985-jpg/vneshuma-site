@@ -697,7 +697,12 @@ main #fleet{padding-block-end:6px}
 .route-tile img{object-fit:cover;object-position:58% 64%;z-index:-2}
 .route-tile:not(.route-tile-planned)::after{content:'';background:linear-gradient(180deg,rgba(18,18,14,.32),rgba(18,18,14,.62));z-index:-1}
 #sosnovyy-bereg-meshi.route-tile::after,#petyal.route-tile::after{background:linear-gradient(180deg,rgba(18,18,14,.12),rgba(18,18,14,.31))}
-#sosnovyy-bereg-meshi .route-tile-inner,#petyal .route-tile-inner{background:rgba(18,18,14,.59);border-radius:8px;padding:13px 15px;max-width:calc(100% - 24px)}
+#sosnovyy-bereg-meshi .route-tile-inner,#petyal .route-tile-inner{padding:13px 15px;max-width:calc(100% - 24px)}
+#sosnovyy-bereg-meshi .route-tile-inner :is(h3,p),#petyal .route-tile-inner :is(h3,p){text-shadow:0 1px 3px #201d16,0 2px 6px #201d16}
+#kyzyl-bayrak img{object-fit:contain;object-position:center;background:#f2f2f2}
+#kyzyl-bayrak.route-tile::after{background:linear-gradient(180deg,rgba(18,18,14,.10),rgba(18,18,14,.48))}
+.route-tile-photo-credit{position:absolute;inset:auto 0 0;padding:3px 6px;background:rgba(28,27,24,.75);color:#fff;text-decoration:underline;line-height:1.15;z-index:1}
+.route-tile:has(.route-tile-photo-credit) .route-tile-inner{padding-bottom:44px}
 .route-tile-planned{background:linear-gradient(145deg,#454a3c,#34372e)}
 .route-tile-planned:nth-child(3n){background:linear-gradient(145deg,#5b4b3b,#42372e)}
 .route-tile-planned:nth-child(3n+1){background:linear-gradient(145deg,#4c4741,#393633)}
@@ -946,8 +951,9 @@ html:has(#hero-video[open]){overflow:hidden}
     <div class="route-tile-inner"><h3 id="iske-kazan-title">Иске Казан</h3><p>1 день</p><a class="route-tile-link" href="/routes/iske-kazan.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="kyzyl-bayrak" aria-labelledby="kyzyl-bayrak-title">
-    <img src="/photos/routes/kyzyl-bayrak/volga.svg" width="960" height="720" alt="Иллюстрация: высокий берег и широкая Волга" loading="lazy" decoding="async">
+    <img src="/photos/routes/kyzyl-bayrak/volga-nik-rech.jpg" width="900" height="675" alt="Мечеть и высокий берег Волги в Кызыл-Байраке, вид с воды" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="kyzyl-bayrak-title">Кызыл-Байрак</h3><p>Высокий берег Волги · 1 день · около 70 км</p><a class="route-tile-link" href="/routes/kyzyl-bayrak.html">Подробнее</a></div>
+  <a class="route-tile-photo-credit" href="https://fototerra.ru/photo-page/Russia/Kazan/137971">Фото: nik_rech / ФотоТерра · CC 3.0</a>
   </article>
   <article class="route-tile" id="bolshie-dyurtili" aria-labelledby="bolshie-dyurtili-title">
     <img src="/photos/routes/bolshie-dyurtili/winter-spring.svg" width="960" height="600" style="object-position:center 55%" alt="Иллюстрация: зимняя лестница с перилами и открытая вода между снежными берегами" loading="lazy" decoding="async">
@@ -962,17 +968,15 @@ html:has(#hero-video[open]){overflow:hidden}
     <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-osinovo-title">Осиново</h3><p>около 22 км · 1 день</p><a class="route-tile-link" href="/routes/camping-osinovo.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-molodost-oryol" aria-labelledby="camping-molodost-oryol-title">
-    <img src="/photos/routes/camping-molodost-oryol/day-cover-thumb.webp" width="640" height="480" alt="Архиерейское озеро у села Тарлаши — одна из остановок маршрута" loading="lazy" decoding="async">
+    <img src="/photos/routes/camping-molodost-oryol/region-thumb.webp" width="640" height="480" alt="Берег Волги у Зелёного Бора, не территория кемпинга" loading="lazy" decoding="async">
     <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-molodost-oryol-title">Орёл</h3><p>около 35 км · 1 день</p><a class="route-tile-link" href="/routes/camping-molodost-oryol.html">Подробнее</a></div>
+  <a class="route-tile-photo-credit" href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%B3%D0%B0_%D0%B2_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5_%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE_%D0%91%D0%BE%D1%80%D0%B0_-_panoramio_(6).jpg">Зелёный Бор · Александр Фукс · CC BY 3.0</a>
   </article>
   <article class="route-tile route-tile-camping" id="camping-volga-glamp" aria-labelledby="camping-volga-glamp-title">
     <img src="/photos/routes/camping-volga-glamp/day-cover-thumb.webp" width="640" height="480" alt="Правый берег Илети со стороны Птичьего Полёта, не территория кемпинга" loading="lazy" decoding="async">
     <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-volga-glamp-title">Устье Илети</h3><p>около 66 км · 1 день</p><a class="route-tile-link" href="/routes/camping-volga-glamp.html">Подробнее</a></div>
   </article>
-  <article class="route-tile route-tile-camping" id="camping-shtorm" aria-labelledby="camping-shtorm-title">
-    <img src="/photos/routes/camping-shtorm/day-cover-thumb.webp" width="640" height="480" alt="Малое Голубое озеро — соседний вариант прогулки, не озеро Тёплое" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-shtorm-title">Казанка у Урманче</h3><p>около 25 км · 1 день</p><a class="route-tile-link" href="/routes/camping-shtorm.html">Подробнее</a></div>
-  </article>
+
   <article class="route-tile route-tile-camping" id="camping-semruk" aria-labelledby="camping-semruk-title">
     <img src="/routes/semruk-day-cover.svg" width="640" height="480" alt="Деревянные декорации кинопосёлка Семрук у Белых гор" loading="lazy" decoding="async">
     <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-semruk-title">Семрук и Белые горы</h3><p>около 50 км · 1 день</p><a class="route-tile-link" href="/routes/camping-semruk.html">Подробнее</a></div>
@@ -985,10 +989,7 @@ html:has(#hero-video[open]){overflow:hidden}
     <img src="/photos/routes/mizinovo/cover-thumb.webp" width="640" height="480" alt="Дельта Свияги. Фото окрестностей, не точка у Мизиново" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="mizinovo-title">Мизиново</h3><p>1 день · около 56 км</p><a class="route-tile-link" href="/routes/mizinovo.html">Подробнее</a></div>
   </article>
-  <article class="route-tile" id="nizhnie-vyazovye" aria-labelledby="nizhnie-vyazovye-title">
-    <img src="/photos/routes/nizhnie-vyazovye/cover-thumb.webp" width="640" height="480" alt="Романовский железнодорожный мост через Волгу" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><h3 id="nizhnie-vyazovye-title">Нижние Вязовые</h3><p>1 день · около 64 км</p><a class="route-tile-link" href="/routes/nizhnie-vyazovye.html">Подробнее</a></div>
-  </article>
+
 </div>
 </section>
   <!-- КАК ПРОХОДИТ ПОЕЗДКА — снимает тревогу "что будет после клика на бронирование" -->
