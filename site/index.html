@@ -516,9 +516,14 @@ h1, h2, h3, h4, .booking h2, .academy-teaser h2,
 <style id="booking-uppercase">html body #booking h2, html body #booking h2 * { text-transform: uppercase !important; }</style>
 <style id="rental-discount">.prices-table .price-before{display:block;font-size:11px;opacity:.55;font-weight:normal}.prices-table .price-now{display:block;font-weight:600;margin-top:4px}</style>
 <style id="hero-discount-style">
-.hero-discount{position:absolute;top:max(28px,env(safe-area-inset-top));right:32px;z-index:3;display:flex;flex-direction:column;gap:5px;padding:18px 22px;color:#fff;background:rgba(23,29,23,.58);border:1px solid rgba(255,255,255,.45);text-decoration:none;backdrop-filter:blur(8px);font-family:Arial,Helvetica,sans-serif;}
-.hero-discount strong{font-size:48px;font-weight:400;line-height:1;letter-spacing:-2px}.hero-discount span{font-size:13px;letter-spacing:.03em}.hero-discount small{font-size:11px;margin-top:5px;opacity:.85}.hero-discount:hover{background:rgba(23,29,23,.8)}.hero-discount:focus-visible{outline:2px solid white;outline-offset:5px}
-@media(max-width:640px){.hero-discount{top:max(20px,env(safe-area-inset-top));right:20px;padding:14px 16px}.hero-discount strong{font-size:38px}.hero-discount span{font-size:12px}}
+.hero-discount{position:absolute;top:max(28px,env(safe-area-inset-top));right:32px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 15px;color:#fff;background:rgba(23,29,23,.72);border:1px solid rgba(255,255,255,.68);border-radius:16px;text-decoration:none;backdrop-filter:blur(8px);transition:background-color .2s ease,border-color .2s ease}
+.hero-discount strong{--vne-size-current:var(--vne-size-heading);display:block;font-weight:400;line-height:1.15;letter-spacing:normal;white-space:nowrap;font-variant-position:normal}
+.hero-discount span,.hero-discount small{line-height:1.25;letter-spacing:normal}
+.hero-discount small{margin-top:3px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.hero-discount:hover{background:rgba(23,29,23,.87);border-color:#fff}
+.hero-discount:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:640px){.hero-discount{top:max(20px,env(safe-area-inset-top));right:16px;padding:10px 12px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.hero-discount{transition:none}}
 </style>
 <style id="equipment-cards-20261123">
 .kit-section{padding-top:48px;padding-bottom:40px}.kit-section h2{font-size:clamp(28px,4vw,44px);font-weight:400;margin:0 0 18px}.kit-intro{max-width:760px;line-height:1.6;margin-bottom:28px}.kit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.kit-card{border-top:1px solid #aaa;padding:18px 0}.kit-section h3{font-size:20px;margin:0 0 12px;font-weight:500}.kit-section p{line-height:1.65}.kit-feature{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:30px 0}.kit-feature img{width:100%;height:auto;display:block;filter:url("#amber-film-grade") brightness(.92)}.kit-bring{border-top:1px solid #aaa;padding-top:24px}.kit-bring p{max-width:900px}@media(max-width:640px){.kit-grid{grid-template-columns:1fr 1fr;gap:16px}.kit-feature{grid-template-columns:1fr;gap:20px}.kit-section h3{font-size:18px}}@media(max-width:380px){.kit-grid{grid-template-columns:1fr}}
@@ -890,7 +895,7 @@ html:has(#hero-video[open]){overflow:hidden}
   <article class="route-tile route-tile-camping" id="kamskoye-ustye" aria-labelledby="kamskoye-ustye-title">
     <img src="/kamskoe-route/hero.webp" width="1550" height="1032" alt="Волга с горы Лобач" loading="lazy" decoding="async">
     <div class="route-tile-inner">
-      <span class="camping-badge">Кемпинг</span>
+      <span class="camping-badge">Место для выезда</span>
       <h3 id="kamskoye-ustye-title">Камское Устье</h3>
       <p>4 дня · 3 ночи</p>
       <a class="route-tile-link" href="/routes/kamskoye-ustye.html">Подробнее</a>
@@ -950,31 +955,31 @@ html:has(#hero-video[open]){overflow:hidden}
   </article>
   <article class="route-tile route-tile-camping" id="camping-drive-park" aria-labelledby="camping-drive-park-title">
     <img src="/photos/routes/camping-drive-park/day-cover-thumb.webp" width="640" height="480" alt="Осенний пейзаж Васильева, вид окрестностей посёлка" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-drive-park-title">Васильево</h3><p>около 30 км · 1 день</p><a class="route-tile-link" href="/routes/camping-drive-park.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-drive-park-title">Васильево</h3><p>около 30 км · 1 день</p><a class="route-tile-link" href="/routes/camping-drive-park.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-osinovo" aria-labelledby="camping-osinovo-title">
     <img src="/photos/routes/camping-osinovo/day-cover-thumb.webp" width="640" height="480" alt="Лесопарк Лебяжье, Казань: одна из точек по дороге в Осиново" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-osinovo-title">Осиново</h3><p>около 22 км · 1 день</p><a class="route-tile-link" href="/routes/camping-osinovo.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-osinovo-title">Осиново</h3><p>около 22 км · 1 день</p><a class="route-tile-link" href="/routes/camping-osinovo.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-molodost-oryol" aria-labelledby="camping-molodost-oryol-title">
     <img src="/photos/routes/camping-molodost-oryol/day-cover-thumb.webp" width="640" height="480" alt="Архиерейское озеро у села Тарлаши — одна из остановок маршрута" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-molodost-oryol-title">Орёл</h3><p>около 35 км · 1 день</p><a class="route-tile-link" href="/routes/camping-molodost-oryol.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-molodost-oryol-title">Орёл</h3><p>около 35 км · 1 день</p><a class="route-tile-link" href="/routes/camping-molodost-oryol.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-volga-glamp" aria-labelledby="camping-volga-glamp-title">
     <img src="/photos/routes/camping-volga-glamp/day-cover-thumb.webp" width="640" height="480" alt="Правый берег Илети со стороны Птичьего Полёта, не территория кемпинга" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-volga-glamp-title">Устье Илети</h3><p>около 66 км · 1 день</p><a class="route-tile-link" href="/routes/camping-volga-glamp.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-volga-glamp-title">Устье Илети</h3><p>около 66 км · 1 день</p><a class="route-tile-link" href="/routes/camping-volga-glamp.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-shtorm" aria-labelledby="camping-shtorm-title">
     <img src="/photos/routes/camping-shtorm/day-cover-thumb.webp" width="640" height="480" alt="Малое Голубое озеро — соседний вариант прогулки, не озеро Тёплое" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-shtorm-title">Казанка у Урманче</h3><p>около 25 км · 1 день</p><a class="route-tile-link" href="/routes/camping-shtorm.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-shtorm-title">Казанка у Урманче</h3><p>около 25 км · 1 день</p><a class="route-tile-link" href="/routes/camping-shtorm.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-semruk" aria-labelledby="camping-semruk-title">
     <img src="/routes/semruk-day-cover.svg" width="640" height="480" alt="Деревянные декорации кинопосёлка Семрук у Белых гор" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-semruk-title">Семрук и Белые горы</h3><p>около 50 км · 1 день</p><a class="route-tile-link" href="/routes/camping-semruk.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-semruk-title">Семрук и Белые горы</h3><p>около 50 км · 1 день</p><a class="route-tile-link" href="/routes/camping-semruk.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-vmeste-labyshka" aria-labelledby="camping-vmeste-labyshka-title">
     <img src="/photos/routes/camping-vmeste-labyshka/day-cover-thumb.webp" width="640" height="480" alt="Волга у Красновидово, соседняя остановка маршрута" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-vmeste-labyshka-title">Лабышка</h3><p>до 92 км · 1 день</p><a class="route-tile-link" href="/routes/camping-vmeste-labyshka.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-vmeste-labyshka-title">Лабышка</h3><p>до 92 км · 1 день</p><a class="route-tile-link" href="/routes/camping-vmeste-labyshka.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="mizinovo" aria-labelledby="mizinovo-title">
     <img src="/photos/routes/mizinovo/cover-thumb.webp" width="640" height="480" alt="Дельта Свияги. Фото окрестностей, не точка у Мизиново" loading="lazy" decoding="async">
