@@ -716,25 +716,30 @@ main #fleet{padding-block-end:6px}
 .route-tile{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:3/2;min-height:220px;overflow:hidden;background:#32352d;color:#fff;text-align:center;border-radius:10px;scroll-margin-top:24px}
 .route-tile img,.route-tile::after{position:absolute;inset:0;width:100%;height:100%}
 .route-tile img{object-fit:cover;object-position:58% 64%;z-index:-2}
-.route-tile:not(.route-tile-planned)::after{content:'';background:linear-gradient(180deg,rgba(18,18,14,.32),rgba(18,18,14,.62));z-index:-1}
-#sosnovyy-bereg-meshi.route-tile::after,#petyal.route-tile::after{background:linear-gradient(180deg,rgba(18,18,14,.12),rgba(18,18,14,.31))}
+.route-tile:not(.route-tile-planned)::after{content:'';background:linear-gradient(180deg,rgba(18,18,14,.17),rgba(18,18,14,.36));z-index:-1}
+#sosnovyy-bereg-meshi.route-tile::after,#petyal.route-tile::after,#sviyazhsk.route-tile::after,#blue-lakes.route-tile::after,#izumrudnoe.route-tile::after,#uslon-labyshka.route-tile::after{background:linear-gradient(180deg,rgba(18,18,14,.04),rgba(18,18,14,.24))}
 #sosnovyy-bereg-meshi .route-tile-inner,#petyal .route-tile-inner{padding:13px 15px;max-width:calc(100% - 24px)}
-#sosnovyy-bereg-meshi .route-tile-inner :is(h3,p),#petyal .route-tile-inner :is(h3,p){text-shadow:0 1px 3px #201d16,0 2px 6px #201d16}
-#kyzyl-bayrak img{object-fit:contain;object-position:center;background:#f2f2f2}
-#kyzyl-bayrak.route-tile::after{background:linear-gradient(180deg,rgba(18,18,14,.10),rgba(18,18,14,.48))}
+.route-tile .route-tile-inner :is(h3,p){text-shadow:0 1px 3px #201d16,0 2px 6px #201d16}
+#kyzyl-bayrak img{object-fit:cover;object-position:center;filter:brightness(1.12) contrast(.96)}
+#ilet-krasnogorskiy img{filter:brightness(1.13) saturate(.94)}
+#sosnovyy-bereg-meshi img{filter:brightness(1.09) contrast(1.01)}
+#sviyazhsk img{filter:brightness(1.15) contrast(.96)}
+#blue-lakes img{filter:brightness(1.18) contrast(.96)}
+#kyzyl-bayrak.route-tile::after,#ilet-krasnogorskiy.route-tile::after{background:linear-gradient(180deg,rgba(18,18,14,.03),rgba(18,18,14,.19))}
 .route-tile-photo-credit{position:absolute;inset:auto 0 0;padding:3px 6px;background:rgba(28,27,24,.75);color:#fff;text-decoration:underline;line-height:1.15;z-index:1}
 .route-tile:has(.route-tile-photo-credit) .route-tile-inner{padding-bottom:44px}
 .route-tile-planned{background:linear-gradient(145deg,#454a3c,#34372e)}
 .route-tile-planned:nth-child(3n){background:linear-gradient(145deg,#5b4b3b,#42372e)}
 .route-tile-planned:nth-child(3n+1){background:linear-gradient(145deg,#4c4741,#393633)}
 .route-tile-inner{display:grid;justify-items:center;gap:12px;padding:20px;max-width:100%}
-#shuran .route-tile-inner{gap:7px;padding:12px 14px}
 .route-tile h3{margin:0;color:#fff;font-size:clamp(23px,2.4vw,36px);font-weight:500;line-height:1.13;text-wrap:balance}
 .route-tile p{margin:0;color:#fff;font-size:13px;letter-spacing:.04em}
 .route-tile .route-tile-status{opacity:.83;font-size:12px}
 .route-tile button,.route-tile-link{text-decoration:none;border:1px solid #f4ede3;border-radius:3px;background:#f4ede3;color:#24221d;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
 .route-tile button:hover,.route-tile-link:hover{background:#fff}
 .route-tile button:focus-visible,.route-tile-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.route-cover-note{position:absolute;top:10px;left:10px;max-width:calc(100% - 20px);padding:4px 8px;border-radius:6px;color:#fff;background:rgba(35,34,30,.76);line-height:1.15;z-index:1}
+.route-photo-credits{margin:12px 0 0;color:#555;line-height:1.5}.route-photo-credits summary{cursor:pointer}.route-photo-credits ul{margin:.5rem 0 0;padding-left:1.5rem}.route-photo-credits a{color:inherit;text-underline-offset:.2em}
 #shuran-highlights{margin-bottom:22px}
 #shuran-highlights[hidden]{display:none}
 @media(max-width:900px){.route-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -791,7 +796,7 @@ main #fleet{padding-block-end:6px}
 #hero-video-status[hidden]{display:none}
 html:has(#hero-video[open]){overflow:hidden}
 </style>
-<link rel="stylesheet" href="/routes/camping-badge.css?v=corner-1">
+<link rel="stylesheet" href="/routes/camping-badge.css?v=red-outline-2">
 <link rel="stylesheet" href="/typography.css">
 </head>
 <body>
@@ -907,13 +912,12 @@ html:has(#hero-video[open]){overflow:hidden}
     <img src="/photos/shuran-cover-kama-clear.webp" width="1483" height="1061" alt="Церковь над высоким берегом Камы в Шуране" loading="lazy" decoding="async">
     <div class="route-tile-inner">
       <h3 id="shuran-title">Шуран</h3>
-      <p>Закат над Камой<br>2 ночи · около 1 ч 10 мин из Казани</p>
-      <p>Приезжайте засветло.</p>
+      <p>2 ночи</p>
       <a class="route-tile-link" href="/routes/shuran.html">Подробнее</a>
     </div>
   </article>
   <article class="route-tile" id="izumrudnoe" aria-labelledby="izumrudnoe-title">
-    <img src="/izumrud-route/panorama.webp" width="1768" height="942" style="object-position:42% center;filter:brightness(1.025) saturate(.83)" alt="Изумрудное озеро с возвышенности" loading="lazy" decoding="async">
+    <img src="/izumrud-route/between-the-pines.webp" width="1312" height="1006" style="object-position:center 55%" alt="Изумрудное озеро между соснами в летний день" loading="lazy" decoding="async">
     <div class="route-tile-inner">
       <h3 id="izumrudnoe-title">Озеро Изумрудное</h3>
       <p>2 дня · 1 ночь</p>
@@ -921,9 +925,9 @@ html:has(#hero-video[open]){overflow:hidden}
     </div>
   </article>
   <article class="route-tile route-tile-camping" id="kamskoye-ustye" aria-labelledby="kamskoye-ustye-title">
-    <img src="/kamskoe-route/hero.webp" width="1550" height="1032" alt="Волга с горы Лобач" loading="lazy" decoding="async">
+    <img src="/kamskoe-route/lobach.webp" width="860" height="638" style="object-position:center 55%;filter:saturate(.91) brightness(1.035)" alt="Гора Лобач со стороны Камского Устья, Волга" loading="lazy" decoding="async">
     <div class="route-tile-inner">
-      <span class="camping-badge">Место для выезда</span>
+      <span class="camping-badge">Кемпинг</span>
       <h3 id="kamskoye-ustye-title">Камское Устье</h3>
       <p>4 дня · 3 ночи</p>
       <a class="route-tile-link" href="/routes/kamskoye-ustye.html">Подробнее</a>
@@ -938,11 +942,11 @@ html:has(#hero-video[open]){overflow:hidden}
     <div class="route-tile-inner"><h3 id="sviyazhsk-title">Свияжск</h3><p>1 день · 1 ночь</p><a class="route-tile-link" href="/routes/sviyazhsk.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="uslon-labyshka" aria-labelledby="uslon-title">
-    <img src="/photos/routes/verhniy-uslon/1-thumb.webp" width="640" height="480" alt="Печищи вдоль высокого правого берега Волги" loading="lazy" decoding="async">
+    <img src="/photos/routes/verhniy-uslon/3-thumb.webp" width="640" height="480" style="object-position:center 50%" alt="Светлые склоны Печищинского геологического разреза" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="uslon-title">Верхний Услон</h3><p>1 ночь</p><a class="route-tile-link" href="/routes/verhniy-uslon.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="petyal" aria-labelledby="petyal-title">
-    <img src="/photos/routes/petyal/petyal-village-thumb.webp" width="640" height="480" alt="Летняя деревенская улица у церкви Гурия Казанского" loading="lazy" decoding="async">
+    <img src="/photos/routes/petyal/stream-thumb.webp" width="640" height="480" style="object-position:center 55%;filter:brightness(1.10)" alt="Природа у Петъяла: лес и река Петьялка неподалёку" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="petyal-title">Петъял</h3><p>1 день</p><a class="route-tile-link" href="/routes/petyal.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="sosnovyy-bereg-meshi" aria-labelledby="mesha-title">
@@ -951,10 +955,11 @@ html:has(#hero-video[open]){overflow:hidden}
   </article>
   <article class="route-tile" id="minger" aria-labelledby="minger-title">
     <img src="/routes/minger-scheme.svg" width="1000" height="600" alt="Схема летней поездки из Казани в Мингер" loading="lazy" decoding="async">
+    <span class="route-cover-note">Иллюстрация</span>
     <div class="route-tile-inner"><h3 id="minger-title">Мингер</h3><p>1 день · лето</p><a class="route-tile-link" href="/routes/minger.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="ilet-krasnogorskiy" aria-labelledby="ilet-title">
-    <img src="/photos/routes/ilet/river-thumb.webp" width="640" height="480" alt="Летний вид на реку Илеть в Звениговском районе" loading="lazy" decoding="async">
+    <img src="/photos/routes/ilet/river-sunny-cover.webp" width="900" height="600" style="object-position:center 55%" alt="Солнечный летний вид на реку Илеть в Звениговском районе, не точка маршрута" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="ilet-title">Илеть у Красногорского</h3><p>1 день · лето · разведываем</p><a class="route-tile-link" href="/routes/ilet-krasnogorskiy.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="yalchik" aria-labelledby="yalchik-title">
@@ -963,6 +968,7 @@ html:has(#hero-video[open]){overflow:hidden}
   </article>
   <article class="route-tile" id="yanga-sala" aria-labelledby="yanga-sala-title">
     <img src="/photos/routes/yanga-sala/valley.svg" width="960" height="600" style="object-position:center 55%" alt="Схематичная иллюстрация луговых склонов и долины Нурминки" loading="lazy" decoding="async">
+    <span class="route-cover-note">Иллюстрация</span>
     <div class="route-tile-inner"><h3 id="yanga-sala-title">Янга-Сала</h3><p>1 день</p><a class="route-tile-link" href="/routes/yanga-sala.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="ptichiy-polet" aria-labelledby="ptichiy-polet-title">
@@ -974,39 +980,38 @@ html:has(#hero-video[open]){overflow:hidden}
     <div class="route-tile-inner"><h3 id="iske-kazan-title">Иске Казан</h3><p>1 день</p><a class="route-tile-link" href="/routes/iske-kazan.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="kyzyl-bayrak" aria-labelledby="kyzyl-bayrak-title">
-    <img src="/photos/routes/kyzyl-bayrak/volga-nik-rech.jpg" width="900" height="675" alt="Мечеть и высокий берег Волги в Кызыл-Байраке, вид с воды" loading="lazy" decoding="async">
+    <img src="/photos/routes/kyzyl-bayrak/cliffs-cover.webp" width="855" height="481" alt="Кзыл-Байракский геологический разрез: высокий обрыв и Волга" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="kyzyl-bayrak-title">Кызыл-Байрак</h3><p>Высокий берег Волги · 1 день · около 70 км</p><a class="route-tile-link" href="/routes/kyzyl-bayrak.html">Подробнее</a></div>
-  <a class="route-tile-photo-credit" href="https://fototerra.ru/photo-page/Russia/Kazan/137971">Фото: nik_rech / ФотоТерра · CC 3.0</a>
   </article>
   <article class="route-tile" id="bolshie-dyurtili" aria-labelledby="bolshie-dyurtili-title">
     <img src="/photos/routes/bolshie-dyurtili/winter-spring.svg" width="960" height="600" style="object-position:center 55%" alt="Иллюстрация: зимняя лестница с перилами и открытая вода между снежными берегами" loading="lazy" decoding="async">
+    <span class="route-cover-note">Иллюстрация</span>
     <div class="route-tile-inner"><h3 id="bolshie-dyurtili-title">Большие Дюртили</h3><p>Зимняя поездка · 1 день</p><a class="route-tile-link" href="/routes/bolshie-dyurtili.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-drive-park" aria-labelledby="camping-drive-park-title">
     <img src="/photos/routes/camping-drive-park/day-cover-thumb.webp" width="640" height="480" alt="Осенний пейзаж Васильева, вид окрестностей посёлка" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-drive-park-title">Васильево</h3><p>около 30 км · 1 день</p><a class="route-tile-link" href="/routes/camping-drive-park.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-drive-park-title">Васильево</h3><p>около 30 км · 1 день</p><a class="route-tile-link" href="/routes/camping-drive-park.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-osinovo" aria-labelledby="camping-osinovo-title">
     <img src="/photos/routes/camping-osinovo/day-cover-thumb.webp" width="640" height="480" alt="Лесопарк Лебяжье, Казань: одна из точек по дороге в Осиново" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-osinovo-title">Осиново</h3><p>около 22 км · 1 день</p><a class="route-tile-link" href="/routes/camping-osinovo.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-osinovo-title">Осиново</h3><p>около 22 км · 1 день</p><a class="route-tile-link" href="/routes/camping-osinovo.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-molodost-oryol" aria-labelledby="camping-molodost-oryol-title">
     <img src="/photos/routes/camping-molodost-oryol/region-thumb.webp" width="640" height="480" alt="Берег Волги у Зелёного Бора, не территория кемпинга" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-molodost-oryol-title">Орёл</h3><p>около 35 км · 1 день</p><a class="route-tile-link" href="/routes/camping-molodost-oryol.html">Подробнее</a></div>
-  <a class="route-tile-photo-credit" href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%B3%D0%B0_%D0%B2_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5_%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE_%D0%91%D0%BE%D1%80%D0%B0_-_panoramio_(6).jpg">Зелёный Бор · Александр Фукс · CC BY 3.0</a>
+    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-molodost-oryol-title">Орёл</h3><p>около 35 км · 1 день</p><a class="route-tile-link" href="/routes/camping-molodost-oryol.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-volga-glamp" aria-labelledby="camping-volga-glamp-title">
     <img src="/photos/routes/camping-volga-glamp/day-cover-thumb.webp" width="640" height="480" alt="Правый берег Илети со стороны Птичьего Полёта, не территория кемпинга" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-volga-glamp-title">Устье Илети</h3><p>около 66 км · 1 день</p><a class="route-tile-link" href="/routes/camping-volga-glamp.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-volga-glamp-title">Устье Илети</h3><p>около 66 км · 1 день</p><a class="route-tile-link" href="/routes/camping-volga-glamp.html">Подробнее</a></div>
   </article>
 
   <article class="route-tile route-tile-camping" id="camping-semruk" aria-labelledby="camping-semruk-title">
     <img src="/routes/semruk-day-cover.svg" width="640" height="480" alt="Деревянные декорации кинопосёлка Семрук у Белых гор" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-semruk-title">Семрук и Белые горы</h3><p>около 50 км · 1 день</p><a class="route-tile-link" href="/routes/camping-semruk.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-semruk-title">Семрук и Белые горы</h3><p>около 50 км · 1 день</p><a class="route-tile-link" href="/routes/camping-semruk.html">Подробнее</a></div>
   </article>
   <article class="route-tile route-tile-camping" id="camping-vmeste-labyshka" aria-labelledby="camping-vmeste-labyshka-title">
     <img src="/photos/routes/camping-vmeste-labyshka/day-cover-thumb.webp" width="640" height="480" alt="Волга у Красновидово, соседняя остановка маршрута" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><span class="camping-badge">Место для выезда</span><h3 id="camping-vmeste-labyshka-title">Лабышка</h3><p>до 92 км · 1 день</p><a class="route-tile-link" href="/routes/camping-vmeste-labyshka.html">Подробнее</a></div>
+    <div class="route-tile-inner"><span class="camping-badge">Кемпинг</span><h3 id="camping-vmeste-labyshka-title">Лабышка</h3><p>до 92 км · 1 день</p><a class="route-tile-link" href="/routes/camping-vmeste-labyshka.html">Подробнее</a></div>
   </article>
   <article class="route-tile" id="mizinovo" aria-labelledby="mizinovo-title">
     <img src="/photos/routes/mizinovo/cover-thumb.webp" width="640" height="480" alt="Дельта Свияги. Фото окрестностей, не точка у Мизиново" loading="lazy" decoding="async">
@@ -1014,6 +1019,13 @@ html:has(#hero-video[open]){overflow:hidden}
   </article>
 
 </div>
+<details class="route-photo-credits"><summary>Источники фотографий</summary><ul>
+<li>Камское Устье: <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B3%D0%BE%D1%80%D1%83_%D0%9B%D0%BE%D0%B1%D0%B0%D1%87_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BA%D0%B0_%D0%9A%D0%B0%D0%BC%D1%81%D0%BA%D0%BE%D0%B5_%D0%A3%D1%81%D1%82%D1%8C%D0%B5.JPG">MarSaf / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Фото кадрировано, скорректированы яркость и насыщенность.</li>
+<li>Петъял: Петьялка у Малой Сосновки. <a href="https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%81%D1%82_%D0%BD%D0%B0%D0%B4_%D1%80%D0%B5%D0%BA%D0%BE%D0%B9_%D0%9F%D0%BE%D0%B4_(%D0%9F%D0%B5%D1%82%D1%8C%D1%8F%D0%BB%D0%BA%D0%B0)_%D0%B8%D0%B4%D0%B5%D1%82_%D0%BA_%D0%BA%D1%83%D0%BF%D0%B5%D0%BB%D0%B8_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%D0%BD%D0%BE%D0%B9_%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B8_%D1%83_%D0%B4_%D0%9C._%D0%A1%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0.jpg">Marinellat / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Фото кадрировано, скорректирована яркость.</li>
+<li>Кызыл-Байрак: <a href="https://commons.wikimedia.org/wiki/File:Разрез_Кзыл-Байрак.jpg">Adropos / Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Разрез в окрестностях села. Архивное фото мечети, ранее использованное на карточке: <a href="https://fototerra.ru/photo-page/Russia/Kazan/137971">nik_rech / ФотоТерра · CC 3.0, без модификации</a>.</li>
+<li>Илеть: <a href="https://commons.wikimedia.org/wiki/File:Река_Илеть_22.jpg">Ефремов Олег / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Фото реки в Звениговском районе, не точка маршрута; изменён размер.</li>
+<li>Орёл: вид Волги у Зелёного Бора, не территория кемпинга. <a href="https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BB%D0%B3%D0%B0_%D0%B2_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5_%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE_%D0%91%D0%BE%D1%80%D0%B0_-_panoramio_(6).jpg">Александр Фукс / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</li>
+</ul></details>
 </section>
   <!-- КАК ПРОХОДИТ ПОЕЗДКА — снимает тревогу "что будет после клика на бронирование" -->
 <div class="wrap rental-details-wrap">
