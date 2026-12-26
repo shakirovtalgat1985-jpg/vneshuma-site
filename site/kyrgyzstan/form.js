@@ -10,13 +10,13 @@
  }
  if(!f)return;
  let en=document.documentElement.lang==='en';
- const route=f.elements.route,base=f.elements.base,days=f.elements.days,summary=document.getElementById('kg-total');
+ const route=f.elements.route,base=f.elements.base,days=f.elements.days,summary=document.getElementById('kg-total'),suggestion=document.getElementById('kg-base-suggestion');
  // The form is only a local request composer; no data is sent until the traveler opens Telegram and presses Send.
  function calc(){let n=Number(days.value);summary.textContent=(en?'Estimated vehicle rental: ':'Ориентир аренды: ')+(n*9500).toLocaleString(en?'en-US':'ru-RU')+(en?' KGS':' сом');}
- function selectRoute(){let opt=route.selectedOptions[0]; if(opt && opt.dataset.base)base.value=opt.dataset.base;if(opt &&opt.dataset.days)days.value=opt.dataset.days;calc();}
+ function selectRoute(){let opt=route.selectedOptions[0];if(opt && opt.dataset.days)days.value=opt.dataset.days;const recommended=opt?.dataset.base;const city=recommended==='north'?(en?'Cholpon-Ata':'Чолпон-Ата'):recommended==='east'?(en?'Karakol':'Каракол'):'';suggestion.textContent=city?(en?'Suggested pickup for this route: ':'Для этого маршрута рекомендуем: ')+city:'';suggestion.hidden=!city;calc();}
  if(p.get('route')){let option=[...route.options].find(o=>o.value===clean(p.get('route')));if(option){route.value=option.value;selectRoute();}}
- if(p.get('base') && [...base.options].some(o=>o.value===clean(p.get('base'))))base.value=clean(p.get('base'));
- route.addEventListener('change',selectRoute);days.addEventListener('change',calc);calc();
+ // Pickup is always an explicit visitor choice, even when arriving via a route link.
+ route.addEventListener('change',selectRoute);days.addEventListener('change',calc);selectRoute();
  const date=f.elements.start;let min=new Date();min.setDate(min.getDate()+1);date.min=min.toISOString().slice(0,10);
  f.addEventListener('submit',e=>{
   e.preventDefault();if(!f.reportValidity())return;
