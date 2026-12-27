@@ -802,7 +802,7 @@ html:has(#hero-video[open]){overflow:hidden}
 /* Общие карточки маршрутов: одна обложка, название, длительность. */
 #travel-routes .route-showcase .route-tile{aspect-ratio:4/3;min-height:0;place-items:end center;border-radius:10px}
 #travel-routes .route-tile .route-tile-inner{background:none;border:0;border-radius:0;padding:16px 14px;gap:6px;max-width:100%;width:100%;box-sizing:border-box}
-#travel-routes .route-tile h3{margin:0;overflow-wrap:anywhere;text-wrap:balance}
+#travel-routes .route-tile h3{margin:0;overflow-wrap:anywhere;text-wrap:balance;font-weight:400;text-shadow:0 1px 3px rgba(25,23,19,.62)}
 #travel-routes .route-tile p{margin:0;letter-spacing:0}
 #travel-routes .route-tile:not(.route-tile-planned)::after{background:linear-gradient(180deg,transparent 30%,rgba(15,18,14,.62) 100%)}
 #travel-routes .route-tile .route-tile-link{position:absolute;inset:0;z-index:3;display:block;margin:0;padding:0;border:0;background:transparent;color:transparent;font-size:0!important;border-radius:inherit}
@@ -952,10 +952,6 @@ html:has(#hero-video[open]){overflow:hidden}
     <img src="/photos/routes/sviyazhsk/1-thumb.webp" width="640" height="480" alt="Свияжск с высоты над водохранилищем" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="sviyazhsk-title">Свияжск</h3><a class="route-tile-link" href="/routes/sviyazhsk.html" aria-label="Подробнее: Свияжск">Подробнее</a></div>
   </article>
-<article class="route-tile" id="uslon-labyshka" aria-labelledby="uslon-title">
-    <img src="/photos/routes/verhniy-uslon/3-thumb.webp" width="640" height="480" style="object-position:center 50%" alt="Светлые склоны Печищинского геологического разреза" loading="lazy" decoding="async">
-    <div class="route-tile-inner"><h3 id="uslon-title">Верхний Услон</h3><a class="route-tile-link" href="/routes/verhniy-uslon.html" aria-label="Подробнее: Верхний Услон">Подробнее</a></div>
-  </article>
 <article class="route-tile" id="petyal" aria-labelledby="petyal-title">
     <img src="/photos/routes/petyal/stream-thumb.webp" width="640" height="480" style="object-position:center 55%;filter:brightness(1.10)" alt="Природа у Петъяла: лес и река Петьялка неподалёку" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="petyal-title">Петъял</h3><a class="route-tile-link" href="/routes/petyal.html" aria-label="Подробнее: Петъял">Подробнее</a></div>
@@ -1013,7 +1009,7 @@ html:has(#hero-video[open]){overflow:hidden}
     <div class="route-tile-inner"><h3 id="camping-volga-glamp-title">Устье Илети</h3><a class="route-tile-link" href="/routes/camping-volga-glamp.html" aria-label="Подробнее: Устье Илети">Подробнее</a></div>
   </article>
 <article class="route-tile route-tile-camping" id="camping-semruk" aria-labelledby="camping-semruk-title">
-    <img src="/photos/routes/cover-refresh/semruk-kama.webp" width="1200" height="900" alt="Камское море в Лаишеве, соседняя остановка маршрута Семрук" loading="lazy" decoding="async">
+    <img src="/routes/semruk-day-cover.svg" width="960" height="720" style="filter:brightness(1.05) sepia(.06)" alt="Деревянные декорации кинопосёлка Семрук у Белых гор" loading="lazy" decoding="async">
     <div class="route-tile-inner"><h3 id="camping-semruk-title">Семрук и Белые горы</h3><a class="route-tile-link" href="/routes/camping-semruk.html" aria-label="Подробнее: Семрук и Белые горы">Подробнее</a></div>
   </article>
 <article class="route-tile route-tile-camping" id="camping-vmeste-labyshka" aria-labelledby="camping-vmeste-labyshka-title">
