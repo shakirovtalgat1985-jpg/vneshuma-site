@@ -55,9 +55,13 @@
     original.clear();attrOriginal.clear();document.documentElement.lang=originalLang||'ru';
   }
   const control=document.createElement('div');control.className='vne-language';control.setAttribute('role','group');control.setAttribute('aria-label','Language / Язык');
-  const buttons={};for(const [id,label] of [['ru','RU'],['en','English']]) {const b=document.createElement('button');b.type='button';b.textContent=label;b.lang=id;b.addEventListener('click',()=> choose(id,true));buttons[id]=b;control.append(b);}
+  const buttons={};for(const [id,label,accessible] of [['ru','RU','Русский'],['en','EN','English']]) {
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.lang=id;b.setAttribute('aria-label',accessible);b.addEventListener('click',()=> choose(id,true));buttons[id]=b;control.append(b);
+    if(id==='ru'){const slash=document.createElement('span');slash.className='vne-language-divider';slash.textContent='/';slash.setAttribute('aria-hidden','true');control.append(slash);}
+  }
   const status=document.createElement('span');status.className='vne-language-status';status.setAttribute('role','status');control.append(status);
-  document.body.prepend(control);
+  const mount=document.querySelector('.hero-slideshow') || document.querySelector('header nav.top, header .nav-right');
+  if(mount)mount.append(control);else document.body.prepend(control);
   if(kyrgyz)document.querySelectorAll('a[data-kg-nav][hreflang]').forEach(a=>a.hidden=true);
   function showState(v) {buttons.ru.setAttribute('aria-pressed',String(v==='ru'));buttons.en.setAttribute('aria-pressed',String(v==='en'));}
   async function choose(v, explicit=false) {
