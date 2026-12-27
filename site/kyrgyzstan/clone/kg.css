@@ -12,3 +12,5 @@
 .kg-home .kg-spin-video{opacity:0;pointer-events:none}.kg-home .kg-spin-video.kg-spin-playing{opacity:1}.kg-home .kg-fleet-label{z-index:3}.kg-route .kg-photo-pending{display:grid;place-items:center;aspect-ratio:4/3;background:#e8e4da;color:#454c42;border-radius:8px}.kg-home .form-grid button:disabled{opacity:.55;cursor:not-allowed}
 
 .kg-home .kg-extra-preview{margin:0}.kg-home .kg-extra-preview img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff}.kg-home .kg-extra-preview figcaption{font-size:var(--vne-size-body,16px);color:#545b50;margin:6px 0}
+
+.kg-home .kg-research-routes{margin-top:24px}.kg-home .kg-research-routes .route-showcase{margin-top:16px}.kg-home .kg-research-routes .info-disclosure-content p{margin:0 0 16px;line-height:1.55}.kg-route .kg-dist a{font-weight:400;text-decoration:underline;text-underline-offset:.2em}
