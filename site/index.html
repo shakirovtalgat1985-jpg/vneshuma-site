@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preload" as="image" href="/photos/vneshuma-logo-white-v1.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/photos/vneshuma-lockup-v3.svg" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-mobile-web.webp" media="(max-width: 640px)" fetchpriority="high">
 <link rel="preload" as="image" href="/photos/hero-jimny-shore-web.webp" media="(min-width: 641px)" fetchpriority="high">
 <script defer src="/fleet-v19.js?spin=5"></script>
@@ -813,6 +813,7 @@ html:has(#hero-video[open]){overflow:hidden}
 </style>
 
 <link rel="stylesheet" href="/i18n.css"><script defer src="/i18n.js"></script>
+<link rel="stylesheet" href="/brand-lockup.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none;overflow:hidden">
@@ -836,7 +837,7 @@ html:has(#hero-video[open]){overflow:hidden}
 <!-- HERO: полноэкранное слайд-шоу, без подписей -->
 <div class="hero-slideshow" id="heroSlides">
   <div class="hero-slide active"><picture><source media="(max-width: 640px)" srcset="/photos/hero-jimny-mobile-web.webp"><img src="photos/hero-jimny-shore-web.webp" fetchpriority="high" loading="eager" alt="Автомобиль на берегу на закате"></picture></div>
-  <a href="#" class="brand hero-brand" aria-label="Вне шума — главная"><img class="hero-logo-texture" src="/photos/vneshuma-logo-white-v1.webp" width="221" height="157" alt="" aria-hidden="true" loading="eager" fetchpriority="high"><span class="hero-logo-wordmark" aria-hidden="true">ВНЕ ШУМА</span></a>
+  <a href="#" class="brand hero-brand vne-brand-lockup vne-brand-on-dark" aria-label="Вне шума — главная"><img class="hero-logo-texture vne-lockup-image" src="/photos/vneshuma-lockup-v3.svg" width="442" height="378" alt="" aria-hidden="true" loading="eager" fetchpriority="high"></a>
   <a class="hero-discount" id="hero-discount" href="#rental-prices"><strong>Скидка 20%</strong></a>
   <a id="hero-video-open" class="hero-video-open" href="#video-journal" aria-haspopup="dialog"><span aria-hidden="true">▷</span> Видео вне шума</a>
   <div class="hero-dots" id="heroDots"></div>
@@ -1237,7 +1238,7 @@ addEventListener('hashchange',revealRentalSection);revealRentalSection();
   </div>
 </div>
 
-<footer>
+<footer><div class="vne-brand-footer"><a class="vne-brand-lockup " href="/" aria-label="Вне шума — главная"><img class="vne-lockup-image" src="/photos/vneshuma-lockup-v3.svg" width="442" height="378" alt="" aria-hidden="true" decoding="async"></a></div>
   <div class="wrap footer-info">
     <nav aria-label="Информация о проекте"><span class="footer-label">Информация</span><a href="#travel-routes">Маршруты</a><a href="#video-journal">Видео</a><a href="/payment-info.html">Оплата, выдача и возврат</a><a href="/rental-terms.html">Условия аренды</a><a href="/about.html">О проекте</a><a href="/journal-vne-shuma.html">История «Вне шума»</a><a href="#rental-faq">Вопросы и ответы</a><a href="/photo-credits.html">Авторы фото</a></nav>
     <div id="contacts"><span class="footer-label">Контакты</span><a href="tel:+79297250006">+7 929 725-00-06</a><span>Казань · выдача по договорённости</span></div>

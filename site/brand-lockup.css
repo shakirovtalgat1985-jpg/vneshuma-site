@@ -1,0 +1,12 @@
+/* One lockup across VNE SHUMA. The original textured mark is embedded unchanged; lowercase Russian wordmark remains part of the independent SVG. */
+.vne-brand-lockup:not(.hero-brand){display:inline-flex!important;align-items:center;justify-content:center;line-height:0!important;vertical-align:middle;flex:0 0 auto;width:clamp(72px,12vw,102px);max-width:100%;text-decoration:none!important;white-space:normal!important}
+.vne-brand-lockup .vne-lockup-image{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important;filter:brightness(0)!important;opacity:1!important;mix-blend-mode:normal!important}
+.vne-brand-lockup.vne-brand-on-dark .vne-lockup-image,.vne-brand-lockup.hero-brand .vne-lockup-image{filter:none!important}
+.hero-brand.vne-brand-lockup{display:block!important;width:clamp(110px,16vw,210px);line-height:0!important;max-width:60vw;min-width:0}
+.hero-brand.vne-brand-lockup .vne-lockup-image{width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important}
+.vne-brand-lockup:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:4px}
+.vne-brand-footer{display:flex!important;align-items:center;justify-content:center;max-width:100%;margin:0 auto 20px;line-height:0}
+.vne-brand-footer .vne-brand-lockup{width:108px;max-width:36vw}
+.vne-brand-top{display:flex;align-items:center;gap:14px;min-width:0;max-width:100%;margin-bottom:16px}
+.vne-brand-map{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+@media(max-width:640px){.vne-brand-lockup:not(.hero-brand){width:76px}.vne-brand-footer .vne-brand-lockup{width:92px}.vne-brand-footer{margin-bottom:16px}.vne-brand-top{gap:10px;margin-bottom:12px}.hero-brand.vne-brand-lockup{width:clamp(108px,34vw,164px)}}
