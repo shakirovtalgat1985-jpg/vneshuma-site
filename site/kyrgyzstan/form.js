@@ -29,3 +29,13 @@
   let link=document.getElementById('kg-open');link.href='https://t.me/Talgat_Shakirov';link.classList.remove('hidden');const copy=document.getElementById('kg-copy');if(copy)copy.classList.remove('hidden');
  });
 })();
+
+// Keep the fixed inquiry shortcut out of the way while the actual form is visible.
+(() => {
+ const shortcut=document.querySelector('.kg-home .float-contact.camp-contact-v2[href="#inquiry"]');
+ const booking=document.querySelector('.kg-home #booking');
+ if(!shortcut||!booking||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(([entry])=>{
+   shortcut.classList.toggle('kg-inquiry-visible',entry.isIntersecting);
+ },{threshold:0}).observe(booking);
+})();
