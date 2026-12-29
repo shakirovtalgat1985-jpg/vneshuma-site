@@ -21,7 +21,8 @@
  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);date.min=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');
  function calculate(){
    const n=Number(days.value), sum=n*dayRate;
-   total.textContent=fmt(sum)+(en?' KGS':' сом')+' · ≈ $'+fmt(Math.round(sum/usd))+' · ≈ €'+fmt(Math.round(sum/eur));
+   total.textContent=fmt(sum)+(en?' KGS':' сом');
+   const converted=document.getElementById('kg-converted');if(converted)converted.textContent='≈ $'+fmt(Math.round(sum/usd))+' · ≈ €'+fmt(Math.round(sum/eur));
    fallback.hidden=true;status.textContent='';
  }
  function recommendDuration(){
@@ -38,6 +39,9 @@
  }
  const option=[...route.options].find(o=>o.value===clean(p.get('route')));
  if(option)route.value=option.value;
+ const baseOption=[...base.options].find(o=>o.value===clean(p.get('base')));
+ if(baseOption)base.value=baseOption.value;
+ if((option&&option.value!=='any')||(baseOption&&baseOption.value!=='either')){const details=document.getElementById('kg-optional');if(details)details.open=true;}
  route.addEventListener('change',selectRoute);
  days.addEventListener('change',()=>{manualDuration=true;calculate();});
  date.addEventListener('change',()=>{recommendDuration();calculate();});
