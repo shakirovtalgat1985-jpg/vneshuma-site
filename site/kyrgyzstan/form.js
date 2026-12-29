@@ -10,10 +10,10 @@
  }
  if(!f)return;
  const en=document.documentElement.lang==='en', lc=en?'en-US':'ru-RU';
- const dayRate=150, usd=87.45, eur=93.3398;
+ const dayRate=150;
  const fmt=n=>n.toLocaleString(lc,{maximumFractionDigits:0});
  const route=f.elements.route,base=f.elements.base,days=f.elements.days,date=f.elements.start;
- const total=document.getElementById('kg-total'),suggestion=document.getElementById('kg-base-suggestion');
+ const total=document.getElementById('kg-total');
  const draft=document.getElementById('kg-draft'),status=document.getElementById('kg-status'),fallback=document.getElementById('kg-fallback'),link=document.getElementById('kg-open');
  const submit=f.querySelector('button[type="submit"]');
  const selected=field=>field.selectedOptions[0]?.textContent.trim()||'';
@@ -21,8 +21,7 @@
  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);date.min=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');
  function calculate(){
    const n=Number(days.value), sum=n*dayRate;
-   total.textContent='€'+fmt(sum);
-   const converted=document.getElementById('kg-converted');if(converted)converted.textContent='≈ '+fmt(Math.round(sum*eur))+(en?' KGS':' сом')+' · ≈ $'+fmt(Math.round(sum*eur/usd));
+   total.textContent='$'+fmt(sum);
    fallback.hidden=true;status.textContent='';
  }
  function recommendDuration(){
@@ -32,16 +31,12 @@
  }
  function selectRoute(){
    recommendDuration();
-   const o=route.selectedOptions[0], recommended=o?.dataset.base;
-   const city=recommended==='north'?(en?'Cholpon-Ata':'Чолпон-Ата'):recommended==='east'?(en?'Karakol':'Каракол'):'';
-   suggestion.textContent=city?(o?.dataset.research==='true'?(en?'Under review. Suggested pickup: ':'Маршрут на проверке. Точка выдачи: '):(en?'Suggested pickup: ':'Удобная точка выдачи: '))+city:'';
-   suggestion.hidden=!city;calculate();
+   calculate();
  }
  const option=[...route.options].find(o=>o.value===clean(p.get('route')));
  if(option)route.value=option.value;
  const baseOption=[...base.options].find(o=>o.value===clean(p.get('base')));
  if(baseOption)base.value=baseOption.value;
- if((option&&option.value!=='any')||(baseOption&&baseOption.value!=='either')){const details=document.getElementById('kg-optional');if(details)details.open=true;}
  route.addEventListener('change',selectRoute);
  days.addEventListener('change',()=>{manualDuration=true;calculate();});
  date.addEventListener('change',()=>{recommendDuration();calculate();});
@@ -53,9 +48,9 @@
      en?'Hello! I am interested in VNE SHUMA in Kyrgyzstan.':'Здравствуйте! Интересует поездка «Вне шума» в Кыргызстане.',
      (en?'Departure: ':'Дата выезда: ')+date.value,
      (en?'Rental days: ':'Суток аренды: ')+n,
-     (en?'Pickup: ':'Точка выдачи: ')+selected(base),
-     (en?'Route: ':'Маршрут: ')+selected(route),
-     (en?'Estimated vehicle rental: ':'Ориентировочная стоимость аренды: ')+'€'+fmt(n*dayRate)+' (≈ '+fmt(Math.round(n*dayRate*eur))+(en?' KGS':' сом')+')',
+     ...(base.value==='either'?[]:[(en?'Pickup: ':'Точка выдачи: ')+selected(base)]),
+     ...(route.value==='any'?[]:[(en?'Route: ':'Маршрут: ')+selected(route)]),
+     (en?'Estimated vehicle rental: ':'Ориентировочная стоимость аренды: ')+'$'+fmt(n*dayRate),
      en?'I understand this is a pre-launch enquiry, not a reservation.':'Понимаю, что это предварительная заявка, не бронь.',
      'KG | '+source+' | '+campaign
    ].join('\n');
