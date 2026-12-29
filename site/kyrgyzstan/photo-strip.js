@@ -93,6 +93,7 @@
     }
     function displayPhoto(image, direction, request) {
       const outgoing = shown;
+      image.removeAttribute('aria-hidden');
       if (image === outgoing) return;
       for (const layer of crop.children) if (layer !== outgoing) layer.remove();
       outgoing?.classList.remove('strip-photo-enter');
@@ -146,14 +147,14 @@
     function step(direction) { showPhoto(activeIndex + direction, direction); }
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const canHover = matchMedia('(hover: hover)');
-    let setWidth = 0, autoplay = true, resumeTimer, previousTime = 0, trigger;
+    let setWidth = 0, autoplay = true, userPaused = false, resumeTimer, previousTime = 0, trigger;
     let position = strip.scrollLeft;
     function measure() { setWidth = track.scrollWidth / 2; }
     function tick(now) {
       const elapsed = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 0;
       previousTime = now;
       const usingKeyboard = track.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
-      if (stripVisible && autoplay && setWidth && !dialog.open && !reduceMotion.matches && !usingKeyboard && !(canHover.matches && strip.matches(':hover'))) {
+      if (stripVisible && autoplay && !userPaused && setWidth && !dialog.open && !reduceMotion.matches && !usingKeyboard && !(canHover.matches && strip.matches(':hover'))) {
         position = (position + 18 * elapsed) % setWidth;
         strip.scrollLeft = position;
       } else {
@@ -168,9 +169,29 @@
     function pause() { autoplay = false; clearTimeout(resumeTimer); }
     function scheduleResume() {
       clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { position = strip.scrollLeft; autoplay = true; }, 2500);
+      if (userPaused) return;
+      resumeTimer = setTimeout(() => { if (!userPaused) { position = strip.scrollLeft; autoplay = true; } }, 2500);
     }
 
+    const motionToggle = document.getElementById('kg-strip-motion');
+    if (motionToggle) {
+      const en = document.documentElement.lang === 'en';
+      function updateMotionToggle() {
+        motionToggle.hidden = reduceMotion.matches;
+        const label = userPaused ? (en ? 'Resume photo scrolling' : 'Возобновить листание фотографий') : (en ? 'Pause photo scrolling' : 'Приостановить листание фотографий');
+        motionToggle.setAttribute('aria-label', label);
+        motionToggle.title = label;
+        motionToggle.querySelector('path').setAttribute('d', userPaused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM14 5h4v14h-4z');
+      }
+      motionToggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        if (userPaused) pause();
+        else { clearTimeout(resumeTimer); position = strip.scrollLeft; autoplay = true; }
+        updateMotionToggle();
+      });
+      reduceMotion.addEventListener?.('change', updateMotionToggle);
+      updateMotionToggle();
+    }
     let mouseDown = false, didDrag = false, startX = 0, startScroll = 0;
     track.addEventListener('dragstart', e => e.preventDefault());
     track.addEventListener('mousedown', e => {
