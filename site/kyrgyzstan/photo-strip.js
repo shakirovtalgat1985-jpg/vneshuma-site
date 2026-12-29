@@ -9,6 +9,7 @@
     const error = dialog.querySelector('.strip-photo-error');
     const original = error.querySelector('a');
     const count = dialog.querySelector('.strip-photo-count');
+    const visualDisclaimer = dialog.querySelector('.kg-visual-disclaimer');
     const originalFrames = Array.from(track.querySelectorAll('a.photo-strip-frame'));
     if (!originalFrames.length) return;
     let activeIndex = 0, revision = 0, shown, touchStart, ignoreTapUntil = 0;
@@ -115,6 +116,9 @@
       activeIndex = wrapIndex(index);
       const request = ++revision;
       const frame = originalFrames[activeIndex];
+      const projectVisual = frame.dataset.projectVisual === 'true';
+      dialog.dataset.projectVisual = String(projectVisual);
+      if (visualDisclaimer) visualDisclaimer.hidden = !projectVisual;
       let previewShown = false, originalShown = false;
       count.textContent = (activeIndex + 1) + ' / ' + originalFrames.length;
       error.hidden = true;
@@ -278,6 +282,8 @@
       ignoreTapUntil = 0;
       crop.replaceChildren();
       count.textContent = '';
+      delete dialog.dataset.projectVisual;
+      if (visualDisclaimer) visualDisclaimer.hidden = true;
       if (trigger) trigger.focus({ preventScroll:true });
       scheduleResume();
     });
