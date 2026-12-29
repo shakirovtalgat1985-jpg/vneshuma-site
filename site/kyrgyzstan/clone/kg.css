@@ -33,3 +33,83 @@
 :is(.kg-home,.kg-route,.kg-doc) .vne-language button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
 :is(.kg-route,.kg-doc) .vne-language{color:#202720;background:#fff}
 @media(max-width:640px){.kg-home #kg-inquiry{grid-template-columns:minmax(0,1fr)}.kg-home #kg-inquiry .span2{grid-column:1/-1}.kg-home .float-contact.camp-contact-v2{font-size:14px;padding:10px 16px}.kg-home #booking.booking.wrap .booking-inner{max-width:100%}}
+
+/* Issyk-Kul home: one clear path to an estimate and a self-sent enquiry. */
+.kg-home .kg-simple-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px;padding-block:12px;border-bottom:1px solid #e3e3df}
+.kg-home .kg-simple-nav a{min-height:44px;display:inline-flex;align-items:center;color:#252a25;text-decoration:none;font-size:var(--vne-size-body,16px);line-height:1.35}
+.kg-home .kg-simple-nav a:last-child{text-decoration:underline;text-underline-offset:5px}
+.kg-home .kg-intro{text-align:center;padding-block:36px 22px;max-width:1000px}
+.kg-home .kg-kicker{font-size:var(--vne-size-body,16px);color:#545e52;margin:0 0 12px}
+.kg-home .kg-intro h1{font-size:clamp(23px,3vw,40px);font-weight:500;line-height:1.25;margin:0 auto 15px;max-width:800px}
+.kg-home .kg-lead{font-size:var(--vne-size-body,16px);max-width:760px;margin:0 auto;line-height:1.65}
+.kg-home .kg-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:20px auto;color:#455344}
+.kg-home .kg-chips span{border-bottom:1px solid #c8d1c5;padding:4px 0}
+.kg-home .kg-intro-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin:24px auto 0}
+.kg-home .kg-intro-price strong{font-size:clamp(18px,2.4vw,25px);font-weight:600;white-space:nowrap}
+.kg-home .kg-intro-price>span{font-size:var(--vne-size-body,16px);color:#5d645b}
+.kg-home .kg-primary{min-height:44px;background:#344536;color:#fff;border:1px solid #344536;border-radius:4px;padding:12px 20px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;line-height:1.35}
+.kg-home #booking.kg-simple-booking{margin:0 auto 46px;padding-top:0;padding-bottom:0}
+.kg-home #booking.kg-simple-booking .booking-inner{max-width:840px;padding:clamp(18px,3vw,32px);border:1px solid #d5dad3;border-radius:8px;background:#fff;box-shadow:none}
+.kg-home .kg-simple-booking h2{margin:0 0 10px;text-align:left}
+.kg-home .kg-booking-lead{text-align:left;margin:0 0 20px;line-height:1.5;color:#4b5449}
+.kg-home .kg-simple-booking #kg-inquiry{margin:0}
+.kg-home .kg-summary{display:flex;flex-direction:column;gap:8px;padding:18px;background:#f1f3ee;border:1px solid #d6ddd4;border-radius:4px;text-align:left}
+.kg-home .kg-summary span{font-size:var(--vne-size-body,16px);color:#4b5449}
+.kg-home .kg-summary strong{font-size:clamp(17px,2.4vw,26px);font-weight:600;line-height:1.45;color:#26382c;overflow-wrap:anywhere}
+.kg-home .kg-summary small,.kg-home .kg-form-note,.kg-home #kg-base-suggestion{font-size:13px;font-weight:400;line-height:1.5;color:#565e54;overflow-wrap:anywhere}
+.kg-home .kg-form-note{margin:0}
+.kg-home .kg-simple-booking .kg-primary{width:100%;margin:0;min-height:48px}
+.kg-home .kg-enquiry-fallback[hidden]{display:none!important}
+.kg-home .kg-enquiry-fallback{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;text-align:left}
+.kg-home .kg-enquiry-fallback .copy-text{display:block;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.5;padding:12px;border:1px solid #ddd}
+.kg-home .kg-simple-booking #kg-status:not(:empty){text-align:left;margin:14px 0 0}
+.kg-home .kg-simple-booking #kg-status:empty{display:none}
+.kg-home #fleet .kg-notice{margin:10px auto 16px}
+.kg-home #fleet h2,.kg-home .kg-simple-kit h2,.kg-home .kg-simple-faq h2{margin:0 0 12px;text-align:center}
+.kg-home .kg-simple-kit{margin-block:36px}
+.kg-home .kg-simple-kit>p{max-width:760px;text-align:center;margin:0 auto 20px;line-height:1.55}
+.kg-home .kg-simple-kit .kit-stories{margin:0 auto}
+.kg-home .kg-about{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,1fr);gap:22px;border-top:1px solid #dfe3dd;padding-block:28px;max-width:1000px}
+.kg-home .kg-about h2{margin:0 0 10px}
+.kg-home .kg-about p{margin:0 0 12px;line-height:1.58}
+.kg-home .kg-about #video-journal{display:flex;flex-direction:column;align-self:center;gap:12px}
+.kg-home .kg-simple-faq{max-width:1000px;margin-block:22px 40px}
+.kg-home .kg-simple-faq .faq-list{display:grid;gap:0;margin:0}
+.kg-home .kg-simple-faq .faq-item{padding:0 0 12px;border:0;border-bottom:1px solid #e1e4dc;border-radius:0;background:#fff}
+.kg-home .kg-simple-faq .faq-item summary{min-height:44px;padding:12px 0;cursor:pointer}
+.kg-home .kg-simple-faq .faq-item p{line-height:1.6;margin:0 0 5px}
+.kg-home .kg-simple-faq>p{text-align:center;font-size:13px;margin:20px 0 0}
+.kg-home .kg-footer-mini{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-top:1px solid #ddd;padding-block:18px;font-size:13px}
+.kg-home .kg-footer-mini nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 24px}
+.kg-home .kg-footer-mini a,.kg-home .kg-footer-mini summary{color:#333b34;min-height:28px;line-height:1.4}
+.kg-home .kg-footer-mini details{max-width:100%}
+.kg-home .kg-footer-mini details summary{cursor:pointer}
+.kg-home .kg-footer-mini details>div{display:grid;gap:8px;padding:12px 0}
+.kg-home .kg-footer-contact{display:flex;flex-direction:column;gap:4px;flex-shrink:0;text-align:right}
+.kg-home .kg-footer-copyright{font-size:13px;color:#686e65;padding-block:10px 24px;text-align:center}
+@media(max-width:640px){
+ .kg-home .kg-simple-nav{justify-content:flex-start;gap:0 15px;padding-block:6px;flex-wrap:wrap}
+ .kg-home .kg-intro{padding-block:26px 20px}
+ .kg-home .kg-intro-price{gap:7px;flex-direction:column}
+ .kg-home .kg-intro-price .kg-primary{width:100%;box-sizing:border-box}
+ .kg-home .kg-chips{gap:7px 12px;font-size:13px;margin-block:14px}
+ .kg-home .kg-about{grid-template-columns:1fr}
+ .kg-home .kg-footer-mini{flex-direction:column}
+ .kg-home .kg-footer-mini nav{gap:4px 16px}
+ .kg-home .kg-footer-contact{text-align:left}
+}
+
+/* The first viewport communicates the offer; the photo strip lives by the routes. */
+.kg-home .hero-slideshow{height:clamp(280px,44svh,540px)}
+.kg-home .kg-strip{margin-top:24px}
+@media(max-width:640px){.kg-home .hero-slideshow{height:clamp(218px,40svh,360px)}}
+
+.kg-home .kg-quick-facts{margin:12px auto;color:#455344;line-height:1.55}
+.kg-home #booking.kg-simple-booking h2{text-transform:none!important;letter-spacing:normal}
+@media(max-width:640px){
+ .kg-home .hero-slideshow{height:clamp(200px,33svh,310px)}
+ .kg-home .kg-intro{padding-block:20px 16px}
+ .kg-home .kg-intro h1{margin-bottom:10px}
+ .kg-home .kg-intro-price{margin-top:12px}
+ .kg-home .kg-simple-nav{gap:0 12px}
+}
