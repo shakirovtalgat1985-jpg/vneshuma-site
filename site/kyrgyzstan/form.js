@@ -10,7 +10,7 @@
  }
  if(!f)return;
  const en=document.documentElement.lang==='en', lc=en?'en-US':'ru-RU';
- const dayRate=9500, usd=87.45, eur=93.5934;
+ const dayRate=150, usd=87.45, eur=93.3398;
  const fmt=n=>n.toLocaleString(lc,{maximumFractionDigits:0});
  const route=f.elements.route,base=f.elements.base,days=f.elements.days,date=f.elements.start;
  const total=document.getElementById('kg-total'),suggestion=document.getElementById('kg-base-suggestion');
@@ -21,8 +21,8 @@
  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);date.min=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');
  function calculate(){
    const n=Number(days.value), sum=n*dayRate;
-   total.textContent=fmt(sum)+(en?' KGS':' сом');
-   const converted=document.getElementById('kg-converted');if(converted)converted.textContent='≈ $'+fmt(Math.round(sum/usd))+' · ≈ €'+fmt(Math.round(sum/eur));
+   total.textContent='€'+fmt(sum);
+   const converted=document.getElementById('kg-converted');if(converted)converted.textContent='≈ '+fmt(Math.round(sum*eur))+(en?' KGS':' сом')+' · ≈ $'+fmt(Math.round(sum*eur/usd));
    fallback.hidden=true;status.textContent='';
  }
  function recommendDuration(){
@@ -55,7 +55,7 @@
      (en?'Rental days: ':'Суток аренды: ')+n,
      (en?'Pickup: ':'Точка выдачи: ')+selected(base),
      (en?'Route: ':'Маршрут: ')+selected(route),
-     (en?'Estimated vehicle rental: ':'Ориентировочная стоимость аренды: ')+fmt(n*dayRate)+(en?' KGS':' сом'),
+     (en?'Estimated vehicle rental: ':'Ориентировочная стоимость аренды: ')+'€'+fmt(n*dayRate)+' (≈ '+fmt(Math.round(n*dayRate*eur))+(en?' KGS':' сом')+')',
      en?'I understand this is a pre-launch enquiry, not a reservation.':'Понимаю, что это предварительная заявка, не бронь.',
      'KG | '+source+' | '+campaign
    ].join('\n');
