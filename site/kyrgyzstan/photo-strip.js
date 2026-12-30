@@ -61,7 +61,7 @@
       const frame = originalFrames[index];
       const thumb = frame.querySelector('img');
       const image = new Image();
-      image.alt = thumb.alt || (document.documentElement.lang==='en'?'Photo ':'Фото ') + (index + 1);
+      image.alt = thumb.alt || (document.documentElement.lang==='zh-Hans'?'照片 ':document.documentElement.lang==='en'?'Photo ':'Фото ') + (index + 1);
       image.draggable = false;
       image.decoding = 'async';
       image.fetchPriority = priority;
@@ -84,7 +84,7 @@
       const thumb = frame.querySelector('img');
       showPreview(thumb, 'high');
       const image = new Image();
-      image.alt = thumb.alt || (document.documentElement.lang==='en'?'Photo ':'Фото ') + (Number(frame.dataset.photoIndex) + 1);
+      image.alt = thumb.alt || (document.documentElement.lang==='zh-Hans'?'照片 ':document.documentElement.lang==='en'?'Photo ':'Фото ') + (Number(frame.dataset.photoIndex) + 1);
       image.draggable = false;
       image.decoding = 'async';
       image.fetchPriority = 'high';
@@ -179,10 +179,10 @@
 
     const motionToggle = document.getElementById('kg-strip-motion');
     if (motionToggle) {
-      const en = document.documentElement.lang === 'en';
+      const en = document.documentElement.lang === 'en', zh = document.documentElement.lang === 'zh-Hans';
       function updateMotionToggle() {
         motionToggle.hidden = reduceMotion.matches;
-        const label = userPaused ? (en ? 'Resume photo scrolling' : 'Возобновить листание фотографий') : (en ? 'Pause photo scrolling' : 'Приостановить листание фотографий');
+        const label = userPaused ? (zh ? '继续照片滚动' : en ? 'Resume photo scrolling' : 'Возобновить листание фотографий') : (zh ? '暂停照片滚动' : en ? 'Pause photo scrolling' : 'Приостановить листание фотографий');
         motionToggle.setAttribute('aria-label', label);
         motionToggle.title = label;
         motionToggle.querySelector('path').setAttribute('d', userPaused ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM14 5h4v14h-4z');

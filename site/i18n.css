@@ -32,3 +32,9 @@ header .top:has(>.vne-language),header .nav-right:has(>.vne-language) {flex-wrap
   header .nav-right:has(>.vne-language) {max-width:100%;gap:8px 12px}
   .hero-slideshow>.vne-language {right:16px}
 }
+
+/* Kyrgyzstan only: third native locale, keeping the compact language control. */
+.vne-language[data-kg-languages] button[lang="zh-Hans"]{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif!important;white-space:nowrap;letter-spacing:0!important}
+@media(max-width:640px){.kg-home .kg-hero-header .vne-language[data-kg-languages] button{min-width:32px;min-height:44px}}
+html[lang="zh-Hans"] body :is(h1,h2,h3,h4,p,li,dt,dd,summary,button,label,input,select,option,figcaption,footer a,nav a,.camp-contact-label,.kg-field-title,.kg-rate-cell,.kg-summary,.kg-form-note,.kg-status,.copy-text,.route-cta,.route-tile,.kg-visual-badge){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Heiti SC",Arial,sans-serif!important;word-break:normal;overflow-wrap:anywhere;letter-spacing:normal!important}
+html[lang="zh-Hans"] .kg-home .kg-hero-header .kg-simple-nav a{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif!important;letter-spacing:normal!important}
