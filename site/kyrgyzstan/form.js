@@ -55,20 +55,20 @@
  selectRoute();for(const b of submits)b.disabled=false;
  function message(){
    const n=Number(days.value);
-   const returnDate=new Date(date.value+'T00:00:00Z');
+   const pickupDate=new Date(date.value+'T00:00:00Z');
+   const returnDate=new Date(pickupDate.getTime());
    returnDate.setUTCDate(returnDate.getUTCDate()+n);
-   const returnOn=returnDate.toISOString().slice(0,10);
+   const humanDate=d=>en?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}):[String(d.getUTCDate()).padStart(2,'0'),String(d.getUTCMonth()+1).padStart(2,'0'),d.getUTCFullYear()].join('.');
    return [
      label,
-     en?'Hello! I am interested in VNE SHUMA in Kyrgyzstan.':'Здравствуйте! Интересует поездка «Вне шума» в Кыргызстане.',
-     (en?'Departure: ':'Дата выдачи: ')+date.value,
-     (en?'Return: ':'Дата возврата: ')+returnOn,
-     (en?'Rental days: ':'Суток аренды: ')+n,
-     ...(base.value==='either'?[]:[(en?'Pickup: ':'Точка выдачи: ')+selected(base)]),
+     en?'Preliminary rental enquiry':'Предварительная заявка',
+     '',
+     (en?'Pickup: ':'Выдача: ')+humanDate(pickupDate),
+     (en?'Return: ':'Возврат: ')+humanDate(returnDate),
+     (en?'Days: ':'Суток: ')+n,
+     ...(base.value==='either'?[]:[(en?'Location: ':'Точка выдачи: ')+selected(base)]),
      ...(route.value==='any'?[]:[(en?'Route: ':'Маршрут: ')+selected(route)]),
-     (en?'Estimated vehicle rental: ':'Ориентировочная стоимость аренды: ')+'$'+fmt(n*dayRate),
-     en?'I understand this is a pre-launch enquiry, not a reservation.':'Понимаю, что это предварительная заявка, не бронь.',
-     'KG | '+source+' | '+campaign
+     (en?'Estimated cost: ':'Стоимость: ')+'$'+fmt(n*dayRate)
    ].join('\n');
  }
  f.addEventListener('submit',e=>{
