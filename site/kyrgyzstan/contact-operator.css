@@ -1,0 +1,42 @@
+.float-contact.camp-contact-v2{--guide-height:190px;position:fixed;right:20px;bottom:0;display:block;width:112px;height:var(--guide-height);z-index:90;text-decoration:none;isolation:isolate;filter:none;-webkit-tap-highlight-color:transparent}
+.camp-contact-v2 .camp-guide-stage{position:absolute;inset:0;pointer-events:none;transform:translateY(94px);transition:transform .65s cubic-bezier(.2,.8,.25,1);animation:camp-arrive 8s cubic-bezier(.22,.8,.3,1) both}
+.camp-contact-v2 .camp-guide-puppet{display:block;width:100%;height:100%;transform-origin:50% 95%;animation:camp-breathe 5s ease-in-out infinite;filter:drop-shadow(0 3px 3px #0002)}
+.camp-contact-v2 .camp-guide{display:block;width:100%;height:100%;overflow:visible}
+.camp-contact-v2 .camp-guide-hand{transform-origin:714px 278px;animation:camp-wave 9s ease-in-out infinite}
+.camp-contact-v2 .camp-contact-caption{position:absolute;right:88px;top:20px;width:max-content;max-width:180px;padding:10px 15px;background:#f5f1e7;color:#29372c;border:1px solid #d0cabc;border-radius:16px 16px 3px 16px;font-size:16px;line-height:1.2;white-space:nowrap;opacity:0;transform:translateY(6px);pointer-events:none;animation:camp-greeting 8s ease both;transition:opacity .25s,transform .25s;box-shadow:0 4px 16px #0001}
+.camp-contact-v2 .camp-contact-label{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));right:77px;padding:7px 12px;border-radius:18px;background:#f5f1e7;color:#29372c;border:1px solid #d0cabc;font-size:14px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 10px #0001;transition:opacity .25s}
+.camp-contact-v2:hover .camp-guide-stage,.camp-contact-v2:focus-visible .camp-guide-stage{animation:none;transform:translateY(0)}
+.camp-contact-v2:hover .camp-contact-caption,.camp-contact-v2:focus-visible .camp-contact-caption{animation:none;opacity:1;transform:translateY(0)}
+.camp-contact-v2:hover .camp-contact-label,.camp-contact-v2:focus-visible .camp-contact-label{opacity:0}
+.camp-contact-v2:focus-visible{outline:2px solid #b47c2e;outline-offset:4px;border-radius:16px}
+@keyframes camp-arrive{0%{transform:translateY(100%)}12%{transform:translateY(-5px)}17%,70%{transform:translateY(0)}100%{transform:translateY(94px)}}
+@keyframes camp-wave{0%,8%,42%,100%{transform:rotate(0)}14%,26%{transform:rotate(12deg)}20%,32%{transform:rotate(-10deg)}38%{transform:rotate(5deg)}}
+@keyframes camp-breathe{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(.7deg)}}
+@keyframes camp-greeting{0%,12%,100%{opacity:0;transform:translateY(6px)}20%,72%{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.float-contact.camp-contact-v2{--guide-height:156px;right:6px;width:90px}.camp-contact-v2 .camp-contact-caption{right:74px;top:12px;font-size:14px;padding:9px 12px}.camp-contact-v2 .camp-contact-label{right:65px;font-size:13px}.camp-contact-v2 .camp-guide-stage{transform:translateY(65px)}@keyframes camp-arrive{0%{transform:translateY(100%)}12%{transform:translateY(-4px)}17%,70%{transform:translateY(0)}100%{transform:translateY(65px)}}}
+@media(prefers-reduced-motion:reduce){.camp-contact-v2 .camp-guide-stage,.camp-contact-v2 .camp-guide-puppet,.camp-contact-v2 .camp-guide-hand,.camp-contact-v2 .camp-contact-caption{animation:none!important;transition:none!important}.camp-contact-v2 .camp-guide-puppet,.camp-contact-v2 .camp-guide-hand{transform:none!important}}
+
+.camp-contact-v2 .camp-guide{transform:scaleX(-1)}
+.camp-guide-rest{animation:camp-rest 24s ease-in-out 8s infinite}
+.camp-guide-sip{opacity:0;animation:camp-sip 24s ease-in-out 8s infinite}
+@keyframes camp-rest{0%,2%,16%,100%{opacity:1}4%,14%{opacity:0}}
+@keyframes camp-sip{0%,2%,16%,100%{opacity:0}4%,14%{opacity:1}}
+.camp-contact-v2:hover .camp-guide-rest,.camp-contact-v2:focus-visible .camp-guide-rest{animation:none;opacity:1}
+.camp-contact-v2:hover .camp-guide-sip,.camp-contact-v2:focus-visible .camp-guide-sip{animation:none;opacity:0}
+@media(prefers-reduced-motion:reduce){.camp-guide-rest,.camp-guide-sip{animation:none!important}.camp-guide-rest{opacity:1}.camp-guide-sip{opacity:0}}
+
+#messengerChoice{border:0;border-radius:24px;padding:28px;background:#f7f5ef;color:#242824;width:min(420px,calc(100vw - 32px));box-sizing:border-box;box-shadow:0 16px 70px #0004}#messengerChoice::backdrop{background:#0007}#messengerChoice h2{font-size:25px;margin:0 30px 12px 0}#messengerChoice p{font-size:14px;line-height:1.6;margin-bottom:20px}#messengerChoice .messenger-option{display:flex;justify-content:space-between;padding:17px 18px;margin-top:10px;border:1px solid #cccfc6;border-radius:14px;text-decoration:none;color:inherit}#messengerChoice .messenger-option:hover{background:#e9eade}#messengerChoice .messenger-close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:28px;cursor:pointer;color:inherit}
+
+/* Same operator graphics and animation as Kazan, isolated from the old KG text-only CTA. */
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator{left:auto;right:20px;bottom:0;transform:none;width:112px;max-width:none;height:var(--guide-height);min-height:0;padding:0;display:block;background:transparent;color:inherit;border:0;border-radius:0;box-shadow:none;text-align:inherit;line-height:normal;visibility:visible}
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator .camp-guide-puppet{animation:none!important}
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator .camp-contact-label{background:#fff;text-transform:none!important;opacity:1;pointer-events:auto}
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator:focus-visible{outline:2px solid #b47c2e;outline-offset:3px}
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator.kg-contact-obscured{visibility:hidden;pointer-events:none}
+.kg-home #messengerChoice{position:fixed;inset:0;margin:auto;max-height:calc(100dvh - 32px);overflow:auto;background:#fff}
+.kg-home #messengerChoice .messenger-close{min-width:44px;min-height:44px;top:6px;right:8px;line-height:1}
+.kg-home #messengerChoice .messenger-option{min-height:44px;text-transform:none!important}
+.kg-home #messengerChoice :is(button,a):focus-visible{outline:2px solid #344536;outline-offset:3px}
+@media(max-width:640px){.kg-home .float-contact.camp-contact-v2.kg-contact-operator{right:6px;width:90px;padding:0}}
+
+@media(max-width:640px){.kg-home .float-contact.camp-contact-v2.kg-contact-operator.kg-contact-hero-dock{top:var(--kg-contact-dock-top);bottom:auto}}
