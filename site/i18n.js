@@ -7,11 +7,16 @@
   const original = new Map(), attrOriginal = new Map();
   const originalLang = document.documentElement.lang;
   const nativeKyrgyz = location.pathname.startsWith('/kyrgyzstan/en/');
+  const nativeChinese = location.pathname.startsWith('/kyrgyzstan/zh/');
+  const nativeLocale = nativeChinese ? 'zh' : nativeKyrgyz ? 'en' : 'ru';
   const kyrgyz = location.pathname.startsWith('/kyrgyzstan/');
   const kyrgyzMap = location.pathname.startsWith('/kyrgyzstan/karakol-map/');
   let dict = null, loading = null, language = 'ru', observer = null;
-  function readPreference() {try {return localStorage.getItem(key);} catch (_) {return null;}}
-  function savePreference(v) {try {localStorage.setItem(key,v);} catch (_) {}}
+  const nativeLanguagePages=kyrgyz&&!kyrgyzMap;
+  const preferenceKey=nativeLanguagePages?'vneshuma-kyrgyzstan-language':key;
+  const allowed=nativeLanguagePages?['ru','en','zh']:['ru','en'];
+  function readPreference() {try {return localStorage.getItem(preferenceKey)||localStorage.getItem(key);} catch (_) {return null;}}
+  function savePreference(v) {try {localStorage.setItem(preferenceKey,v);} catch (_) {}}
   function translate(s) {
     const k=norm(s); if (!ru.test(k)||!dict) return s;
     let val=dict[k];
@@ -55,20 +60,30 @@
     original.clear();attrOriginal.clear();document.documentElement.lang=originalLang||'ru';
   }
   const control=document.createElement('div');control.className='vne-language';control.setAttribute('role','group');control.setAttribute('aria-label','Language / Язык');
-  const buttons={};for(const [id,label,accessible] of [['ru','RU','Русский'],['en','EN','English']]) {
-    const b=document.createElement('button');b.type='button';b.textContent=label;b.lang=id;b.setAttribute('aria-label',accessible);b.addEventListener('click',()=> choose(id,true));buttons[id]=b;control.append(b);
-    if(id==='ru'){const slash=document.createElement('span');slash.className='vne-language-divider';slash.textContent='/';slash.setAttribute('aria-hidden','true');control.append(slash);}
+  if(nativeLanguagePages)control.dataset.kgLanguages='true';
+  const options=[['ru','RU','Русский'],['en','EN','English']];
+  if(nativeLanguagePages)options.push(['zh','中文','简体中文']);
+  const buttons={};for(const [id,label,accessible] of options) {
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.lang=id==='zh'?'zh-Hans':id;b.setAttribute('aria-label',accessible);b.addEventListener('click',()=> choose(id,true));buttons[id]=b;control.append(b);
+    if(id!==options[options.length-1][0]){const slash=document.createElement('span');slash.className='vne-language-divider';slash.textContent='/';slash.setAttribute('aria-hidden','true');control.append(slash);}
   }
   const status=document.createElement('span');status.className='vne-language-status';status.setAttribute('role','status');control.append(status);
   const mount=document.querySelector('.hero-slideshow') || document.querySelector('header nav.top, header .nav-right');
   if(mount)mount.append(control);else document.body.prepend(control);
   if(kyrgyz)document.querySelectorAll('a[data-kg-nav][hreflang]').forEach(a=>a.hidden=true);
-  function showState(v) {buttons.ru.setAttribute('aria-pressed',String(v==='ru'));buttons.en.setAttribute('aria-pressed',String(v==='en'));}
+  function showState(v) {for(const [id,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(v===id));}
   async function choose(v, explicit=false) {
+    if(!allowed.includes(v))v='ru';
     if(explicit)savePreference(v);
-    if(kyrgyz&&!kyrgyzMap&&((nativeKyrgyz&&v==='ru')||(!nativeKyrgyz&&v==='en'))){
-      const dest=v==='en'?location.pathname.replace('/kyrgyzstan/','/kyrgyzstan/en/'):location.pathname.replace('/kyrgyzstan/en/','/kyrgyzstan/');
-      location.assign(dest+location.search+location.hash);return;
+    if(nativeLanguagePages){
+      if(v!==nativeLocale){
+        const path=location.pathname.replace(/^\/kyrgyzstan\/(?:en\/|zh\/)?/,'');
+        const dest='/kyrgyzstan/'+(v==='ru'?'':v+'/')+path;
+        const qs=new URLSearchParams(location.search);
+        if(qs.has('lang'))qs.delete('lang');
+        location.assign(dest+(qs.size?'?'+qs.toString():'')+location.hash);return;
+      }
+      language=v;showState(v);return;
     }
     language=v;showState(v);
     if(nativeKyrgyz)return;
@@ -80,7 +95,7 @@
     } catch(_) {loading=null;language='ru';showState('ru');restore();status.textContent='English unavailable. Try again.';}
   }
   const q=new URLSearchParams(location.search).get('lang');
-  const selected=nativeKyrgyz?'en':((q==='en'||q==='ru')?q:(readPreference()||'ru'));
-  if(q==='en'||q==='ru')savePreference(q);
+  const selected=(nativeLanguagePages&&nativeLocale!=='ru')?nativeLocale:(allowed.includes(q)?q:(allowed.includes(readPreference())?readPreference():'ru'));
+  if(allowed.includes(q))savePreference(q);
   choose(selected);
 })();

@@ -8,10 +8,11 @@
    const u=new URL(a.href,location.href);if(u.origin!==location.origin)continue;
    if(source!=='direct')u.searchParams.set('utm_source',source);if(campaign!=='issyk-kul-2027')u.searchParams.set('utm_campaign',campaign);a.href=u.href;
  }
- const en=document.documentElement.lang==='en', lc=en?'en-US':'ru-RU';
+ const en=document.documentElement.lang==='en', zh=document.documentElement.lang==='zh-Hans', lc=zh?'zh-CN':en?'en-US':'ru-RU';
+ const tr=(ruText,enText,zhText)=>zh?zhText:en?enText:ruText;
  const whatsapp='https://wa.me/79297250006', telegram='https://t.me/Talgat_Shakirov';
- const label=en?'VNE SHUMA | KYRGYZSTAN':'ВНЕ ШУМА | КЫРГЫЗСТАН';
- const directMessage=label+'\n'+(en?'Hello! I am interested in a trip.':'Здравствуйте! Интересует поездка.');
+ const label=tr('ВНЕ ШУМА | КЫРГЫЗСТАН','VNE SHUMA | KYRGYZSTAN','VNE SHUMA | KYRGYZSTAN 吉尔吉斯斯坦');
+ const directMessage=label+'\n'+tr('Здравствуйте! Интересует поездка.','Hello! I am interested in a trip.','您好！我想咨询租车自驾游。');
  if(!f){
    // Detail pages keep Telegram as a second contact. Add WhatsApp before it.
    for(const a of document.querySelectorAll('a[href="https://t.me/Talgat_Shakirov"]')){
@@ -58,17 +59,18 @@
    const pickupDate=new Date(date.value+'T00:00:00Z');
    const returnDate=new Date(pickupDate.getTime());
    returnDate.setUTCDate(returnDate.getUTCDate()+n);
-   const humanDate=d=>en?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}):[String(d.getUTCDate()).padStart(2,'0'),String(d.getUTCMonth()+1).padStart(2,'0'),d.getUTCFullYear()].join('.');
+   const humanDate=d=>zh?d.toISOString().slice(0,10):en?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}):[String(d.getUTCDate()).padStart(2,'0'),String(d.getUTCMonth()+1).padStart(2,'0'),d.getUTCFullYear()].join('.');
    return [
      label,
-     en?'Preliminary rental enquiry':'Предварительная заявка',
+     tr('Предварительная заявка','Preliminary rental enquiry','租车预咨询（非正式预订）'),
      '',
-     (en?'Pickup: ':'Выдача: ')+humanDate(pickupDate),
-     (en?'Return: ':'Возврат: ')+humanDate(returnDate),
-     (en?'Days: ':'Суток: ')+n,
-     ...(base.value==='either'?[]:[(en?'Location: ':'Точка выдачи: ')+selected(base)]),
-     ...(route.value==='any'?[]:[(en?'Route: ':'Маршрут: ')+selected(route)]),
-     (en?'Estimated cost: ':'Стоимость: ')+'$'+fmt(n*dayRate)
+     tr('Выдача: ','Pickup: ','取车日期：')+humanDate(pickupDate),
+     tr('Возврат: ','Return: ','还车日期：')+humanDate(returnDate),
+     tr('Суток: ','Days: ','租赁天数：')+n,
+     ...(base.value==='either'?[]:[tr('Точка выдачи: ','Location: ','取车地点：')+selected(base)]),
+     ...(route.value==='any'?[]:[tr('Маршрут: ','Route: ','路线：')+selected(route)]),
+     ...(zh?['参考每日租金：$'+fmt(dayRate)]:[]),
+     tr('Стоимость: ','Estimated cost: ','预计总价：')+'$'+fmt(n*dayRate)
    ].join('\n');
  }
  f.addEventListener('submit',e=>{
@@ -77,14 +79,14 @@
    draft.textContent=msg;draft.classList.add('visible');
    const channel=e.submitter?.dataset.channel==='telegram'?'Telegram':'WhatsApp';
    link.href=(channel==='Telegram'?telegram:whatsapp)+'?text='+encodeURIComponent(msg);
-   link.textContent=en?'Open '+channel+' with enquiry':'Открыть '+channel+' с заявкой';
+   link.textContent=tr('Открыть '+channel+' с заявкой','Open '+channel+' with enquiry','在 '+channel+' 中打开咨询');
    fallback.hidden=false;
-   status.textContent=en?'Your enquiry is ready. Send it yourself in '+channel+'; no reservation or payment is made.':'Заявка готова. Отправьте её сами в '+channel+'; это не бронь и не оплата.';
+   status.textContent=tr('Заявка готова. Отправьте её сами в '+channel+'; это не бронь и не оплата.','Your enquiry is ready. Send it yourself in '+channel+'; no reservation or payment is made.','咨询内容已生成。请在 '+channel+' 中自行发送；这不构成预订，也不会扣款。');
    // Only an explicit visitor action opens a messenger. No automatic message is sent.
    link.click();
  });
  document.getElementById('kg-copy').addEventListener('click',async()=>{
-   try{await navigator.clipboard.writeText(draft.textContent);status.textContent=en?'Copied. Nothing was sent.':'Скопировано. Ничего не отправлено.';}
+   try{await navigator.clipboard.writeText(draft.textContent);status.textContent=tr('Скопировано. Ничего не отправлено.','Copied. Nothing was sent.','已复制，未发送任何内容。');}
    catch(_){const s=window.getSelection(),r=document.createRange();r.selectNodeContents(draft);s.removeAllRanges();s.addRange(r);}
  });
 })();
