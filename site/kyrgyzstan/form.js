@@ -8,14 +8,25 @@
    const u=new URL(a.href,location.href);if(u.origin!==location.origin)continue;
    if(source!=='direct')u.searchParams.set('utm_source',source);if(campaign!=='issyk-kul-2027')u.searchParams.set('utm_campaign',campaign);a.href=u.href;
  }
- if(!f)return;
  const en=document.documentElement.lang==='en', lc=en?'en-US':'ru-RU';
+ const whatsapp='https://wa.me/79297250006', telegram='https://t.me/Talgat_Shakirov';
+ const label=en?'VNE SHUMA | KYRGYZSTAN':'ВНЕ ШУМА | КЫРГЫЗСТАН';
+ const directMessage=label+'\n'+(en?'Hello! I am interested in a trip.':'Здравствуйте! Интересует поездка.');
+ if(!f){
+   // Detail pages keep Telegram as a second contact. Add WhatsApp before it.
+   for(const a of document.querySelectorAll('a[href="https://t.me/Talgat_Shakirov"]')){
+     if(a.parentElement.querySelector('a[data-kg-whatsapp]'))continue;
+     const w=a.cloneNode(false);w.href=whatsapp+'?text='+encodeURIComponent(directMessage);w.textContent='WhatsApp';w.dataset.kgWhatsapp='true';w.target='_blank';w.rel='noopener noreferrer';
+     a.before(w,document.createTextNode(' · '));
+   }
+   return;
+ }
  const dayRate=150;
  const fmt=n=>n.toLocaleString(lc,{maximumFractionDigits:0});
  const route=f.elements.route,base=f.elements.base,days=f.elements.days,date=f.elements.start;
  const total=document.getElementById('kg-total');
  const draft=document.getElementById('kg-draft'),status=document.getElementById('kg-status'),fallback=document.getElementById('kg-fallback'),link=document.getElementById('kg-open');
- const submit=f.querySelector('button[type="submit"]');
+ const submits=[...f.querySelectorAll('button[type="submit"]')];
  const selected=field=>field.selectedOptions[0]?.textContent.trim()||'';
  let manualDuration=false;
  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);date.min=[tomorrow.getFullYear(),String(tomorrow.getMonth()+1).padStart(2,'0'),String(tomorrow.getDate()).padStart(2,'0')].join('-');
@@ -41,10 +52,11 @@
  days.addEventListener('change',()=>{manualDuration=true;calculate();});
  date.addEventListener('change',()=>{recommendDuration();calculate();});
  base.addEventListener('change',calculate);
- selectRoute();submit.disabled=false;
+ selectRoute();for(const b of submits)b.disabled=false;
  function message(){
    const n=Number(days.value);
    return [
+     label,
      en?'Hello! I am interested in VNE SHUMA in Kyrgyzstan.':'Здравствуйте! Интересует поездка «Вне шума» в Кыргызстане.',
      (en?'Departure: ':'Дата выезда: ')+date.value,
      (en?'Rental days: ':'Суток аренды: ')+n,
@@ -59,10 +71,12 @@
    e.preventDefault();if(!f.reportValidity())return;
    const msg=message();
    draft.textContent=msg;draft.classList.add('visible');
-   link.href='https://t.me/Talgat_Shakirov?text='+encodeURIComponent(msg);
+   const channel=e.submitter?.dataset.channel==='telegram'?'Telegram':'WhatsApp';
+   link.href=(channel==='Telegram'?telegram:whatsapp)+'?text='+encodeURIComponent(msg);
+   link.textContent=en?'Open '+channel+' with enquiry':'Открыть '+channel+' с заявкой';
    fallback.hidden=false;
-   status.textContent=en?'Your enquiry is ready. Send it yourself in Telegram; no reservation or payment is made.':'Заявка готова. Отправьте её сами в Telegram; это не бронь и не оплата.';
-   // Only an explicit visitor action opens the existing public Telegram contact. No automatic message is sent.
+   status.textContent=en?'Your enquiry is ready. Send it yourself in '+channel+'; no reservation or payment is made.':'Заявка готова. Отправьте её сами в '+channel+'; это не бронь и не оплата.';
+   // Only an explicit visitor action opens a messenger. No automatic message is sent.
    link.click();
  });
  document.getElementById('kg-copy').addEventListener('click',async()=>{
