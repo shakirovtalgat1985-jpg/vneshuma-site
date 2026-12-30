@@ -55,10 +55,14 @@
  selectRoute();for(const b of submits)b.disabled=false;
  function message(){
    const n=Number(days.value);
+   const returnDate=new Date(date.value+'T00:00:00Z');
+   returnDate.setUTCDate(returnDate.getUTCDate()+n);
+   const returnOn=returnDate.toISOString().slice(0,10);
    return [
      label,
      en?'Hello! I am interested in VNE SHUMA in Kyrgyzstan.':'Здравствуйте! Интересует поездка «Вне шума» в Кыргызстане.',
-     (en?'Departure: ':'Дата выезда: ')+date.value,
+     (en?'Departure: ':'Дата выдачи: ')+date.value,
+     (en?'Return: ':'Дата возврата: ')+returnOn,
      (en?'Rental days: ':'Суток аренды: ')+n,
      ...(base.value==='either'?[]:[(en?'Pickup: ':'Точка выдачи: ')+selected(base)]),
      ...(route.value==='any'?[]:[(en?'Route: ':'Маршрут: ')+selected(route)]),
