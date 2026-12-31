@@ -81,7 +81,10 @@
         const dest='/kyrgyzstan/'+(v==='ru'?'':v+'/')+path;
         const qs=new URLSearchParams(location.search);
         if(qs.has('lang'))qs.delete('lang');
-        location.assign(dest+(qs.size?'?'+qs.toString():'')+location.hash);return;
+        const query=qs.toString();
+        const url=dest+(query?'?'+query:'')+location.hash;
+        if(explicit)location.assign(url);else location.replace(url);
+        return;
       }
       language=v;showState(v);return;
     }
@@ -96,6 +99,12 @@
   }
   const q=new URLSearchParams(location.search).get('lang');
   const selected=(nativeLanguagePages&&nativeLocale!=='ru')?nativeLocale:(allowed.includes(q)?q:(allowed.includes(readPreference())?readPreference():'ru'));
-  if(allowed.includes(q))savePreference(q);
+  if(nativeLanguagePages && (nativeLocale!=='ru'||allowed.includes(q)))savePreference(selected);
+  else if(allowed.includes(q))savePreference(q);
+  if(nativeLanguagePages)window.addEventListener('pageshow',e=>{
+    if(!e.persisted)return;
+    const saved=readPreference();
+    if(allowed.includes(saved)&&saved!==nativeLocale)choose(saved);
+  });
   choose(selected);
 })();
