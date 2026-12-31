@@ -19,27 +19,11 @@
  const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
  function update(){
    scheduled=false;
-   operator.classList.remove('kg-contact-hero-dock');
-   operator.style.removeProperty('--kg-contact-dock-top');
    const label=operator.querySelector('.camp-contact-label'),rect=operator.getBoundingClientRect(),l=label.getBoundingClientRect();
    const footprint={left:Math.min(rect.left,l.left)-6,right:Math.max(rect.right,l.right),top:Math.min(rect.top,l.top)-6,bottom:Math.max(rect.bottom,l.bottom)};
-   const avoid=[...document.querySelectorAll('#booking .booking-inner, footer, #photo-strip, #fleet .kg-fleet-card, #fleet .fleet-card')];
+   const avoid=[...document.querySelectorAll('#booking .booking-inner, footer, #photo-strip, #fleet button, #fleet a, main summary, main .kg-btn, main select')];
    const photoDialog=document.getElementById('stripPhotoDialog');
-   let blocked=Boolean(photoDialog?.open)||avoid.some(e=>visible(e)&&overlaps(footprint,e.getBoundingClientRect()));
-   // On the compact mobile home, the booking fields begin in the first viewport.
-   // Keep the original operator visible in the open photo area directly above the hero title.
-   if(blocked&&!photoDialog?.open&&matchMedia('(max-width:640px)').matches&&scrollY<100&&!location.hash){
-     const hero=document.getElementById('heroSlides'),heading=hero?.querySelector('.kg-hero-content h1'),header=hero?.querySelector('.kg-hero-header');
-     if(hero&&heading&&header){
-       const hr=hero.getBoundingClientRect(),title=heading.getBoundingClientRect(),nav=header.getBoundingClientRect();
-       const bottom=Math.min(hr.bottom,title.top)-10-65,top=bottom-rect.height;
-       if(top>nav.bottom+8&&top>=0&&bottom<innerHeight){
-         operator.style.setProperty('--kg-contact-dock-top',top+'px');
-         operator.classList.add('kg-contact-hero-dock');
-         blocked=false;
-       }
-     }
-   }
+   const blocked=Boolean(photoDialog?.open)||avoid.some(e=>visible(e)&&overlaps(footprint,e.getBoundingClientRect()));
    operator.classList.toggle('kg-contact-obscured',blocked);
  }
  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};

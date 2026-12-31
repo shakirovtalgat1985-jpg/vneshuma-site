@@ -39,4 +39,29 @@
 .kg-home #messengerChoice :is(button,a):focus-visible{outline:2px solid #344536;outline-offset:3px}
 @media(max-width:640px){.kg-home .float-contact.camp-contact-v2.kg-contact-operator{right:6px;width:90px;padding:0}}
 
-@media(max-width:640px){.kg-home .float-contact.camp-contact-v2.kg-contact-operator.kg-contact-hero-dock{top:var(--kg-contact-dock-top);bottom:auto}}
+
+/* One screen anchor. Only the hand and cup animate, never the container. */
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator{
+ position:fixed!important;top:auto!important;bottom:0!important;right:max(12px,env(safe-area-inset-right));height:160px;width:92px;
+ transform:none!important;animation:none!important;transition:opacity .16s ease,visibility .16s;opacity:1;
+}
+.kg-home .kg-contact-operator .camp-guide-stage{animation:none!important;transform:none!important;transition:none!important;bottom:auto;height:160px}
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator .camp-contact-label{
+ right:80px;bottom:max(20px,env(safe-area-inset-bottom));padding:0;
+ font-size:12px!important;font-weight:400!important;line-height:1.25!important;letter-spacing:normal!important;
+ border:0;box-shadow:none;background:transparent!important;color:#17241e;text-shadow:0 0 3px #fff,0 0 6px #fff;
+}
+.kg-home .kg-contact-operator .camp-contact-label::after{content:"";position:absolute;inset:-16px -6px}
+.kg-home .float-contact.camp-contact-v2.kg-contact-operator.kg-contact-obscured{opacity:0}
+.kg-home .kg-contact-operator.kg-contact-obscured .camp-contact-label{pointer-events:none!important}
+@media(max-width:640px){
+ .kg-home .float-contact.camp-contact-v2.kg-contact-operator{width:72px;height:125px;bottom:40vh!important;bottom:40svh!important;right:max(6px,env(safe-area-inset-right))}
+ .kg-home .kg-contact-operator .camp-guide-stage{height:125px}
+ .kg-home .float-contact.camp-contact-v2.kg-contact-operator .camp-contact-label{right:62px;font-size:11px!important;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.kg-home .float-contact.kg-contact-operator{transition:none!important}}
+
+@layer vneshuma-typography{
+ .kg-home .kg-contact-operator .camp-contact-label{font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;font-weight:400!important}
+ @media(max-width:640px){.kg-home .kg-contact-operator .camp-contact-label{font-size:11px!important}}
+}
