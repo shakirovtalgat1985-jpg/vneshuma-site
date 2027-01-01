@@ -64,7 +64,7 @@
      label,
      tr('Заявка на аренду','Rental enquiry','租车预咨询（非正式预订）'),
      '',
-     tr('Выдача: ','Pickup: ','取车日期：')+humanDate(pickupDate),
+     tr('Дата старта: ','Pickup: ','取车日期：')+humanDate(pickupDate),
      tr('Возврат: ','Return: ','还车日期：')+humanDate(returnDate),
      tr('Суток: ','Days: ','租赁天数：')+n,
      ...(base.value==='either'?[]:[tr('Точка выдачи: ','Location: ','取车地点：')+selected(base)]),
