@@ -120,3 +120,24 @@
 .kg-route .kg-route-image>img{display:block;aspect-ratio:3/2!important;height:auto!important}
 .kg-route .kg-route-image:has(img[src$="jeti-oguz-seven-bulls.jpg"]){max-width:900px;margin-inline:auto}
 .kg-home #travel-routes #jeti-oguz img,.kg-route .kg-route-image>img[src$="jeti-oguz-seven-bulls.jpg"]{object-position:center 55%!important}
+
+.kg-home #travel-routes #grigorievka>img,.kg-route .kg-route-image>img[src$="/grigorievka-river.jpg"]{filter:brightness(1.06) saturate(1.04) contrast(1)!important}
+.kg-home #travel-routes #jyrgalan>img,.kg-route .kg-route-image>img[src$="/jyrgalan-horses.jpg"]{filter:brightness(1.03) saturate(1.05) contrast(1)!important}
+.kg-home #travel-routes #altyn-arashan>img,.kg-route .kg-route-image>img[src$="/altyn-arashan-spring-selected.webp"]{filter:brightness(1.04) saturate(1.15) contrast(1)!important}
+.kg-home #travel-routes #karakol>img,.kg-route .kg-route-image>img[src$="/karakol.webp"]{filter:brightness(1.16) saturate(1.28) contrast(1)!important}
+.kg-home #travel-routes #yrdyk-kyzyl-djar>img,.kg-route .kg-route-image>img[src$="/kyzyl-jar-temp.webp"]{filter:brightness(1.06) saturate(1.12) contrast(1)!important}
+.kg-home #travel-routes #jeti-oguz>img,.kg-route .kg-route-image>img[src$="/jeti-oguz-seven-bulls.jpg"]{filter:brightness(1.11) saturate(1.04) contrast(1)!important}
+.kg-home #travel-routes #maidens-tears>img,.kg-route .kg-route-image>img[src$="/jeti-winter-falls.jpg"]{filter:brightness(1.22) saturate(1.16) contrast(1)!important}
+.kg-home #travel-routes #chon-kyzyl-suu>img,.kg-route .kg-route-image>img[src$="/chon-kyzyl-suu-temp.jpg"]{filter:brightness(1.12) saturate(1.19) contrast(1)!important}
+.kg-home #travel-routes #juuku>img,.kg-route .kg-route-image>img[src$="/juuku-valley.jpg"]{filter:brightness(1.21) saturate(1.32) contrast(1)!important}
+.kg-home #travel-routes #barskoon>img,.kg-route .kg-route-image>img[src$="/barskoon.webp"]{filter:brightness(1.28) saturate(1.24) contrast(1)!important}
+.kg-home #travel-routes #arabel>img,.kg-route .kg-route-image>img[src$="/arabel-road.jpg"]{filter:brightness(1.09) saturate(1.1) contrast(1)!important}
+.kg-home #travel-routes #tamga>img,.kg-route .kg-route-image>img[src$="/tamga.webp"]{filter:brightness(1.16) saturate(1.27) contrast(1)!important}
+.kg-home #travel-routes #teshik-kul>img,.kg-route .kg-route-image>img[src$="/teshik-kul-temp.jpg"]{filter:brightness(1.14) saturate(1.22) contrast(1)!important}
+.kg-home #travel-routes #bokonbaevo>img,.kg-route .kg-route-image>img[src$="/tastar-ata.jpg"]{filter:brightness(1.05) saturate(1.39) contrast(1.09)!important}
+.kg-home #travel-routes #ak-sai>img,.kg-route .kg-route-image>img[src$="/ak-sai-view.webp"]{filter:brightness(1.05) saturate(1.14) contrast(1)!important}
+.kg-home #travel-routes #tuz-kol>img,.kg-route .kg-route-image>img[src$="/tuz-kol-view.webp"]{filter:brightness(1.04) saturate(1.48) contrast(1.1)!important}
+.kg-home #travel-routes #orto-tokoy>img,.kg-route .kg-route-image>img[src$="/orto-tokoy.jpg"]{filter:brightness(1.09) saturate(1.29) contrast(1)!important}
+.kg-home #travel-routes #san-tash>img,.kg-route .kg-route-image>img[src$="/san-tash.jpg"]{filter:brightness(1.07) saturate(1.04) contrast(1)!important}
+.kg-home #travel-routes .route-tile:not(.route-tile-planned)::after{background:linear-gradient(180deg,transparent 52%,rgba(9,22,18,.10) 65%,rgba(9,22,18,.68) 100%)}
+.kg-home #travel-routes .route-tile h3{text-shadow:0 1px 5px #101510bd}
