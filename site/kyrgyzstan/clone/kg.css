@@ -113,3 +113,10 @@
  .kg-home .kg-intro-price{margin-top:12px}
  .kg-home .kg-simple-nav{gap:0 12px}
 }
+
+/* Consistent landscape frames, preserving the original photographs. */
+.kg-home #travel-routes .route-showcase > .route-tile{width:100%;height:auto!important;min-height:0!important;aspect-ratio:3/2!important;align-self:start;box-sizing:border-box;min-width:0}
+.kg-home #travel-routes .route-showcase > .route-tile>img,.kg-route .kg-route-image>img{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 50%}
+.kg-route .kg-route-image>img{display:block;aspect-ratio:3/2!important;height:auto!important}
+.kg-route .kg-route-image:has(img[src$="jeti-oguz-seven-bulls.jpg"]){max-width:900px;margin-inline:auto}
+.kg-home #travel-routes #jeti-oguz img,.kg-route .kg-route-image>img[src$="jeti-oguz-seven-bulls.jpg"]{object-position:center 55%!important}
