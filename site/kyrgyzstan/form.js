@@ -62,7 +62,7 @@
    const humanDate=d=>zh?d.toISOString().slice(0,10):en?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}):[String(d.getUTCDate()).padStart(2,'0'),String(d.getUTCMonth()+1).padStart(2,'0'),d.getUTCFullYear()].join('.');
    return [
      label,
-     tr('Предварительная заявка','Preliminary rental enquiry','租车预咨询（非正式预订）'),
+     tr('Заявка на аренду','Rental enquiry','租车预咨询（非正式预订）'),
      '',
      tr('Выдача: ','Pickup: ','取车日期：')+humanDate(pickupDate),
      tr('Возврат: ','Return: ','还车日期：')+humanDate(returnDate),
